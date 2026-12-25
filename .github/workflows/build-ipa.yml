@@ -1,0 +1,59 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inject Gitee token from Secrets
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then echo "缺少 Secrets: GITEE_TOKEN"; exit 1; fi
+          # 用 python 替换，避免 sed 特殊字符问题；令牌不打印
+          python3 - <<'PY'
+          import os, pathlib
+          p = pathlib.Path("NTMPreview/tool.html")
+          s = p.read_text()
+          assert "__GITEE_TOKEN__" in s, "占位符不存在"
+          p.write_text(s.replace("__GITEE_TOKEN__", os.environ["GITEE_TOKEN"]))
+          print("token injected")
+          PY
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project NTMPreview.xcodeproj \
+            -scheme NTMPreview \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build -name "NTMPreview.app" -path "*Release-iphoneos*" | head -1)
+          echo "APP=$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr NTMPreview-unsigned.ipa Payload
+          ls -lh NTMPreview-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NTMPreview-ipa
+          path: NTMPreview-unsigned.ipa
