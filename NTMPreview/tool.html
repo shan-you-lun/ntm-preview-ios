@@ -259,7 +259,7 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 </div>
 
 <div class="page" id="pageThemes">
-<div class="shophead"><div><h2 id="plazaTitle">主题</h2></div><label class="uploadpill" for="uploadFile">＋ 上传主题</label></div>
+<div class="shophead"><div><h2 id="plazaTitle">主题</h2></div><span class="uploadpill" id="uploadPill">＋ 上传主题</span></div>
 <div style="padding:12px 18px 0"><div class="seg" style="display:inline-flex"><span class="on" id="segRec">推荐</span><span id="segMine">我的</span></div></div>
 <div id="recWrap"><div class="sectitle">热门精选</div>
 <div class="carousel" id="hotCarousel"><div style="color:#8b98ac;padding:10px 4px">正在加载主题…</div></div>
@@ -1638,8 +1638,7 @@ function queueThumb(t,el){
   }catch(e){}
   __thumbQ=__thumbQ.then(async()=>{
     try{
-      const fr=await fetch('https://gitee.com/api/v5/repos/shan-you-lun/ntm-themes/contents/'+t.file+'?access_token='+__k);
-      if(!fr.ok)throw 0;const fj=await fr.json();const bb=fj.content.replace(/\n/g,'');
+      const bb=await nativeFetch(PLAZA_BASE+t.file);
       const bin=atob(bb);const buf=new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
       const pkg=parseNtm(buf);
@@ -1659,34 +1658,12 @@ function queueThumb(t,el){
   });
 }
 let plazaThemes=[],plazaCounts={},plazaTab='hot',detailTheme=null;
-const GITEE_API='https://gitee.com/api/v5/repos/shan-you-lun/ntm-themes/contents/';
 function b64Json(content){return JSON.parse(decodeURIComponent(escape(atob(content.replace(/\n/g,'')))));}
 async function fetchCounts(){
-  try{const r=await fetch(GITEE_API+'counts.json?access_token='+__k+'&t='+Date.now());
-    if(r.ok){const j=await r.json();return b64Json(j.content)||{};}
-  }catch(e){}
+  try{return b64Json(await nativeFetch(PLAZA_BASE+'counts.json?t='+Date.now()))||{};}catch(e){}
   return {};
 }
-async function bumpCount(file){
-  for(let attempt=0;attempt<2;attempt++){
-    try{
-      const r=await fetch(GITEE_API+'counts.json?access_token='+__k+'&t='+Date.now());
-      if(r.status===404){
-        const counts={};counts[file]=1;
-        const enc=btoa(unescape(encodeURIComponent(JSON.stringify(counts))));
-        const pr=await fetch(GITEE_API+'counts.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:__k,content:enc,message:'下载计数'})});
-        if(pr.ok){plazaCounts=counts;return;}
-        continue;
-      }
-      if(!r.ok)continue;
-      const j=await r.json();const counts=b64Json(j.content)||{};
-      counts[file]=(counts[file]||0)+1;
-      const enc=btoa(unescape(encodeURIComponent(JSON.stringify(counts))));
-      const pr=await fetch(GITEE_API+'counts.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:__k,content:enc,sha:j.sha,message:'下载计数'})});
-      if(pr.ok){plazaCounts=counts;return;}
-    }catch(e){}
-  }
-}
+async function bumpCount(file){/* iOS版无令牌，下载计数只读，不回写 */}
 
 function getMyThemes(){try{return JSON.parse(localStorage.getItem('myThemes')||'[]');}catch(e){return[];}}
 function addMyTheme(th){
@@ -1755,12 +1732,11 @@ async function loadPlaza(){
   const box=$('plazaList');
   if(!plazaThemes.length)box.innerHTML='<div style="color:#8b98ac">正在加载主题…</div>';
   try{
-    const [rr,counts]=await Promise.all([
-      fetch(GITEE_API+'index.json?access_token='+__k+'&t='+Date.now()),
+    const [idxB64,counts]=await Promise.all([
+      nativeFetch(PLAZA_BASE+'index.json?t='+Date.now()),
       fetchCounts()
     ]);
-    if(!rr.ok)throw new Error(rr.status);
-    const data=b64Json((await rr.json()).content);
+    const data=b64Json(idxB64);
     plazaThemes=data.themes||[];plazaCounts=counts;
     renderPlaza();
   }catch(e){box.innerHTML='<div style="color:#8b98ac">商城加载失败，切走再回来重试</div>';}
@@ -1776,11 +1752,7 @@ function openDetail(t,fromMine){
   $('detailOverlay').scrollTop=0;
 }
 function closeDetail(){$('detailOverlay').classList.remove('show');}
-async function fetchThemeB64(t){
-  const fr=await fetch(GITEE_API+t.file+'?access_token='+__k);
-  if(!fr.ok)throw new Error(fr.status);
-  const fj=await fr.json();return fj.content.replace(/\n/g,'');
-}
+async function fetchThemeB64(t){return nativeFetch(PLAZA_BASE+t.file);}
 $('detailBack').onclick=closeDetail;
 $('detailRemove').onclick=()=>{if(!detailTheme)return;if(confirm('只从「我的」移除记录，不删你保存的文件。确定？')){removeMyTheme(detailTheme.file);closeDetail();renderMine();toast('已移除');}};
 $('detailEnable').onclick=()=>alert('一键启用即将上线，先用刷写工具连接仪表上传');
@@ -1821,15 +1793,11 @@ $('dockThemes').onclick=()=>showPage('themes');
 $('dockSettings').onclick=()=>showPage('settings');
 $('rowVehicle').onclick=()=>alert('车辆未连接\n一键启用功能即将上线，先用刷写工具连接仪表');
 $('rowEnable').onclick=()=>alert('一键启用即将上线，先用刷写工具连接仪表上传主题');
-const __k=['__GITEE_TOKEN__'];
 
 // 后台统计（私有）
 let __dev=localStorage.getItem('ntmDev');
 if(!__dev){__dev='d'+Math.random().toString(36).slice(2,10);localStorage.setItem('ntmDev',__dev);}
-function pingStats(){
-  const api='https://gitee.com/api/v5/repos/shan-you-lun/ntm-stats/contents/pings/'+__dev+'_'+Date.now()+'.json';
-  fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:__k,content:btoa('{}'),message:'ping'})}).catch(()=>{});
-}
+function pingStats(){/* iOS版不做后台统计 */}
 let __tapN=0,__tapT=0;
 document.addEventListener('click',async e=>{
   if(e.target.id!=='plazaTitle')return;
@@ -1839,36 +1807,9 @@ document.addEventListener('click',async e=>{
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
   const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   if(hex!=='6c4e911a2923e97e26d949e439141afcc8d5f6a6228555cbf9c71b76a7944f0b'){alert('密码不对');return;}
-  try{
-    const r=await fetch('https://gitee.com/api/v5/repos/shan-you-lun/ntm-stats/contents/pings?access_token='+__k);
-    const files=await r.json();
-    const users=new Set(files.map(f=>f.name.split('_')[0]));
-    alert('后台统计\n用户数：'+users.size+' 人\n打开广场：'+files.length+' 次');
-  }catch(err){alert('统计读取失败');}
+  alert('后台统计请用安卓版查看');
 });
-$('uploadFile').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const name=prompt('主题名字叫什么？',f.name.replace(/\.(ntm|bin)$/i,''));if(!name)return;
-  const author=prompt('作者名字（可不填）','')||'匿名';
-  try{
-    const buf=new Uint8Array(await f.arrayBuffer());
-    if(buf.length>1048576){alert('主题超过1MB，传不了');return;}
-    parseNtm(buf);
-    let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
-    const fname='user-'+Date.now()+'.ntm';
-    const api='https://gitee.com/api/v5/repos/shan-you-lun/ntm-themes/contents/';
-    let r=await fetch(api+fname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:__k,content:btoa(s),message:'广场上传 '+name})});
-    if(!r.ok)throw new Error('上传失败'+r.status);
-    r=await fetch(api+'index.json?access_token='+__k);const idx=await r.json();
-    const data=JSON.parse(decodeURIComponent(escape(atob(idx.content.replace(/\n/g,'')))));
-    data.themes.push({id:fname.replace('.ntm',''),name:name,author:author,desc:'用户上传',file:fname,size_kb:Math.round(buf.length/1024)});
-    const enc=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-    r=await fetch(api+'index.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_token:__k,content:enc,sha:idx.sha,message:'广场上架 '+name})});
-    if(!r.ok)throw new Error('上架失败'+r.status);
-    alert('上传成功！大家都能在广场下载了');
-    loadPlaza();
-  }catch(err){alert('上传失败：'+err.message);}
-});
+$('uploadPill').onclick=()=>alert('上传主题请用安卓版，iOS版可以逛广场、预览和保存');
 applyAllHostRowsToTool();
 refresh();
 let last=performance.now(),lastLabel='';
@@ -1884,9 +1825,7 @@ requestAnimationFrame(tick);
 const APP_VER=35;
 async function checkUpdate(manual){
   try{
-    const r=await fetch(GITEE_API+'version.json?access_token='+__k+'&t='+Date.now());
-    if(!r.ok)throw new Error(r.status);
-    const v=b64Json((await r.json()).content);
+    const v=b64Json(await nativeFetch(PLAZA_BASE+'version.json?t='+Date.now()));
     if(v.versionCode>APP_VER){
       if(window.AndroidBridge&&AndroidBridge.updateApk){
         if(manual){if(confirm('有新版 v'+v.versionName+(v.notes?'（'+v.notes+'）':'')+'，现在更新？'))AndroidBridge.updateApk(v.apkUrl);}
