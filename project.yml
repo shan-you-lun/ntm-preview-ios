@@ -1,0 +1,33 @@
+name: NTMPreview
+options:
+  bundleIdPrefix: com.zhichi
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  NTMPreview:
+    type: application
+    platform: iOS
+    sources:
+      - path: NTMPreview
+    info:
+      path: NTMPreview/Info.plist
+      properties:
+        CFBundleDisplayName: NTM主题预览
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhichi.ntmpreview
+        MARKETING_VERSION: "4.6"
+        CURRENT_PROJECT_VERSION: "35"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
