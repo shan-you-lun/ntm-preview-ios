@@ -68,17 +68,26 @@ struct WebViewContainer: UIViewRepresentable {
                     UIViewController.attemptRotationToDeviceOrientation()
                 }
             case "fetchUrl":
+                // 校验状态码+超时+错误回传：以前403/404错误页也当成功吞掉，商城只报加载失败无从定位
                 guard let urlStr = body["url"] as? String,
-                      let cbId = body["cbId"] as? String,
-                      let url = URL(string: urlStr) else { return }
-                var req = URLRequest(url: url)
-                req.setValue("NTMPreview-iOS", forHTTPHeaderField: "User-Agent")
-                URLSession.shared.dataTask(with: req) { [weak self] data, _, _ in
-                    let b64 = data?.base64EncodedString() ?? ""
+                      let cbId = body["cbId"] as? String else { return }
+                let reply: (String, String) -> Void = { [weak self] b64, err in
                     DispatchQueue.main.async {
-                        self?.webView?.evaluateJavaScript(
-                            "window.__fetchCb&&window.__fetchCb('\(cbId)','\(b64)')", completionHandler: nil)
+                        self?.webView?.callAsyncJavaScript(
+                            "window.__fetchCb&&window.__fetchCb(cbId,b64,err)",
+                            arguments: ["cbId": cbId, "b64": b64, "err": err],
+                            in: nil, in: .page, completionHandler: nil)
                     }
+                }
+                guard let url = URL(string: urlStr) else { reply("", "bad-url"); return }
+                var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+                req.setValue("NTMPreview/2.8", forHTTPHeaderField: "User-Agent")
+                req.setValue("https://ntm-zhichi-plaza.app/", forHTTPHeaderField: "Referer")
+                URLSession.shared.dataTask(with: req) { data, resp, error in
+                    if let error = error { reply("", "net \((error as NSError).code)"); return }
+                    let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+                    guard code == 200, let data = data, !data.isEmpty else { reply("", "http \(code)"); return }
+                    reply(data.base64EncodedString(), "")
                 }.resume()
             case "saveThemeAs":
                 guard let name = body["name"] as? String,
