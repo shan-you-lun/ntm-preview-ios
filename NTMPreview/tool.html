@@ -35,17 +35,17 @@ canvas{width:100%;display:block;aspect-ratio:854/480;background:#000}
 input[type=range]{flex:1;accent-color:#25c8ff;height:22px}
 /* ===== 九号车把模拟按键（照照片还原） ===== */
 .bars{display:flex;gap:8px;align-items:stretch}
-.pod{flex:1;position:relative;border-radius:13px;padding:4px 6px 5px;background:linear-gradient(165deg,#454d5c 0%,#2b3038 42%,#1d2129 100%);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -16px 26px #00000070,0 8px 20px #0009}
+.pod{flex:1;position:relative;border-radius:16px;padding:8px 8px 10px;background:linear-gradient(165deg,#454d5c 0%,#2b3038 42%,#1d2129 100%);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -16px 26px #00000070,0 8px 20px #0009}
 .pod .side{text-align:center;font-size:9px;letter-spacing:3px;color:#9aa7ba;margin:0 0 2px}
 .pod .side b{color:#eef3fa}
-.flap{display:flex;align-items:center;justify-content:center;gap:5px;margin:-10px auto 2px;width:62%;padding:5px 0 6px;background:linear-gradient(180deg,#2e333c,#14171d);border:1px solid #ffffff2e;border-bottom:none;border-radius:9px 9px 3px 3px;transform:perspective(120px) rotateX(18deg);color:#dbe6f4;font-size:10px;letter-spacing:2px;box-shadow:0 -3px 8px #0008,inset 0 1px 0 #ffffff30;cursor:pointer}
+.flap{display:flex;align-items:center;justify-content:center;gap:5px;margin:-12px auto 4px;width:56%;padding:9px 0 10px;background:linear-gradient(180deg,#2e333c,#14171d);border:1px solid #ffffff2e;border-bottom:none;border-radius:9px 9px 3px 3px;transform:perspective(120px) rotateX(18deg);color:#dbe6f4;font-size:10px;letter-spacing:2px;box-shadow:0 -3px 8px #0008,inset 0 1px 0 #ffffff30;cursor:pointer}
 .flap:active{background:linear-gradient(180deg,#3fd2ff,#1499d6);color:#04121c}
-.flap .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;width:11px;height:11px}
+.flap .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:16px;height:16px}
 .flap .grid i{border:1.6px solid currentColor;border-radius:2px}
 .flapspace{height:10px}
-.octa{position:relative;margin:0 auto;width:86px;height:60px;background:linear-gradient(160deg,#6b7484,#3c434f 55%,#262b34);clip-path:polygon(26% 0,74% 0,100% 22%,100% 78%,74% 100%,26% 100%,0 78%,0 22%);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px #000a)}
-.octa .well{width:70px;height:50px;touch-action:none;cursor:pointer;background:radial-gradient(120% 100% at 50% 0%,#1c2027,#05070a 75%);clip-path:polygon(28% 0,72% 0,100% 20%,100% 80%,72% 100%,28% 100%,0 80%,0 20%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 6px 14px #000}
-.vwheel{position:relative;width:40px;height:44px;transition:transform .16s cubic-bezier(.3,1.6,.5,1);border-radius:14px;cursor:pointer;touch-action:none;overflow:hidden;background:#101216;border:1px solid #ffffff26;box-shadow:inset 0 0 0 3px #000,inset -6px 0 10px #000,inset 6px 0 10px #000}
+.octa{position:relative;margin:0 auto;width:108px;height:74px;background:linear-gradient(160deg,#6b7484,#3c434f 55%,#262b34);clip-path:polygon(26% 0,74% 0,100% 22%,100% 78%,74% 100%,26% 100%,0 78%,0 22%);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 8px #000a)}
+.octa .well{width:88px;height:62px;touch-action:none;cursor:pointer;background:radial-gradient(120% 100% at 50% 0%,#1c2027,#05070a 75%);clip-path:polygon(28% 0,72% 0,100% 20%,100% 80%,72% 100%,28% 100%,0 80%,0 20%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 6px 14px #000}
+.vwheel{position:relative;width:52px;height:56px;transition:transform .16s cubic-bezier(.3,1.6,.5,1);border-radius:14px;cursor:pointer;touch-action:none;overflow:hidden;background:#101216;border:1px solid #ffffff26;box-shadow:inset 0 0 0 3px #000,inset -6px 0 10px #000,inset 6px 0 10px #000}
 .vwheel .knurl{position:absolute;left:5px;right:5px;top:-40px;bottom:-40px;background:repeating-linear-gradient(45deg,#ffffff30 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,#ffffff30 0 2px,transparent 2px 6px),linear-gradient(90deg,#2c313a,#454d5a 50%,#23272f)}
 .vwheel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000d,transparent 30%,transparent 70%,#000d)}
 .chev{pointer-events:none;position:absolute;right:0;top:50%;transform:translateY(-50%);color:#c9d4e4;font-size:16px;font-weight:300}
@@ -55,23 +55,23 @@ input[type=range]{flex:1;accent-color:#25c8ff;height:22px}
 .arrows{display:flex;justify-content:space-between;padding:1px 12px 0;color:#dbe6f4;font-size:11px;line-height:1}
 .arrows span{opacity:.35;transition:.15s}
 .arrows span.on{opacity:1;color:#ffb02e;text-shadow:0 0 9px #ffb02e}
-.mode{width:48px;height:44px;border-radius:11px;background:linear-gradient(180deg,#262b34,#05070a 30%,#05070a 70%,#1d2129);border:1px solid #ffffff30;box-shadow:inset 0 2px 3px #ffffff30,inset 0 -3px 6px #000;display:flex;flex-direction:column;overflow:hidden}
-.mode button{flex:1;min-height:18px;border:none;background:transparent;color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.mode{width:60px;height:56px;border-radius:11px;background:linear-gradient(180deg,#262b34,#05070a 30%,#05070a 70%,#1d2129);border:1px solid #ffffff30;box-shadow:inset 0 2px 3px #ffffff30,inset 0 -3px 6px #000;display:flex;flex-direction:column;overflow:hidden}
+.mode button{flex:1;min-height:24px;font-size:20px;border:none;background:transparent;color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .mode button:active{background:#25c8ff33}
 .mode .lbl{flex:.7;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}
 .cap{text-align:center;font-size:9px;color:#9aa7ba;letter-spacing:.5px;margin-top:2px;line-height:1.2}
-.slot{position:relative;margin-top:3px;height:28px;border-radius:9px;background:repeating-linear-gradient(0deg,#05070a 0 3px,#1a1e26 3px 5px);border:1px solid #000;box-shadow:inset 0 3px 9px #000,inset 0 -1px 0 #ffffff22;overflow:hidden}
+.slot{position:relative;margin-top:5px;height:36px;border-radius:9px;background:repeating-linear-gradient(0deg,#05070a 0 3px,#1a1e26 3px 5px);border:1px solid #000;box-shadow:inset 0 3px 9px #000,inset 0 -1px 0 #ffffff22;overflow:hidden}
 .slot .zones{position:absolute;inset:0;display:flex;z-index:2}
 .slot .zones button{flex:1;border:none;background:transparent;cursor:pointer}
-.knob{position:absolute;top:3px;left:50%;width:38px;height:22px;margin-left:-19px;border-radius:8px;background:linear-gradient(160deg,#3d4450,#14171d 70%);border:1px solid #ffffff2e;box-shadow:0 4px 9px #000c,inset 0 1px 0 #ffffff38;transition:transform .18s cubic-bezier(.3,1.4,.5,1);display:flex;align-items:flex-start;justify-content:center;padding-top:2px;color:#e8edf5;font-size:8px;font-weight:700;letter-spacing:1px;z-index:1}
-.knob.bow{width:48px;margin-left:-24px;clip-path:polygon(0 12%,32% 38%,68% 38%,100% 12%,100% 88%,68% 62%,32% 62%,0 88%);border:none}
+.knob{position:absolute;top:4px;left:50%;width:46px;height:28px;margin-left:-23px;border-radius:8px;background:linear-gradient(160deg,#3d4450,#14171d 70%);border:1px solid #ffffff2e;box-shadow:0 4px 9px #000c,inset 0 1px 0 #ffffff38;transition:transform .18s cubic-bezier(.3,1.4,.5,1);display:flex;align-items:flex-start;justify-content:center;padding-top:2px;color:#e8edf5;font-size:8px;font-weight:700;letter-spacing:1px;z-index:1}
+.knob.bow{width:56px;margin-left:-28px;clip-path:polygon(0 12%,32% 38%,68% 38%,100% 12%,100% 88%,68% 62%,32% 62%,0 88%);border:none}
 .lighticons{display:flex;justify-content:space-between;padding:2px 14px 0;color:#dbe6f4;font-size:10.5px;line-height:1}
 .lighticons span{opacity:.35}
 .lighticons span.on{opacity:1;color:#ffd34d;text-shadow:0 0 8px #ffb02e}
-.rounds{display:flex;justify-content:space-around;margin-top:3px}
-.rbtn{width:39px;height:39px;border-radius:50%;border:2px solid #0a0c10;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px #000c,inset 0 2px 3px #ffffff55,inset 0 -7px 12px #00000066;transition:transform .06s}
+.rounds{display:flex;justify-content:space-around;margin-top:8px}
+.rbtn{width:50px;height:50px;border-radius:50%;border:2px solid #0a0c10;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px #000c,inset 0 2px 3px #ffffff55,inset 0 -7px 12px #00000066;transition:transform .06s}
 .rbtn:active{transform:translateY(2px) scale(.97)}
-.rbtn svg{width:17px;height:17px}
+.rbtn svg{width:22px;height:22px}
 .rbtn.red{background:radial-gradient(circle at 36% 30%,#ff6b74,#e0111f 58%,#8f0a14)}
 .rbtn.red svg{fill:#fff}
 .rbtn.black{background:radial-gradient(circle at 36% 30%,#3a414d,#101216 65%)}
@@ -98,7 +98,7 @@ input[type=range]{flex:1;accent-color:#25c8ff;height:22px}
 .autostop{position:absolute;left:10px;bottom:10px;z-index:6;display:none;border:1px solid #ffffff44;background:#05070b99;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
 body.auto-full.auto-running .autostop{display:block}
 body.auto-full{padding:0;overflow:hidden;background:#000}
-body.auto-full header,body.auto-full .meta,body.auto-full .actions,body.auto-full .panel,body.auto-full footer{display:none}
+body.auto-full header,body.auto-full .meta,body.auto-full .actions,body.auto-full .panel,body.auto-full footer,body.auto-full #dock{display:none!important}
 body.auto-full .stage{position:fixed;inset:0;margin:0;border:none;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;background:#000}
 body.auto-full canvas{width:100vw;height:100vh;object-fit:contain}
 .autobadge .rec{width:8px;height:8px;border-radius:50%;background:#fe2c55;animation:blink 1s steps(2) infinite}
@@ -116,7 +116,36 @@ body.auto-full canvas{width:100vw;height:100vh;object-fit:contain}
 .throttle.holding .grip{box-shadow:0 0 0 2px #ffd34d,0 0 20px #ffd34d66,inset 0 2px 3px #ffffff40}
 footer{padding:0 16px 6px;color:#66748a;font-size:11.5px;line-height:1.7;text-align:center}
 
-/* ===== v4.6 毛玻璃 Dock + 页面 ===== */
+
+/* ===== v1.1.6 车把对齐/背光/返回小块 ===== */
+.bars{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.pod{display:grid;grid-template-rows:78px 15px 36px 56px;align-content:start;padding-top:12px}
+.pod .octa{align-self:center}
+.arrows,.lighticons{height:15px;align-items:center}
+.slot{margin-top:0;align-self:center}
+.rounds{margin-top:0;align-self:center}
+.flap{position:absolute;top:6px;left:6px;width:42px;margin:0;padding:6px 0 7px;z-index:4;border-radius:9px;transform:none}
+.flapspace{display:none}
+.pod .rbtn svg,.pod .flap .grid{filter:drop-shadow(0 0 5px rgba(160,220,255,.95)) drop-shadow(0 0 12px rgba(80,180,255,.55))}
+.pod .rbtn{box-shadow:0 5px 12px #000c,inset 0 2px 3px #ffffff55,inset 0 -7px 12px #00000066,0 0 16px rgba(110,200,255,.38)}
+.pod .rbtn.red{box-shadow:0 5px 12px #000c,inset 0 2px 3px #ffffff55,inset 0 -7px 12px #00000066,0 0 16px rgba(255,70,80,.5)}
+.pod .rbtn.green{box-shadow:0 5px 12px #000c,inset 0 2px 3px #ffffff55,inset 0 -7px 12px #00000066,0 0 18px rgba(120,255,90,.55);text-shadow:0 0 8px rgba(220,255,200,.9)}
+.mode button{color:#dff2ff;text-shadow:0 0 8px rgba(140,215,255,.95),0 0 16px rgba(80,180,255,.6)}
+.vwheel{box-shadow:inset 0 0 0 3px #000,inset -6px 0 10px #000,inset 6px 0 10px #000,0 0 14px rgba(110,200,255,.35)}
+.chev,.chevL{color:#dff2ff;text-shadow:0 0 8px rgba(140,215,255,.9)}
+.knob{box-shadow:0 4px 9px #000c,inset 0 1px 0 #ffffff38,0 0 12px rgba(110,200,255,.3)}
+.arrows span,.lighticons span{text-shadow:0 0 7px rgba(140,215,255,.65)}
+/* ===== v1.1.6 苹果式展开/收回 ===== */
+#detailOverlay{transition:opacity .32s ease}
+#detailOverlay .detailCard{transform-origin:var(--ox,50%) var(--oy,40%);transition:transform .42s cubic-bezier(.22,1.25,.36,1),opacity .3s ease}
+#detailOverlay.zooming .detailCard{transform:scale(.12);opacity:0}
+.page.active{animation:pageZoom .38s cubic-bezier(.22,1.2,.36,1)}
+@keyframes pageZoom{from{transform:scale(.965);opacity:.4}to{transform:scale(1);opacity:1}}
+.seatpop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:200;background:rgba(10,16,26,.92);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 30px;color:#fff;font-size:17px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.22,1.4,.36,1);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.seatpop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.seatpop .lid{display:block;font-size:40px;margin-bottom:6px;transition:transform .45s cubic-bezier(.22,1.4,.36,1);transform-origin:bottom left}
+.seatpop.show .lid{transform:rotate(-38deg) translateY(-4px)}
+/* ===== v1.1.6 毛玻璃 Dock + 页面 ===== */
 html,body{height:100%;overflow:hidden}body{padding:0;margin:0;background:radial-gradient(130% 55% at 50% -8%,#1d2c47 0%,#0d1320 45%,#070a11 100%)}
 .page{display:none;position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:118px;box-sizing:border-box}
 .page.active{display:block;animation:pageIn .45s cubic-bezier(.22,1.25,.36,1)}
@@ -165,7 +194,7 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 .tcard .dl{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:#9fb0c6;font-size:12.5px}
 .tcard .dlic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(63,210,255,.16);color:#3fd2ff;font-size:15px;border:1px solid rgba(63,210,255,.35)}
 #detailOverlay{display:none;position:fixed;inset:0;z-index:110;background:rgba(5,8,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:auto;padding:18px 16px 110px;box-sizing:border-box}
-#detailOverlay.show{display:block;animation:pageIn .4s cubic-bezier(.22,1.25,.36,1)}
+#detailOverlay.show{display:block}
 .detailCard{border-radius:26px;overflow:hidden;max-width:560px;margin:26px auto 0}
 .detailCard .thumb{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:#5b6b82;overflow:hidden}
 .detailCard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -188,6 +217,329 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 .setrow .val{color:#8b98ac;font-size:13.5px;white-space:nowrap}
 .setrow .chev2{color:#5b6b82;font-size:17px}
 #toast{bottom:104px;z-index:130}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.actions>*{min-width:0;text-align:center}
+.savebtn{border:none;font:inherit;font-weight:800;border-radius:16px;padding:14px 6px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;cursor:pointer}
+.hotcard .thumb canvas{width:100%;height:100%;display:block}
+.detailIntro{color:#c9d4e4;font-size:14.5px;line-height:1.75;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin:0 0 14px;white-space:pre-wrap}
+#disclaimerOverlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(3,5,9,.82);backdrop-filter:blur(16px);padding:22px 16px;box-sizing:border-box;overflow:auto}
+#disclaimerOverlay.show{display:block}
+.disclaimerCard{max-width:560px;margin:36px auto;border-radius:26px;padding:24px;line-height:1.8;color:#dbe6f4}
+.disclaimerCard h3{margin:0 0 12px;color:#fff}
+#flashLog{white-space:pre-wrap;word-break:break-word;color:#aeb9ca;font-size:13px;line-height:1.7;padding:0 18px 16px}
+.flashIp{display:flex;gap:8px;padding:0 18px 14px}.flashIp input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:11px;font:inherit}
+.flashIp button{border:none;border-radius:12px;padding:0 16px;background:#3fd2ff;color:#04121c;font-weight:800;font:inherit}
+
+/* ===== v1.1.6 连接页/庆祝/最近预览 ===== */
+.steps{display:flex;align-items:flex-start;margin:16px 18px 4px}
+.stepdot{flex:none;width:34px;text-align:center;color:#8b98ac;font-size:11px;font-weight:700}
+.stepdot i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-style:normal;font-size:14px;transition:all .35s}
+.stepdot.on{color:#7fe3ff}.stepdot.on i{background:linear-gradient(135deg,#3fd2ff,#1499d6);color:#04121c;box-shadow:0 0 0 5px rgba(63,210,255,.18),0 8px 20px rgba(63,210,255,.35)}
+.stepdot.done{color:#4ade80}.stepdot.done i{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;border-color:transparent}
+.stepline{flex:1;height:2px;margin-top:15px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+.stepline i{display:block;height:100%;width:0;background:#4ade80;transition:width .5s}
+.stepcard{margin:14px 16px;border-radius:22px;padding:16px 18px;transition:opacity .3s}
+.stepcard h3{margin:0 0 4px;font-size:17px}
+.stepcard .hint{color:#8b98ac;font-size:13px;line-height:1.6}
+.stepcard .body{margin-top:12px}
+.stepcard.locked{opacity:.45}
+.stepcard.done .body{display:none}
+.stepcard .doneTag{display:none;color:#4ade80;font-size:13.5px;font-weight:700;margin-top:4px}
+.stepcard.done .doneTag{display:block}
+.devlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dev{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:#e8edf5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;cursor:pointer}
+.dev:active{background:rgba(63,210,255,.16)}
+.dev .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev .tag{flex:none;font-size:11px;font-weight:800;color:#04121c;background:linear-gradient(135deg,#ffd34d,#f5a623);border-radius:999px;padding:3px 9px}
+.dev .rssi{flex:none;color:#8b98ac;font-size:12px}
+.checkrow{display:flex;align-items:center;gap:8px;color:#aeb9ca;font-size:13.5px;margin-top:12px;cursor:pointer}
+.checkrow input{width:18px;height:18px;accent-color:#3fd2ff}
+.flame{color:#ff9f43;font-weight:800}
+#celeOverlay{display:none;position:fixed;inset:0;z-index:320;background:rgba(3,5,9,.78);backdrop-filter:blur(14px);overflow:hidden}
+#celeOverlay.show{display:block}
+.celeCard{position:relative;max-width:420px;margin:22vh auto 0;border-radius:28px;padding:30px 24px;text-align:center;animation:celePop .55s cubic-bezier(.22,1.5,.36,1)}
+@keyframes celePop{from{opacity:0;transform:scale(.8) translateY(30px)}to{opacity:1;transform:none}}
+.celeCard .bigcheck{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#4ade80,#16a34a);display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;box-shadow:0 16px 40px rgba(74,222,128,.45)}
+.celeCard h3{margin:0 0 6px;font-size:22px}
+.celeCard p{color:#aeb9ca;font-size:14px;line-height:1.7;margin:0 0 8px}
+.confetti{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+
+/* ===== v1.1.6 苹果式优化：弹性动效/留白/浅色/搜索 ===== */
+button,.filebtn,.uploadpill,.seg span,.dev,.tcard,.hotcard{transition:transform .28s cubic-bezier(.22,1.5,.36,1),background .2s,box-shadow .2s}
+button:active,.filebtn:active,.uploadpill:active{transform:scale(.96)}
+#bars .rbtn:active{transform:scale(.9)}
+#bars .flap:active{transform:perspective(120px) rotateX(18deg) scale(.94)}
+#bars .mode button:active{transform:scale(.92)}
+#dock button:active{transform:scale(.93)}
+.carousel{scroll-behavior:smooth}
+.page{padding-bottom:124px}
+.shophead,.pagehead{padding-left:20px;padding-right:20px}
+#plazaList,#mineList{gap:14px;padding:14px 18px 10px}
+.searchbar{display:flex;gap:8px;margin:14px 18px 2px}
+.searchbar input{flex:1;min-width:0;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 18px;color:#fff;font:inherit;font-size:14.5px;outline:none;backdrop-filter:blur(14px)}
+.searchbar input::placeholder{color:#8b98ac}
+.cats{display:flex;gap:8px;margin:10px 18px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#aeb9ca;font:inherit;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px;cursor:pointer}
+.cats button.on{background:linear-gradient(180deg,#fff,#dbe6f4);color:#0b1220}
+body.light{background:radial-gradient(130% 55% at 50% -8%,#ffffff 0%,#eef2f8 45%,#dfe7f2 100%);color:#101828}
+body.light .glass{background:rgba(255,255,255,.72);border-color:rgba(16,24,40,.1);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(16,24,40,.12)}
+body.light .setrow{color:#101828;border-top-color:rgba(16,24,40,.08)}
+body.light .setrow:active{background:rgba(16,24,40,.05)}
+body.light .setrow .val,body.light .pagehead .sub2,body.light .setgroup .gtitle,body.light .tcard .by,body.light .detailCard .meta2,body.light .stepcard .hint{color:#5b6b82}
+body.light .tabs button,body.light .cats button{background:rgba(255,255,255,.7);color:#344054;border-color:rgba(16,24,40,.12)}
+body.light .tabs button.on,body.light .cats button.on{background:#101828;color:#fff}
+body.light .seg{background:rgba(16,24,40,.07);border-color:rgba(16,24,40,.1)}
+body.light .seg span{color:#5b6b82}body.light .seg span.on{background:#101828;color:#fff}
+body.light .searchbar input{background:rgba(255,255,255,.85);color:#101828;border-color:rgba(16,24,40,.12)}
+body.light .dev{background:rgba(255,255,255,.8);color:#101828;border-color:rgba(16,24,40,.1)}
+body.light .detailIntro{background:rgba(16,24,40,.05);color:#344054;border-color:rgba(16,24,40,.1)}
+body.light #detailOverlay{background:rgba(230,236,245,.7)}
+body.light .panel{background:linear-gradient(180deg,#ffffff,#eef2f8);border-color:rgba(16,24,40,.1)}
+body.light .pill{background:#fff;color:#344054;border-color:rgba(16,24,40,.12)}
+body.light .sub{color:#5b6b82}
+body.light #dock{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.5));border-color:rgba(16,24,40,.12)}
+body.light #dock button{color:#344054}
+body.light #dock button.on{background:#101828;color:#fff}
+body.light .flashIp input{background:#fff;color:#101828;border-color:rgba(16,24,40,.15)}
+body.light .bigbtn.ghost{background:rgba(16,24,40,.06);color:#101828;border-color:rgba(16,24,40,.12)}
+body.light footer{color:#8b98ac}
+.reconnect{margin:14px 16px 0;border-radius:22px;padding:16px 18px;display:none}
+.reconnect.show{display:block}
+.reconnect h3{margin:0 0 4px;font-size:16px}
+.reconnect .hint{color:#8b98ac;font-size:13px}
+
+/* ===== v1.1.4 车把一比一复刻（照实拍图） ===== */
+.bars{gap:10px}
+.pod{grid-template-rows:96px 20px 44px 60px;padding:16px 10px 8px;border-radius:20px;border:1px solid #000;
+ background:linear-gradient(165deg,#3a3d40 0%,#232527 34%,#151719 78%,#0e0f11 100%);
+ box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -18px 28px #000c,0 10px 24px #000b}
+.pod::before{content:"";position:absolute;left:8px;right:8px;top:14px;bottom:66px;border-radius:15px;z-index:0;
+ background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(160deg,#7d838c 0%,#565c64 30%,#3c4148 62%,#2b2f35 100%);
+ border:1px solid #ffffff38;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -14px 22px #00000059,inset 2px 0 6px #ffffff14,0 2px 6px #0009}
+.pod>*{position:relative;z-index:1}
+/* 返回拨片：顶部梯形黑塑料，田字背光 */
+.flap{top:-2px;left:14px;width:64px;padding:9px 0 10px;border:none;border-radius:7px 12px 4px 4px;
+ clip-path:polygon(0 18%,78% 0,100% 62%,92% 100%,0 100%);
+ background:linear-gradient(180deg,#43464a,#1b1d1f 70%);color:#eef4fb;
+ box-shadow:none;filter:drop-shadow(0 4px 5px #000c)}
+.flap .grid{width:17px;height:17px;gap:2.5px}
+.flap .grid i{border:1.7px solid #eef4fb;border-radius:2.5px;box-shadow:0 0 6px #cfe6ffcc,inset 0 0 4px #cfe6ff88}
+#bars .flap:active{transform:scale(.94);background:linear-gradient(180deg,#4c5054,#222426)}
+/* 八角凹槽：竖八角枪灰斜面 + 深黑井 */
+.octa{width:98px;height:94px;clip-path:polygon(30% 0,70% 0,100% 24%,100% 76%,70% 100%,30% 100%,0 76%,0 24%);
+ background:linear-gradient(155deg,#9aa1a9 0%,#6a7078 34%,#43484f 68%,#2e3238 100%);
+ filter:drop-shadow(0 3px 5px #000a) drop-shadow(inset 0 0 0 #000)}
+.octa .well{width:66px;height:82px;clip-path:polygon(26% 0,74% 0,100% 18%,100% 82%,74% 100%,26% 100%,0 82%,0 18%);
+ background:radial-gradient(110% 90% at 50% 6%,#26292d,#060708 72%)}
+.chev,.chevL{font-size:19px;color:#f2f6fb;text-shadow:0 0 7px #d6e9ffcc}
+.chev{right:-16px}.chevL{left:-16px}
+/* 滚轮：窄轮菱形滚花 */
+.vwheel{width:32px;height:80px;border-radius:16px;border:none;background:#0a0b0c;
+ box-shadow:inset -7px 0 9px #000,inset 7px 0 9px #000,inset 0 10px 12px #000,inset 0 -10px 12px #000}
+.vwheel .knurl{left:3px;right:3px;
+ background:repeating-linear-gradient(45deg,#cfd6de55 0 1.6px,transparent 1.6px 5px),repeating-linear-gradient(-45deg,#cfd6de55 0 1.6px,transparent 1.6px 5px),linear-gradient(90deg,#17191b,#4a4f55 48%,#5d646c 52%,#1c1e20)}
+.vwheel::after{background:linear-gradient(180deg,#000e,transparent 26%,transparent 74%,#000e)}
+/* MODE 亮面黑拨键 */
+.mode{width:56px;height:82px;border-radius:13px;border:1px solid #000;
+ background:linear-gradient(105deg,#3c4045 0%,#0b0c0d 26%,#17191b 52%,#050606 78%,#26292c 100%);
+ box-shadow:inset 0 2px 3px #ffffff4d,inset 0 -8px 14px #000,0 4px 9px #000b}
+.mode button{font-size:19px;font-weight:300;color:#f4f8fc;text-shadow:0 0 8px #d6e9ff}
+.mode .lbl{font-size:10.5px;letter-spacing:1.5px;color:#f4f8fc;border:none;text-shadow:0 0 8px #d6e9ff}
+/* 图标行：白背光 */
+.arrows,.lighticons{height:20px;padding:0 16px;color:#f2f6fb}
+.arrows span{font-size:15px;opacity:.92;text-shadow:0 0 7px #d6e9ff99}
+.arrows span.on{color:#ffb02e;text-shadow:0 0 10px #ffb02e}
+.lighticons span{font-size:12px;opacity:.55;text-shadow:0 0 6px #d6e9ff77}
+.lighticons span.on{opacity:1;color:#fff;text-shadow:0 0 9px #ffe9a8}
+/* 滑槽：黑横纹凹槽 + 厚拨块 */
+.slot{height:42px;border-radius:9px;border:1px solid #000;
+ background:repeating-linear-gradient(0deg,#08090a 0 2.5px,#232629 2.5px 4.5px);
+ box-shadow:inset 0 5px 11px #000,inset 0 -1px 0 #ffffff26}
+.knob{top:3px;width:48px;height:36px;margin-left:-24px;border-radius:9px;border:1px solid #000;
+ background:linear-gradient(160deg,#4a4e52,#1d1f21 65%,#101112);
+ box-shadow:0 5px 10px #000d,inset 0 1px 0 #ffffff4d,inset 0 -6px 9px #000;
+ padding-top:3px;font-size:9px;letter-spacing:1.5px;color:#f2f6fb;text-shadow:0 0 6px #d6e9ff99}
+.knob.bow{width:64px;margin-left:-32px;border:none;border-radius:0;
+ clip-path:polygon(0 8%,30% 34%,70% 34%,100% 8%,100% 92%,70% 66%,30% 66%,0 92%);
+ background:linear-gradient(180deg,#45494d,#191b1d 60%,#0e0f10)}
+/* 圆钮：黑圈座 + 亮面钮面 */
+.rounds{padding:0 6px}
+.rbtn{width:54px;height:54px;border:5px solid #0a0b0c;
+ box-shadow:0 6px 13px #000d,inset 0 2px 4px #ffffff66,inset 0 -8px 13px #00000073,0 0 0 1px #ffffff1f}
+.rbtn svg{width:23px;height:23px}
+.pod .rbtn svg{filter:drop-shadow(0 0 5px #eaf4ffcc)}
+.rbtn.red{background:radial-gradient(circle at 36% 28%,#ff7a80,#e3000f 55%,#9c000c)}
+.rbtn.black{background:radial-gradient(circle at 36% 28%,#43484e,#101214 62%,#050606)}
+.rbtn.black svg{fill:#f2f6fb}
+.rbtn.green{background:radial-gradient(circle at 36% 28%,#b6f56e,#63e30a 55%,#3da304);color:#fff}
+.rbtn.green svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rbtn .tri{border-left-width:9px;border-right-width:9px;border-bottom:16px solid transparent;position:relative;filter:none}
+.rbtn .tri::before{content:"";position:absolute;left:-9px;top:1px;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid #ff2233;filter:drop-shadow(0 0 6px #ff2233aa)}
+.rbtn .tri::after{content:"";position:absolute;left:-5.5px;top:6px;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-bottom:10px solid #101214}
+
+/* ===== v1.1.5 车把重做（干净实拍图，左右同高同底边） ===== */
+.bars{gap:10px;margin-top:18px;align-items:stretch}
+.pod{height:252px;grid-template-rows:94px 20px 44px 60px;padding:14px 12px 6px;border-radius:19px;overflow:visible;
+ background:linear-gradient(168deg,#34373a 0%,#1e2022 38%,#121314 78%,#0c0d0e 100%);
+ box-shadow:inset 0 1px 0 #ffffff33,inset 0 -20px 30px #000d,0 10px 24px #000b}
+.pod::before{left:9px;right:9px;top:11px;bottom:62px;border-radius:15px;
+ background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(158deg,#828a93 0%,#5b6169 32%,#3e434a 64%,#2c3036 100%)}
+.pod>.flap{position:absolute;top:-15px;left:20px;width:60px;height:25px;padding:5px 0 6px;z-index:5;
+ clip-path:polygon(4% 22%,72% 0,100% 58%,94% 100%,0 100%);
+ background:linear-gradient(180deg,#3f4246,#191b1d 72%);border:none;border-radius:0;
+ filter:drop-shadow(0 4px 5px #000c)}
+.pod>.flap .grid{width:14px;height:14px;gap:2px}
+.pod>.flap .grid i{border-width:1.5px;border-radius:2px}
+.octa{width:96px;height:92px}
+.octa .well{width:64px;height:80px}
+.vwheel{width:30px;height:78px}
+.mode{width:54px;height:80px}
+.arrows,.lighticons{height:20px;padding:0 14px;align-items:center}
+.slot{height:42px;margin:0 2px}
+.rounds{height:60px;padding:0 8px;align-items:center}
+.rbtn{width:53px;height:53px;flex:none}
+
+.chev{right:5px;z-index:3}.chevL{left:5px;z-index:3}
+.lighticons svg{vertical-align:-3px;filter:drop-shadow(0 0 5px #d6e9ff99)}
+
+/* ===== v1.1.6 拟物车把 + 详情精简 ===== */
+.detailCard{position:relative}
+.detailClose{position:absolute;top:14px;left:14px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,22,.55);backdrop-filter:blur(12px);color:#fff;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0009,inset 0 1px 0 #ffffff55;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.detailClose:active{transform:scale(.88)}
+.setDefaultHome{display:block;margin:8px auto 0;background:none;border:none;color:#7dd3fc;font-size:12.5px;letter-spacing:1px;cursor:pointer;padding:4px 10px}
+.setDefaultHome:active{transform:scale(.94)}
+/* 壳体：哑光塑料 + 侧面握把暗示 + 顶光 */
+.bars{gap:12px}
+.pod{height:258px;border-radius:22px;
+ background:radial-gradient(120% 60% at 50% -10%,#4a4d50 0%,transparent 55%),linear-gradient(168deg,#33363a 0%,#1d1f21 40%,#111214 80%,#0a0b0c 100%);
+ box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -22px 34px #000e,inset 3px 0 10px #ffffff10,inset -3px 0 10px #000a,0 14px 30px #000c}
+.pod::before{left:10px;right:10px;top:12px;bottom:64px;border-radius:16px;
+ background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px),radial-gradient(130% 90% at 50% 0%,#9aa2ab 0%,transparent 60%),linear-gradient(158deg,#868e97 0%,#5d646d 32%,#3f454d 64%,#2a2e34 100%);
+ border:1px solid #ffffff45;box-shadow:inset 0 1px 0 #ffffff80,inset 0 -16px 24px #00000066,inset 2px 0 8px #ffffff1c,inset -2px 0 8px #00000055,0 3px 8px #000a}
+/* 返回拨片：小梯形压在壳体上沿，按压行程 */
+.pod>.flap{top:-14px;left:22px;width:58px;height:24px;transition:transform .12s ease,filter .12s ease}
+#bars .flap:active{transform:translateY(2px) scale(.96)}
+/* 八角凹槽：深井 + 斜面高光 */
+.octa{filter:drop-shadow(0 4px 6px #000b)}
+.octa .well{box-shadow:inset 0 10px 18px #000,inset 0 -6px 12px #ffffff14}
+.vwheel{box-shadow:inset -8px 0 10px #000,inset 8px 0 10px #000,inset 0 12px 14px #000,inset 0 -12px 14px #000,0 0 0 1px #ffffff14}
+.vwheel .knurl{background:repeating-linear-gradient(45deg,#e2e8f066 0 1.4px,transparent 1.4px 4.6px),repeating-linear-gradient(-45deg,#e2e8f066 0 1.4px,transparent 1.4px 4.6px),linear-gradient(90deg,#101214,#565d66 46%,#78818c 52%,#17191c)}
+/* MODE 亮面拨键：镜面反光带 + 按压行程 */
+.mode{background:linear-gradient(112deg,#4a4f55 0%,#0a0b0c 24%,#23262a 46%,#050606 62%,#2e3237 100%);box-shadow:inset 0 2px 3px #ffffff59,inset 0 -10px 16px #000,0 5px 11px #000c}
+.mode button{transition:transform .1s ease}
+.mode button:active{transform:translateY(2px) scale(.92)}
+/* 滑槽：凹轨 + 拨块顶面，拖动跟手 */
+.slot{box-shadow:inset 0 6px 13px #000,inset 0 -1px 0 #ffffff2e,0 1px 0 #ffffff1a}
+.slot.dragging .knob{transition:none}
+.knob{transition:transform .22s cubic-bezier(.3,1.35,.45,1);background:linear-gradient(165deg,#5a5f65,#232629 55%,#121315);box-shadow:0 6px 12px #000e,inset 0 1px 0 #ffffff66,inset 0 -7px 10px #000}
+.knob:active{box-shadow:0 2px 5px #000e,inset 0 1px 0 #ffffff66,inset 0 -4px 7px #000}
+/* 圆钮：凸面钮 + 黑圈座 + 按压行程 */
+.rbtn{transition:transform .1s ease,box-shadow .1s ease;box-shadow:0 7px 15px #000e,inset 0 3px 5px #ffffff73,inset 0 -9px 14px #00000080,0 0 0 1px #ffffff26}
+.rbtn:active{transform:translateY(3px) scale(.95);box-shadow:0 2px 6px #000e,inset 0 2px 4px #ffffff55,inset 0 -5px 9px #00000080,0 0 0 1px #ffffff26}
+
+/* ===== v1.1.7 跟手/主题色/详情并排/首页主题 ===== */
+.slot,.octa .well,.vwheel{touch-action:none}
+.slot .zones button{touch-action:none}
+.detailClose{width:auto;height:40px;padding:0 16px 0 12px;border-radius:999px;font-size:16px;font-weight:700;letter-spacing:.5px;background:rgba(10,14,22,.68)}
+.detailActions{display:flex;gap:8px;margin-top:12px}
+.detailActions .bigbtn{flex:1;width:auto;margin-top:0;padding:14px 2px;font-size:15px;white-space:nowrap}
+#homeThemeOverlay{display:none;position:fixed;inset:0;z-index:130;background:rgba(5,8,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:auto;padding:18px 16px 110px;box-sizing:border-box}
+#homeThemeOverlay.show{display:block}
+.homeThemeCard{position:relative;border-radius:26px;max-width:560px;margin:26px auto 0;padding:58px 18px 18px}
+.homeThemeCard h3{margin:0;font-size:21px;font-weight:800}
+.homeThemeCard .meta2{color:#8b98ac;font-size:13px;margin:6px 0 14px}
+#homeThemeList{display:flex;flex-direction:column;gap:8px}
+#homeThemeList .dev .check{flex:none;color:#4ade80;font-weight:800}
+/* 赛车红黑 */
+body.race{background:radial-gradient(130% 55% at 50% -8%,#3d0a10 0%,#160507 48%,#070203 100%);color:#f7e8e9}
+body.race .glass{background:rgba(38,12,16,.72);border-color:rgba(255,90,100,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.5)}
+body.race .setrow{color:#f7e8e9;border-top-color:rgba(255,255,255,.08)}
+body.race .setrow .val,body.race .pagehead .sub2,body.race .setgroup .gtitle,body.race .tcard .by,body.race .detailCard .meta2,body.race .stepcard .hint,body.race .homeThemeCard .meta2{color:#c99aa0}
+body.race .tabs button.on,body.race .cats button.on,body.race .seg span.on{background:linear-gradient(180deg,#ff3b47,#c40f1d);color:#fff}
+body.race .bigbtn.primary{background:linear-gradient(135deg,#ff3b47,#c40f1d);color:#fff;box-shadow:0 10px 26px rgba(255,40,55,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+body.race #dock{background:linear-gradient(180deg,rgba(52,16,20,.78),rgba(24,7,10,.62));border-color:rgba(255,90,100,.28)}
+body.race #dock button{color:#d8b7bb}body.race #dock button.on{background:linear-gradient(180deg,#ff3b47,#c40f1d);color:#fff}
+body.race .gears button.on{background:linear-gradient(180deg,#ff3b47,#c40f1d);color:#fff;border-color:#ff8a92;box-shadow:0 0 14px rgba(255,40,55,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+body.race .searchbar input{background:rgba(255,255,255,.08);border-color:rgba(255,90,100,.25)}
+body.race .checkrow input{accent-color:#ff3b47}
+/* 薄荷绿 */
+body.mint{background:radial-gradient(130% 55% at 50% -8%,#ffffff 0%,#e7f8ef 45%,#cdeedd 100%);color:#0c2b21}
+body.mint .glass{background:rgba(255,255,255,.74);border-color:rgba(13,84,63,.13);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(13,84,63,.14)}
+body.mint .setrow{color:#0c2b21;border-top-color:rgba(13,84,63,.09)}
+body.mint .setrow:active{background:rgba(13,84,63,.05)}
+body.mint .setrow .val,body.mint .pagehead .sub2,body.mint .setgroup .gtitle,body.mint .tcard .by,body.mint .detailCard .meta2,body.mint .stepcard .hint,body.mint .homeThemeCard .meta2{color:#4d7264}
+body.mint .tabs button,body.mint .cats button{background:rgba(255,255,255,.72);color:#215444;border-color:rgba(13,84,63,.14)}
+body.mint .tabs button.on,body.mint .cats button.on,body.mint .seg span.on{background:#0f766e;color:#fff}
+body.mint .seg{background:rgba(13,84,63,.08);border-color:rgba(13,84,63,.12)}
+body.mint .seg span{color:#4d7264}
+body.mint .searchbar input{background:rgba(255,255,255,.88);color:#0c2b21;border-color:rgba(13,84,63,.14)}
+body.mint .dev{background:rgba(255,255,255,.85);color:#0c2b21;border-color:rgba(13,84,63,.12)}
+body.mint .detailIntro{background:rgba(13,84,63,.06);color:#215444;border-color:rgba(13,84,63,.12)}
+body.mint #detailOverlay,body.mint #homeThemeOverlay{background:rgba(214,242,228,.72)}
+body.mint .panel{background:linear-gradient(180deg,#ffffff,#e9f7f0);border-color:rgba(13,84,63,.12)}
+body.mint .pill{background:#fff;color:#215444;border-color:rgba(13,84,63,.14)}
+body.mint .sub{color:#4d7264}
+body.mint .bigbtn.primary{background:linear-gradient(135deg,#2dd4bf,#0f766e);color:#fff;box-shadow:0 10px 26px rgba(20,184,166,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+body.mint .bigbtn.ghost{background:rgba(13,84,63,.07);color:#0c2b21;border-color:rgba(13,84,63,.14)}
+body.mint #dock{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(226,248,238,.58));border-color:rgba(13,84,63,.14)}
+body.mint #dock button{color:#215444}body.mint #dock button.on{background:#0f766e;color:#fff}
+body.mint .flashIp input{background:#fff;color:#0c2b21;border-color:rgba(13,84,63,.16)}
+body.mint .checkrow{color:#215444}body.mint .checkrow input{accent-color:#0f766e}
+body.mint footer{color:#7ba695}
+
+#powerVeil{position:absolute;inset:0;z-index:6;background:radial-gradient(120% 100% at 50% 40%,#101216 0%,#000 70%);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .55s ease}
+#powerVeil.off{opacity:1}
+#powerVeil span{color:#5b6b82;font-size:13px;letter-spacing:3px;opacity:0;transition:opacity .4s ease .35s}
+#powerVeil.off span{opacity:1}
+
+/* ===== v1.2.2 车把收窄 + 图标加大加亮（照实物） ===== */
+.octa{width:84px;height:92px}
+.octa .well{width:56px;height:80px}
+.vwheel{width:37px;height:78px}
+.mode{width:51px;height:80px}
+.chev{right:1px;font-size:21px;font-weight:700;color:#fff;text-shadow:0 0 9px #d6e9ff}
+.chevL{left:1px;font-size:21px;font-weight:700;color:#fff;text-shadow:0 0 9px #d6e9ff}
+.arrows{padding:0 18px}
+.arrows span{font-size:19px;font-weight:800;color:#fff;text-shadow:0 0 9px #d6e9ff}
+.lighticons{padding:0 16px;align-items:center}
+.lighticons span{opacity:.6}
+#liAuto{font-size:16px!important;font-weight:800;color:#fff}
+.lighticons svg{width:19px;height:19px;vertical-align:-4px;filter:drop-shadow(0 0 6px #d6e9ffcc)}
+.lighticons span.on{opacity:1;color:#fff;text-shadow:0 0 11px #ffe9a8}
+.lighticons span.on svg{filter:drop-shadow(0 0 8px #ffe9a8)}
+.rbtn svg{width:31px;height:31px;fill:#fff;filter:drop-shadow(0 0 6px #eaf4ffee)}
+.rbtn.green svg{width:38px;height:29px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #eaffea)}
+.rbtn.green svg .bolt{fill:#fff;stroke:none}
+.rbtn .tri{border-left-width:11px;border-right-width:11px;border-bottom-width:20px}
+.rbtn .tri::before{left:-11px;border-left-width:11px;border-right-width:11px;border-bottom:20px solid #ff2233;filter:drop-shadow(0 0 8px #ff2233cc)}
+.rbtn .tri::after{left:-6.5px;top:7.5px;border-left-width:6.5px;border-right-width:6.5px;border-bottom:12px solid #101214}
+.mode button{font-size:21px}
+.mode .lbl{font-size:11.5px}
+
+/* ===== v1.2.2 油门上收/滚轮瘦身/进度条/首次配对引导 ===== */
+.bars{margin-top:14px}
+.pod{height:244px}
+.throttle{margin-top:5px}
+.panel{padding-bottom:6px}
+.vwheel{width:27px}
+.octa{width:80px}
+.octa .well{width:50px}
+.mode{width:48px}
+.flashProg{display:none;margin:14px 16px 0;border-radius:22px;padding:16px 18px}
+.flashProg.show{display:block}
+.flashProg .fpHead{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.flashProg .fpPct{color:#7fe3ff;font-size:20px;font-weight:800}
+.flashProg .fpBar{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 8px}
+.flashProg .fpFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3fd2ff,#4ade80);transition:width .25s ease}
+.flashProg .fpMsg{color:#aeb9ca;font-size:13px}
+.flashProg .fpDetail{margin-top:10px;background:none;border:none;color:#7fe3ff;font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+#flashLogWrap{display:none}
+#flashLogWrap.show{display:block}
+.pairGuide{margin-top:12px;border:1px solid rgba(255,211,77,.35);background:rgba(255,211,77,.08);border-radius:16px;padding:12px 14px;color:#e8dcc0;font-size:13px;line-height:1.75}
+.pairGuide b{color:#ffd34d}
+body.mint .pairGuide{color:#5b4a1e}
 </style>
 </head>
 <body>
@@ -197,7 +549,7 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 
 
 <div class="stage" id="stage">
-<canvas id="cv" width="854" height="480"></canvas>
+<canvas id="cv" width="854" height="480"></canvas><div id="powerVeil"><span>已关机 · 长按绿键开机</span></div>
 <div class="autobadge" id="autoBadge"><span class="rec"></span><span id="autoName">正在预览</span></div>
 <div class="autoprog" id="autoProg"></div>
 <button class="autostop" id="autoStop">⏹ 停止预览</button>
@@ -213,10 +565,12 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 </div>
 
 <div class="actions">
-<label class="filebtn" for="file">选择 .ntm 主题文件</label>
+<label class="filebtn" for="file">选择文件</label>
 <input id="file" type="file" accept=".ntm,.bin" hidden>
-<button class="autobtn" id="bAuto">一键预览全部</button>
+<button class="autobtn" id="bAuto">一键预览</button>
+<button class="savebtn" id="bSaveCurrent">保存主题</button>
 </div>
+<button class="setDefaultHome" id="bSetDefaultHome">⏻ 把当前主题设为首页主题</button>
 
 <div class="panel">
 <h2>车把按键</h2>
@@ -255,51 +609,87 @@ body.auto-full #dock{position:fixed;left:50%;bottom:14px;transform:translateX(-5
 </div>
 
 <div id="toast"></div>
-<footer>预览按 MiOS 固件手册语义渲染，与实机细微差别以仪表为准 · v4.6 · 主题本身无音频，音效为工具合成近似（非原厂采样）</footer>
+<footer>预览按 MiOS 固件手册语义渲染，与实机细微差别以仪表为准 · v1.2.2 · 主题本身无音频，音效为工具合成近似（非原厂采样）</footer>
 </div>
 
 <div class="page" id="pageThemes">
-<div class="shophead"><div><h2 id="plazaTitle">主题</h2></div><span class="uploadpill" id="uploadPill">＋ 上传主题</span></div>
+<div class="shophead"><div><h2 id="plazaTitle">主题</h2></div><label class="uploadpill" for="uploadFile">＋ 上传主题</label></div>
 <div style="padding:12px 18px 0"><div class="seg" style="display:inline-flex"><span class="on" id="segRec">推荐</span><span id="segMine">我的</span></div></div>
 <div id="recWrap"><div class="sectitle">热门精选</div>
 <div class="carousel" id="hotCarousel"><div style="color:#8b98ac;padding:10px 4px">正在加载主题…</div></div>
 <div class="dots" id="hotDots"></div>
+<div class="searchbar"><input id="plazaSearch" type="search" placeholder="搜索主题、作者…"></div>
+<div class="cats" id="plazaCats"><button data-cat="all" class="on">全部</button><button data-cat="anime">二次元</button><button data-cat="race">性能竞速</button><button data-cat="minimal">极简</button><button data-cat="tech">科技</button><button data-cat="other">其他</button></div>
 <div class="tabs"><button id="tabHot" class="on">热榜</button><button id="tabNew">最新</button><button id="tabAll">全部</button></div>
 <div id="plazaList"><div style="color:#8b98ac">正在加载主题…</div></div></div><div id="mineWrap" style="display:none"><div class="sectitle">我下载的主题</div><div id="mineList"></div></div>
 <input id="uploadFile" type="file" accept=".ntm,.bin" hidden>
 </div>
 
 <div class="page" id="pageSettings">
-<div class="pagehead"><h2>设置</h2><div class="sub2">车辆连接 · 更新 · 反馈</div></div>
-<div class="setgroup glass"><div class="gtitle">车辆</div>
-<button class="setrow" id="rowVehicle"><span class="sic" style="background:linear-gradient(160deg,#3fd2ff,#1499d6)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4l2.5 7M13 10l1.8-3.5H17"/></svg></span><span class="grow">车辆连接</span><span class="val">未连接</span><span class="chev2">›</span></button>
-<button class="setrow" id="rowEnable"><span class="sic" style="background:linear-gradient(160deg,#a78bfa,#7b2ff7)"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><span class="grow">一键启用到仪表</span><span class="val">即将上线</span><span class="chev2">›</span></button>
-</div>
+<div class="pagehead"><h2>设置</h2><div class="sub2">更新 · 音效 · 反馈</div></div>
 <div class="setgroup glass"><div class="gtitle">软件</div>
-<button class="setrow" id="rowUpdate"><span class="sic" style="background:linear-gradient(160deg,#4ade80,#16a34a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="grow">检查更新</span><span class="val" id="verVal">v4.6</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowUpdate"><span class="sic" style="background:linear-gradient(160deg,#4ade80,#16a34a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="grow">检查更新</span><span class="val" id="verVal">v1.2.2</span><span class="chev2">›</span></button>
 <button class="setrow" id="bSound"><span class="sic" style="background:linear-gradient(160deg,#ffd34d,#f5a623)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4h3.5L13 18.5v-13L7.5 10z" fill="#fff" stroke="none"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg></span><span class="grow">音效</span><span class="val" id="soundVal">开</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowFirmwareSim"><span class="sic" style="background:linear-gradient(160deg,#38bdf8,#2563eb)">◈</span><span class="grow">固件功能模拟</span><span class="val">原生设置/车辆状态</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowCarLink"><span class="sic" style="background:linear-gradient(160deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span><span class="grow">车机互联<span style="display:block;font-size:12px;color:#8b98ac;margin-top:1px">CarPlay / CarLife 投屏</span></span><span class="val">即将上线</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowDefaultTheme"><span class="sic" style="background:linear-gradient(160deg,#34d399,#059669)">⏻</span><span class="grow" style="white-space:nowrap;flex:none">首页主题</span><span class="val" id="defaultThemeVal" style="flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis">上次主题</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowTheme"><span class="sic" style="background:linear-gradient(160deg,#fbbf24,#f59e0b)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.5 1.5M18 18l1.5 1.5M19.5 4.5L18 6M6 18l-1.5 1.5"/></svg></span><span class="grow">外观</span><span class="val" id="themeVal">深色</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowDisclaimer"><span class="sic" style="background:linear-gradient(160deg,#fb7185,#e11d48)">!</span><span class="grow">免责声明</span><span class="val">刷主题前必读</span><span class="chev2">›</span></button>
 <a class="setrow" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener"><span class="sic" style="background:linear-gradient(160deg,#fe2c55,#c9184a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 5.5h16v11H9l-5 4z"/></svg></span><span class="grow">找我反馈</span><span class="val">抖音</span><span class="chev2">›</span></a>
 </div>
 <div class="setgroup glass"><div class="gtitle">关于</div>
-<div class="setrow" style="cursor:default"><span class="sic" style="background:linear-gradient(160deg,#64748b,#334155)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff"/></svg></span><span class="grow">NTM 主题预览</span><span class="val">v4.6 · 九号5寸</span></div>
+<div class="setrow" style="cursor:default"><span class="sic" style="background:linear-gradient(160deg,#64748b,#334155)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff"/></svg></span><span class="grow">NTM 主题预览</span><span class="val">v1.2.2 · 九号5寸</span></div>
 </div>
+</div>
+<div class="page" id="pageConnect">
+<div class="pagehead"><h2>连接车辆</h2><div class="sub2">手动分步 · 只刷主题，不刷固件</div></div>
+<div class="pairGuide" style="margin:0 18px 12px"><b>苹果版说明：</b>iOS 暂不支持蓝牙配对与 Wi-Fi 直连，下面的连接刷主题流程请用安卓版完成。本页保留流程与进度条样式供查看。</div>
+<div class="steps" id="stepBar">
+<div class="stepdot on" data-step="1"><i>1</i>蓝牙配对</div><div class="stepline"><i></i></div>
+<div class="stepdot" data-step="2"><i>2</i>Wi-Fi直连</div><div class="stepline"><i></i></div>
+<div class="stepdot" data-step="3"><i>3</i>测试连通</div><div class="stepline"><i></i></div>
+<div class="stepdot" data-step="4"><i>4</i>刷主题</div>
+</div>
+<div class="reconnect glass" id="reconnectCard"><h3>上次的车</h3><div class="hint" id="reconnectHint"></div><button class="bigbtn primary" id="bReconnect">一键重连</button></div>
+<div class="stepcard glass" id="step1"><h3>1. 蓝牙连接与配对</h3><div class="hint">扫描附近车辆，手动点选你自己的车，别连到别人的设备。</div><div class="doneTag" id="done1"></div>
+<div class="body"><div class="pairGuide"><b>第一次连接（新用户）：</b>仪表开机、车辆静止，手机靠近车把。点扫描后选你的车；仪表弹出配对确认时，<b>按一下车把绿色键确认</b>。配对成功后车机 Wi-Fi 会被唤醒，再做第2步。以前连过的车可直接点「一键重连」。</div><button class="bigbtn primary" id="bScanBle" style="margin-top:12px">扫描车辆</button>
+<label class="checkrow"><input type="checkbox" id="showAllBle"> 显示全部附近 BLE 设备（默认优先显示九号车辆）</label>
+<div class="devlist" id="bleList"></div></div></div>
+<div class="stepcard glass locked" id="step2"><h3>2. Wi-Fi Direct 直连车机</h3><div class="hint">搜索车机 Wi-Fi，手动点选你的车机建立直连通道。</div><div class="doneTag" id="done2"></div>
+<div class="body"><button class="bigbtn primary" id="bScanWifi">搜索车机 Wi-Fi</button>
+<div class="devlist" id="wifiList"></div></div></div>
+<div class="stepcard glass locked" id="step3"><h3>3. 测试连通</h3><div class="hint">检测车机主题服务（16869）是否响应。直连后 IP 自动填入，也可手动修改。</div><div class="doneTag" id="done3"></div>
+<div class="body"><div class="flashIp" style="padding:0"><input id="vehicleIp" placeholder="车机IP，如 192.168.49.1"><button id="bTestLink">测试连通</button></div></div></div>
+<div class="stepcard glass locked" id="step4"><h3>4. 刷主题到仪表</h3><div class="hint" id="flashThemeHint">先在主页选择或预览一个主题，或在主题详情里点「一键刷到仪表」。</div><div class="doneTag" id="done4"></div>
+<div class="body"><button class="bigbtn save" id="bFlashCurrent">刷当前主题</button></div></div>
+<div class="flashProg glass" id="flashProg"><div class="fpHead"><span>刷主题进度</span><span class="fpPct" id="fpPct">0%</span></div><div class="fpBar"><div class="fpFill" id="fpFill"></div></div><div class="fpMsg" id="fpMsg">准备中…</div><button class="fpDetail" id="fpDetail">查看详情 ▾</button></div>
+<div id="flashLogWrap"><div class="setgroup glass"><div class="gtitle">连接日志</div><div id="flashLog">按上面四步来：配对成功后每步自动收起，进入下一步。</div></div></div>
 </div>
 <div id="detailOverlay">
 <div class="detailCard glass">
+<button class="detailClose" id="detailClose" aria-label="返回">‹ 返回</button>
 <div class="thumb" id="detailThumb">预览加载中…</div>
 <div class="body">
 <h3 id="detailName">主题</h3>
-<div class="meta2" id="detailMeta"></div>
-<button class="bigbtn primary" id="detailPreview">一键预览</button>
-<button class="bigbtn save" id="detailSave">保存主题</button>
-<button class="bigbtn ghost" id="detailEnable" disabled>一键启用到仪表（即将上线）</button>
-<button class="bigbtn ghost" id="detailRemove" style="display:none;color:#ff8a8a">从「我的」移除</button><button class="bigbtn ghost" id="detailBack">‹ 返回</button>
+<div class="meta2" id="detailMeta"></div><div class="detailIntro" id="detailIntro"></div>
+<div class="detailActions"><button class="bigbtn primary" id="detailPreview">一键预览</button><button class="bigbtn save" id="detailSave">保存主题</button><button class="bigbtn ghost" id="detailEnable">刷入仪表</button></div>
 </div>
 </div>
 </div>
+<div id="homeThemeOverlay"><div class="homeThemeCard glass"><button class="detailClose" id="homeThemeClose" aria-label="返回">‹ 返回</button><h3>首页主题</h3><div class="meta2">选一个主题，打开软件就自动开机显示它</div><div id="homeThemeList"></div></div></div>
+<div id="disclaimerOverlay"><div class="disclaimerCard glass"><h3>免责声明</h3>
+<p>本软件为第三方主题预览与主题上传工具，与九号公司无隶属或授权关系，相关商标归其权利人所有。</p>
+<p>本软件只向仪表主题槽位上传主题，不刷写固件。刷主题前请确保车辆静止、电源充足、手机与仪表连接稳定；操作过程中不要锁车、断电或远离车辆。</p>
+<p>主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题的方法，风险自担。</p>
+<p>继续使用即表示你已阅读并同意以上内容。</p>
+<button class="bigbtn primary" id="disclaimerOk">我已阅读并同意</button></div></div>
+<div id="celeOverlay"><div class="celeCard glass"><div class="bigcheck">✓</div><h3>主题刷入成功</h3><p id="celeText">看看仪表，是不是已经换上了。</p>
+<a class="bigbtn primary" style="text-decoration:none;box-sizing:border-box" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener">去抖音找我反馈</a>
+<button class="bigbtn ghost" id="celeOk">好的</button></div></div>
 <nav id="dock">
 <button id="dockHome" class="on"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg>主页</button>
 <button id="dockThemes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><path d="M12 20.5c-1.5-2 .5-3.5 2.5-3.5H17a3.5 3.5 0 0 0 3.5-3.5"/></svg>主题</button>
+<button id="dockConnect"><svg viewBox="0 0 24 24"><path d="M7 8.5a7 7 0 0 1 10 0M4.5 5.5a11 11 0 0 1 15 0"/><circle cx="12" cy="14.5" r="1.6" fill="currentColor"/><path d="M12 16v5"/></svg>连接</button>
 <button id="dockSettings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>设置</button>
 </nav>
 
@@ -611,7 +1001,7 @@ class VM{
     r[R.NOS]=88;r[R.GEAR]=boot?0:st.gear;r[R.READY]=(!boot&&st.gear!==0)?1:0;r[R.NITRO]=st.nitro?1:0;
     r[R.FTP]=2.3;r[R.RTP]=2.5;r[13]=28;r[14]=30;r[R.AMB]=24;r[R.ODO]=12345;r[R.TRIP]=28.6;r[18]=2145;
     r[R.AVG]=38;r[R.MAXK]=92;r[R.HOUR]=now.getHours();r[R.MIN]=now.getMinutes();r[R.BT]=(st.settings&&st.settings.bluetooth)?1:0;r[24]=r[R.BT];r[25]=r[R.BT];
-    r[26]=84;r[27]=214;r[28]=84/214;r[R.CURSOR]=st.dock;r[R.POPT]=st.dockOn?1:0;r[R.CARD]=st.dockOn?1:0;r[R.HILL]=232;
+    r[26]=84;r[27]=214;r[28]=84/214;r[R.CURSOR]=st.dock;r[R.POPT]=(st.dockOn||st.modal!==null)?1:0;r[R.CARD]=(st.dockOn||st.modal!==null)?1:0;r[R.HILL]=232;
     r[R.BEAM]=st.beam?1:0;r[34]=4;r[R.HAZARD]=st.hazard?1:0;
     r[R.TURNL]=(!st.hazard&&st.turnL)?1:0;r[R.TURNR]=(!st.hazard&&st.turnR)?1:0;
     r[R.BOOTACT]=this.bootActive;r[R.BOOTT]=this.bootTime;r[39]=st.dock;r[40]=1;
@@ -971,7 +1361,8 @@ class VM{
     if(st.chargeStandby&&this.pkg.progs.has(8)){this.exec(8,st);return '待机充电';}
     if(st.modal!==null){
       this.bootActive=0;this.exec(1,st);
-      ctx.fillStyle='rgba(12,5,12,0.65)';ctx.fillRect(0,0,W,H);
+      // 主题自己的页面（尤其 prog9 设置）多为半透明卡片叠驾驶舱，遮罩太重会整页发暗像打不开
+      ctx.fillStyle=(st.modal===9&&this.pkg.progs.has(9))?'rgba(12,5,12,0.22)':'rgba(12,5,12,0.45)';ctx.fillRect(0,0,W,H);
       if(st.modal===9){
         // 设置页完全由主题自己的 prog9 绘制，工具只供宿主数据（EXT/DYN），不覆盖任何面板
         if(this.pkg.progs.has(9))this.exec(9,st);
@@ -993,7 +1384,7 @@ class VM{
 
 // UI
 const canvas=document.getElementById('cv'),vm=new VM(canvas);
-const st={speed:48,speedF:48,powerF:2450,bat:76,power:2450,gear:3,throttle:0,thrHold:false,thrActive:false,nitro:false,hazard:false,turnL:false,turnR:false,charge:false,chargeStandby:false,dock:2,dockOn:false,modal:null,beam:true,cruise:false,cruiseSpeed:0,cruisePower:0,light:0,setIdx:0,settings:loadSettings(),setCat:0,setRow:0,setFocus:0,setEdit:0,setVals:null,setAnim:{focus:0,nav:0,row:0,seg:0,scroll:0,page:1,tog:[]},volSeq:0,volDir:0};
+const st={powered:true,speed:48,speedF:48,powerF:2450,bat:76,power:2450,gear:3,throttle:0,thrHold:false,thrActive:false,nitro:false,hazard:false,turnL:false,turnR:false,charge:false,chargeStandby:false,dock:2,dockOn:false,modal:null,beam:true,cruise:false,cruiseSpeed:0,cruisePower:0,light:0,setIdx:0,settings:loadSettings(),setCat:0,setRow:0,setFocus:0,setEdit:0,setVals:null,setAnim:{focus:0,nav:0,row:0,seg:0,scroll:0,page:1,tog:[]},volSeq:0,volDir:0};
 st.setVals=loadHostSetVals(st.settings);
 const $=id=>document.getElementById(id);
 const GEARS=['P','A','E','D','S','X1','X2'];
@@ -1096,6 +1487,8 @@ const sndConfirm=()=>{factoryTone(1047,0.08,0.085);factoryTone(1568,0.14,0.09,0.
 const sndBack=()=>{factoryTone(1319,0.07,0.08);factoryTone(880,0.12,0.08,0.06);};
 const sndMode=up=>{factoryTone(up?988:1319,0.07,0.085);factoryTone(up?1480:988,0.12,0.09,0.06);};
 const sndToggle=on=>{factoryTone(on?1175:988,0.07,0.08);factoryTone(on?1760:784,0.12,0.085,0.06);};
+const sndPowerOff=()=>{noiseClick(0.02,0.12,2200);factoryTone(1319,0.16,0.1,0.05);factoryTone(880,0.2,0.1,0.2);factoryTone(659,0.42,0.1,0.36);}; // 关机下行音
+const sndPDing=()=>{noiseClick(0.015,0.1,3200);tone(1175,0.22,'triangle',0.14);tone(1760,0.14,'sine',0.05);}; // P档拧油门噹噹提示
 // 开机自启动：继电器咔哒→电子自检上行音阶→READY 长音（凌波系统风合成近似）
 const sndBoot=()=>{
   noiseClick(0.02,0.12,2600);
@@ -1140,7 +1533,7 @@ function engineEnsure(){
   engNodes={out,filt,base,harm,whine,nf,ng};
 }
 function updateMotorSound(){
-  const driving=soundOn&&((st.thrHold||st.throttle>0.02)||(st.cruise&&st.speed>8)||(autoOn&&st.speed>8&&!st.chargeStandby));
+  const driving=soundOn&&st.powered&&(((st.thrHold||st.throttle>0.02)&&st.gear!==0)||(st.cruise&&st.speed>8)||(autoOn&&st.speed>8&&!st.chargeStandby));
   if(driving)engineEnsure();
   if(!engNodes||!AC)return;
   const load=st.thrHold?st.throttle:Math.min(1,Math.abs(st.power)/6000);
@@ -1314,27 +1707,56 @@ function goBack(){sndBack();
   if(st.modal===9&&st.setEdit){st.setEdit=0;refresh();toast('完成编辑');return;}
   if(st.modal===9&&st.setFocus){st.setFocus=0;refresh();toast('分类：'+HOST_SET_CATS[st.setCat]);return;}
   st.modal=null;st.dockOn=false;st.chargeStandby=false;st.charge=false;refresh();toast('返回驾驶舱');}
-function bootAnim(){if(vm.pkg&&vm.pkg.progs.has(0)){sndBoot();vm.bootActive=1;vm.bootTime=0;vm.state.fill(0);st.modal=null;st.chargeStandby=false;st.charge=false;refresh();}else toast('先导入主题再开机');}
+function powerOff(){st.powered=false;st.cruise=false;st.thrHold=false;st.throttle=0;st.thrActive=false;
+  st.speed=0;st.speedF=0;st.power=0;st.powerF=0;st.gear=0;st.modal=null;st.dockOn=false;st.chargeStandby=false;st.charge=false;
+  vm.bootActive=0;sndPowerOff();try{navigator.vibrate&&navigator.vibrate([20,60,20]);}catch(e){}
+  $('powerVeil').classList.add('off');$('drop').style.visibility='hidden';$('thrVal').textContent='已关机 · 长按绿键开机';refresh();toast('已关机');}
+function powerOn(){st.powered=true;$('powerVeil').classList.remove('off');$('drop').style.visibility='';bootAnim();}
+function bootAnim(){st.powered=true;const pv=$('powerVeil');if(pv)pv.classList.remove('off');
+  if(vm.pkg&&vm.pkg.progs.has(0)){sndBoot();vm.bootActive=1;vm.bootTime=0;vm.state.fill(0);st.modal=null;st.chargeStandby=false;st.charge=false;refresh();}else toast('先导入主题再开机');}
 
 const HORN='<svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 6V4L7 10H3zm14.5 2a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15zm-2-7.6v2.1a5.5 5.5 0 0 1 0 11v2.1a7.5 7.5 0 0 0 0-15.2z"/></svg>';
 const CRUISE='<svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 6.2V4zm1.4 4.6 1.8-1.2-4.4 5.6a1.6 1.6 0 1 0 2.6-4.4zM18.6 3.4 21 5.8l-1.6 1.6-2.4-2.4z"/></svg>';
 
+function openSeat(){sndToggle(true);try{navigator.vibrate&&navigator.vibrate([15,40,15]);}catch(e){}
+  let el=document.getElementById('seatPop');
+  if(!el){el=document.createElement('div');el.id='seatPop';el.className='seatpop';el.innerHTML='<span class="lid">🛵</span>坐桶已打开';document.body.appendChild(el);}
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1600);toast('坐桶已打开');}
+function bindSlotDrag(slot,knob,positions,onPick){
+  if(!slot||!knob)return;let drag=null,suppressClick=false;
+  slot.addEventListener('pointerdown',e=>{
+    const m=/translateX\((-?[\d.]+)px\)/.exec(knob.style.transform||'');
+    drag={x0:e.clientX,startX:m?parseFloat(m[1]):0,moved:0};
+    slot.classList.add('dragging');try{slot.setPointerCapture(e.pointerId);}catch(_){}});
+  slot.addEventListener('pointermove',e=>{if(!drag)return;
+    const dx=e.clientX-drag.x0;drag.moved=Math.max(drag.moved,Math.abs(dx));
+    const x=Math.max(positions[0],Math.min(positions[positions.length-1],drag.startX+dx));
+    knob.style.transform='translateX('+x+'px)';drag.x=x;});
+  const end=e=>{if(!drag)return;slot.classList.remove('dragging');
+    if(drag.moved>6){suppressClick=true;setTimeout(()=>suppressClick=false,350);
+      let idx=0,best=1e9;positions.forEach((p,i)=>{const d=Math.abs(p-(drag.x!==undefined?drag.x:drag.startX));if(d<best){best=d;idx=i;}});
+      knob.style.transform='translateX('+positions[idx]+'px)';onPick(idx);}
+    drag=null;};
+  slot.addEventListener('pointerup',end);slot.addEventListener('pointercancel',end);
+  slot.addEventListener('click',e=>{if(suppressClick){e.stopPropagation();e.preventDefault();}},true);
+}
 function buildLeftPod(){
   const pod=document.createElement('div');pod.className='pod';
   pod.innerHTML=
-   '<div class="flap" id="flapBack"><span class="grid"><i></i><i></i><i></i><i></i></span>返回</div>'
-  +'<div class="side"><b>左</b> 车把</div>'
+   '<div class="flap" id="flapBack" aria-label="返回"><span class="grid"><i></i><i></i><i></i><i></i></span></div>'
   +'<div class="octa"><div class="chevL">‹</div><div class="well"><div class="vwheel" id="vwheel"><div class="knurl"></div></div></div><div class="chev">›</div></div>'
   +'<div class="arrows"><span id="arrL">⇦</span><span id="arrR">⇨</span></div>'
   +'<div class="slot"><div class="knob" id="turnKnob">OFF</div><div class="zones"><button id="tzL" aria-label="左转"></button><button id="tzC" aria-label="转向回正"></button><button id="tzR" aria-label="右转"></button></div></div>'
   +'<div class="rounds"><button class="rbtn red" id="hornBtn" aria-label="喇叭">'+HORN+'</button>'
   +'<button class="rbtn black" id="cruiseBtn" aria-label="定速巡航">'+CRUISE+'</button></div>'
-  +'<div class="rlab"><span>喇叭</span><span id="cruiseLab">定速巡航</span></div>';
+  +'';
   const q=s=>pod.querySelector(s);
   q('#flapBack').addEventListener('click',goBack);
   q('#tzL').addEventListener('click',()=>{sndToggle(!st.turnL);st.turnL=!st.turnL;if(st.turnL)st.turnR=false;st.hazard=false;refresh();});
   q('#tzR').addEventListener('click',()=>{sndToggle(!st.turnR);st.turnR=!st.turnR;if(st.turnR)st.turnL=false;st.hazard=false;refresh();});
   q('#tzC').addEventListener('click',()=>{sndClick();st.turnL=st.turnR=false;refresh();});
+  bindSlotDrag(q('.slot'),q('#turnKnob'),[-38,0,38],i=>{sndToggle(i!==1);st.turnL=i===0;st.turnR=i===2;if(i!==1)st.hazard=false;refresh();});
   const hb=q('#hornBtn');hb.addEventListener('pointerdown',e=>{e.preventDefault();hornStart();toast('📣 喇叭：嘀——');});['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,hornStop));
   let cruiseTimer=null;
   const cb=q('#cruiseBtn');
@@ -1404,14 +1826,12 @@ function buildRightPod(){
   const pod=document.createElement('div');pod.className='pod';
   pod.innerHTML=
    '<div class="flapspace"></div>'
-  +'<div class="side"><b>右</b> 车把</div>'
   +'<div class="octa"><div class="well"><div class="mode"><button id="modeUp" aria-label="加档">+</button><div class="lbl">MODE</div><button id="modeDown" aria-label="减档">−</button></div></div></div>'
-  +'<div class="cap">当前挡 <b id="gearNow">D</b></div>'
-  +'<div class="lighticons"><span id="liAuto">A</span><span id="liOn">☀</span><span id="liOff">○</span></div>'
+  +'<div class="lighticons"><span id="liAuto">A</span><span id="liOn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#fff" stroke="none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg></span><span id="liOff"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="#fff" stroke="none"/></svg></span></div>'
   +'<div class="slot"><div class="knob bow" id="lightKnob"></div><div class="zones"><button data-light="0" aria-label="自动感应照明"></button><button data-light="1" aria-label="照明开"></button><button data-light="2" aria-label="照明关"></button></div></div>'
   +'<div class="rounds"><button class="rbtn black" id="hazardBtn" aria-label="双闪警示灯"><span class="tri"></span></button>'
-  +'<button class="rbtn green" id="powerBtn" aria-label="开机/座桶">⚡</button></div>'
-  +'<div class="rlab"><span>双闪警示</span><span>长按开机</span></div>';
+  +'<button class="rbtn green" id="powerBtn" aria-label="开机/座桶"><svg viewBox="0 0 32 24"><path d="M12.5 3.6a7.4 7.4 0 1 0 0 16.8"/><polygon class="bolt" points="12.6,5.4 8.2,12.6 11.2,12.6 9.6,18.6 15,10.8 12,10.8"/><path d="M18.5 15.8h10.6l-2.4-5.2a2.6 2.6 0 0 0-2.4-1.5h-3.4"/><path d="M17.5 19.6h12"/></svg></button></div>'
+  +'';
   const q=s=>pod.querySelector(s);
   q('#modeUp').addEventListener('click',()=>{sndMode(true);setGear(Math.min(6,st.gear+1));});
   q('#modeDown').addEventListener('click',()=>{sndMode(false);setGear(Math.max(0,st.gear-1));});
@@ -1420,23 +1840,28 @@ function buildRightPod(){
     if(st.light===0&&!st.settings.autoLight){st.settings.autoLight=true;saveSettings(st);}
     toast(['自动感应照明','照明灯光：开','照明灯光：关'][st.light]);refresh();
   }));
+  bindSlotDrag(q('.slot'),q('#lightKnob'),[-34,0,34],i=>{sndToggle(true);st.light=i;st.beam=i!==2;toast(['自动感应照明','照明灯光：开','照明灯光：关'][i]);refresh();});
   q('#hazardBtn').addEventListener('click',()=>{st.hazard=!st.hazard;sndToggle(st.hazard);refresh();});
   const pb=q('#powerBtn');let pressTimer=null,lastTap=0,longFired=false;
-  pb.addEventListener('pointerdown',()=>{sndClick();longFired=false;pressTimer=setTimeout(()=>{longFired=true;toast('长按开机');bootAnim();},650);});
+  pb.addEventListener('pointerdown',()=>{sndClick();longFired=false;pressTimer=setTimeout(()=>{longFired=true;if(st.powered)powerOff();else powerOn();},650);});
   pb.addEventListener('pointerup',()=>{
     clearTimeout(pressTimer);if(longFired)return;
     const now=Date.now();
-    if(now-lastTap<380){toast('座桶已打开（预览提示）');lastTap=0;}
-    else{lastTap=now;setTimeout(()=>{if(lastTap===now)toast('双击开座桶 · 长按开机');},400);}
+    if(now-lastTap<380){lastTap=0;openSeat();}
+    else{lastTap=now;setTimeout(()=>{if(lastTap===now){lastTap=0;
+      if(!st.powered){toast('已关机 · 长按绿键开机');}
+      else if(st.gear===0){sndMode(true);setGear(3);toast('已解除 P 档 · D 档');}
+      else toast(st.powered?'双击开坐桶 · 长按关机':'长按绿键开机');}},400);}
   });
   pb.addEventListener('pointerleave',()=>clearTimeout(pressTimer));
   return pod;
 }
+$('bars').addEventListener('pointerdown',()=>{try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}},true);
 $('bars').appendChild(buildLeftPod());
 $('bars').appendChild(buildRightPod());
 
 
-// ===== 一键预览全部：自动轮播全部状态（方便录屏） =====
+// ===== 一键预览：自动轮播全部状态（方便录屏） =====
 const AUTO_SEGS=[
  {name:'开机动画',dur:3.0,boot:true,from:{speed:0,bat:86,power:0},to:{speed:0,bat:86,power:0},gear:0},
  {name:'驾驶舱 · 起步加速',dur:3.0,from:{speed:0,bat:86,power:0},to:{speed:56,bat:85,power:4200},gearAt:[[0,2],[0.45,3],[0.8,4]]},
@@ -1505,7 +1930,7 @@ function autoTick(){
   $('autoProg').style.width=(done/AUTO_TOTAL*100).toFixed(2)+'%';
 }
 function startAuto(){
-  if(!vm.pkg){toast('先导入主题，再一键预览全部');return;}
+  if(!vm.pkg){toast('先导入主题，再一键预览');return;}
   autoOn=true;document.body.classList.add('auto-running');autoSegIdx=-1;autoStart=performance.now();
   $('bAuto').textContent='⏹ 停止预览';
   $('bAuto').classList.add('running');
@@ -1518,7 +1943,7 @@ function stopAuto(silent){
   if(!autoOn)return;
   autoOn=false;document.body.classList.remove('auto-running');clearInterval(autoTimer);autoTimer=null;autoSegIdx=-1;
   vm.bootActive=0;autoResetFlags();refresh();
-  $('bAuto').textContent='一键预览全部';
+  $('bAuto').textContent='一键预览';
   $('bAuto').classList.remove('running');
   clearTimeout(autoBadgeTimer);
   $('autoBadge').classList.remove('show');$('autoProg').classList.remove('show');
@@ -1543,7 +1968,23 @@ function exitFull(){
   try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
 }
 $('bFull').addEventListener('click',e=>{e.stopPropagation();fullOn?exitFull():enterFull();});
-window.handleBack=function(){if(fullOn){exitFull();if(autoOn)stopAuto(true);return 'handled';}if(autoOn){stopAuto();return 'handled';}return 'idle';};
+// 系统返回逐级处理：弹窗/详情/全屏/仪表菜单先关当前层，Dock页回主页，主页无层才交回原生退出
+window.handleBack=function(){
+  const shown=id=>{const e=$(id);return e&&e.classList.contains('show');};
+  if(shown('celeOverlay')){$('celeOverlay').classList.remove('show');return 'handled';}
+  if(shown('disclaimerOverlay')){$('disclaimerOverlay').classList.remove('show');return 'handled';}
+  if(shown('homeThemeOverlay')){$('homeThemeOverlay').classList.remove('show');return 'handled';}
+  if(shown('detailOverlay')){closeDetail();return 'handled';}
+  if(fullOn){exitFull();if(autoOn)stopAuto(true);return 'handled';}
+  if(autoOn){stopAuto();return 'handled';}
+  if($('pageHome').classList.contains('active')){
+    if(st.modal===9&&st.setEdit){st.setEdit=0;refresh();toast('完成编辑');return 'handled';}
+    if(st.modal===9&&st.setFocus){st.setFocus=0;refresh();toast('分类：'+HOST_SET_CATS[st.setCat]);return 'handled';}
+    if(st.modal!==null||st.dockOn){st.modal=null;st.dockOn=false;st.chargeStandby=false;st.charge=false;refresh();toast('返回驾驶舱');return 'handled';}
+    return 'idle';
+  }
+  showPage('home');return 'handled';
+};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fullOn&&!window.AndroidBridge)exitFull();});
 $('bMore').addEventListener('click',()=>{
   const m=$('moreBtns'),open=m.style.display!=='none';
@@ -1558,21 +1999,23 @@ document.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('
 // ===== 油门转把：按住速度/功率上升，松开回落 =====
 const GEAR_MAX=[0,25,35,60,80,95,110]; // P/A/E/D/S/X1/X2 极速
 const thrEl=$('throttle');
-function thrDown(e){e.preventDefault();audioInit();st.speedF=st.speed;st.powerF=st.power;st.thrHold=true;st.thrActive=true;thrEl.classList.add('holding');
+function thrDown(e){e.preventDefault();audioInit();if(!st.powered)toast('已关机 · 长按绿键开机');else if(st.gear===0)toast('P档 · 先按绿键解除P档');st.speedF=st.speed;st.powerF=st.power;st.thrHold=true;st.thrActive=true;thrEl.classList.add('holding');
   try{thrEl.setPointerCapture(e.pointerId);}catch(_){}}
 function thrUp(){st.thrHold=false;thrEl.classList.remove('holding');}
 thrEl.addEventListener('pointerdown',thrDown);
 thrEl.addEventListener('pointerup',thrUp);
 thrEl.addEventListener('pointercancel',thrUp);
 thrEl.addEventListener('contextmenu',e=>e.preventDefault());
-function updateThrottle(dt){
+function updateThrottle(dt){if(!st.powered){st.throttle=0;st.thrHold=false;return;}
   // 油门开度：按住约0.45秒拧满，松开约0.3秒回位
-  if(st.thrHold)st.throttle=Math.min(1,st.throttle+dt*2.2);
-  else st.throttle=Math.max(0,st.throttle-dt*3.5);
+  if(st.thrHold){
+    st.throttle=Math.min(1,st.throttle+dt*(0.32+0.5*st.throttle)); // 渐进拧油门，约2.5秒拧满，别一到底
+    if(st.gear===0){const nowMs=performance.now();if(nowMs-(updateThrottle._dingAt||0)>=460){updateThrottle._dingAt=nowMs;sndPDing();}}
+  }else st.throttle=Math.max(0,st.throttle-dt*3.5);
   const t=st.throttle;
   $('thrFill').style.width=(t*100).toFixed(1)+'%';
   $('thrStripes').style.transform='translateX('+(t*46).toFixed(1)+'px)';
-  $('thrVal').textContent=t>0.02?('油门 '+Math.round(t*100)+'%'+(st.gear===0?' · P挡只轰功率':st.cruise?' · 巡航锁定 '+Math.round(st.cruiseSpeed)+' km/h':'')):(st.cruise?('定速巡航锁定 '+Math.round(st.cruiseSpeed)+' km/h · 松油保持'):'按住拧油门 · 松开回落');
+  $('thrVal').textContent=t>0.02?('油门 '+Math.round(t*100)+'%'+(st.gear===0?' · P档先解除':st.cruise?' · 巡航锁定 '+Math.round(st.cruiseSpeed)+' km/h':'')):(st.cruise?('定速巡航锁定 '+Math.round(st.cruiseSpeed)+' km/h · 松油保持'):'按住拧油门 · 松开回落');
   if(autoOn)return;
   if(t>0.005||st.thrHold||st.thrActive||st.cruise){
     // 内部用浮点速度/功率逼近目标（旧版每帧取整会卡在27等残留值回不到0）
@@ -1580,12 +2023,12 @@ function updateThrottle(dt){
     const cruiseV=st.cruise?st.cruiseSpeed:0, cruiseP=st.cruise?st.cruisePower:0;
     const limit=st.settings.speedLimit>0?st.settings.speedLimit:Infinity;
     const gearMax=Math.min(GEAR_MAX[st.gear],limit); // 设置里的限速真实生效
-    const targetSpeed=st.thrHold?Math.max(Math.min(cruiseV,limit),gearMax*t):Math.min(cruiseV,limit);
+    const targetSpeed=st.gear===0?0:(st.thrHold?Math.max(Math.min(cruiseV,limit),gearMax*t):Math.min(cruiseV,limit));
     const regen=st.settings.regen; // 能量回收等级影响松油回落与负功率
-    const targetPower=st.thrHold?Math.max(cruiseP,t*6000)
-      :(st.cruise?cruiseP:(st.speedF>5?-regen*250:0));
-    const ks=1-Math.exp(-dt*(st.thrHold?2.4:st.cruise?1.8:[1.2,1.9,2.6,3.8][regen]));
-    const kp=1-Math.exp(-dt*(st.thrHold?3.2:st.cruise?2.2:3.6));
+    const targetPower=st.gear===0?0:(st.thrHold?Math.max(cruiseP,t*6000)
+      :(st.cruise?cruiseP:(st.speedF>5?-regen*250:0)));
+    const ks=1-Math.exp(-dt*(st.thrHold?1.05:st.cruise?1.8:[1.2,1.9,2.6,3.8][regen]));
+    const kp=1-Math.exp(-dt*(st.thrHold?1.5:st.cruise?2.2:3.6));
     st.speedF+=(targetSpeed-st.speedF)*ks;
     st.powerF+=(targetPower-st.powerF)*kp;
     if(st.cruise&&!st.thrHold){if(Math.abs(st.speedF-cruiseV)<0.3)st.speedF=cruiseV;if(Math.abs(st.powerF-cruiseP)<15)st.powerF=cruiseP;}
@@ -1606,6 +2049,8 @@ async function loadFile(file){
   stopAuto(true);
   try{
     const buf=new Uint8Array(await file.arrayBuffer());
+    let __s='';for(let i=0;i<buf.length;i+=8192)__s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+    window.__currentTheme={name:file.name,b64:btoa(__s)};
     const pkg=parseNtm(buf);vm.load(pkg);
     st.modal=null;st.chargeStandby=false;st.charge=false;st.dockOn=false;
     $('drop').classList.add('hide');
@@ -1657,7 +2102,15 @@ function queueThumb(t,el){
     }catch(e){el.textContent='暂无预览';}
   });
 }
-let plazaThemes=[],plazaCounts={},plazaTab='hot',detailTheme=null;
+let plazaThemes=[],plazaCounts={},plazaTab='hot',plazaCat='all',detailTheme=null;
+function themeCat(t){
+  const s=((t.name||'')+' '+(t.desc||'')).toLowerCase();
+  if(/初音|明日香|绫波|eva|signal|动漫|二次元|少女|萌|六花|星际|miku|anime/.test(s))return 'anime';
+  if(/赛道|竞速|ktm|bmw|赛车|性能|race|sport|glitch|故障|红|势能/.test(s))return 'race';
+  if(/极简|简约|纯净|minimal|光域|小米|hyper|mios|暮光/.test(s))return 'minimal';
+  if(/科技|蜂窝|战术|数字|仪表|cyber|tech|未来|苍穹|凌霄/.test(s))return 'tech';
+  return 'other';
+}
 function b64Json(content){return JSON.parse(decodeURIComponent(escape(atob(content.replace(/\n/g,'')))));}
 async function fetchCounts(){
   try{return b64Json(await nativeFetch(PLAZA_BASE+'counts.json?t='+Date.now()))||{};}catch(e){}
@@ -1685,7 +2138,7 @@ function renderMine(){
     card.querySelector('.nm').textContent=th.name;
     card.querySelector('.by').textContent='创作By：'+(th.author||'匿名');
     card.querySelector('.dl span').textContent=fmtDate(th.savedAt)+' 下载';
-    card.onclick=()=>openDetail(th,true);
+    card.onclick=e=>openDetail(th,true,card);
     box.appendChild(card);queueThumb(th,card.querySelector('.thumb'));
   });
 }
@@ -1704,27 +2157,32 @@ function dlCount(t){return plazaCounts[t.file]||t.downloads||0;}
 function renderPlaza(){
   const box=$('plazaList');box.innerHTML='';
   const hot=plazaThemes.slice().sort((a,b)=>dlCount(b)-dlCount(a)).slice(0,3);
-  const car=$('hotCarousel'),dots=$('hotDots');car.innerHTML='';dots.innerHTML='';
+  const car=$('hotCarousel'),dots=$('hotDots');
+  const __sig=hot.map(t=>t.file).join('|');
+  if(__sig!==window.__hotSig){window.__hotSig=__sig;car.innerHTML='';dots.innerHTML='';
   hot.forEach((t,i)=>{
     const c=document.createElement('div');c.className='hotcard glass';
-    c.innerHTML='<div class="thumb">预览加载中…</div><div class="cap"><div class="nm"></div><div class="meta3"></div></div>';
+    c.innerHTML='<div class="thumb"><canvas class="hotCanvas" width="854" height="480"></canvas></div><div class="cap"><div class="nm"></div><div class="meta3"></div></div>';
     c.querySelector('.nm').textContent=t.name;
-    c.querySelector('.meta3').textContent='创作By：'+(t.author||'匿名')+' · '+dlCount(t)+' 次下载';
-    c.onclick=()=>openDetail(t);car.appendChild(c);queueThumb(t,c.querySelector('.thumb'));
+    c.querySelector('.meta3').innerHTML='创作By：'+(t.author||'匿名')+' · <span class="flame">🔥 '+dlCount(t)+'</span> 次下载';
+    c.onclick=e=>openDetail(t,false,c);car.appendChild(c);
     const d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d);
   });
-  car.onscroll=()=>{const i=Math.round(car.scrollLeft/(car.clientWidth*0.88));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));};
-  const list=plazaThemes.slice();
+  setupHotLive(hot,car,dots);}
+  let list=plazaThemes.slice();
   if(plazaTab==='hot')list.sort((a,b)=>dlCount(b)-dlCount(a));
   else if(plazaTab==='new')list.reverse();
-  if(!list.length){box.innerHTML='<div style="color:#8b98ac">暂无主题</div>';return;}
+  const kw=(($('plazaSearch')||{}).value||'').trim().toLowerCase();
+  if(kw)list=list.filter(t=>((t.name||'')+' '+(t.author||'')+' '+(t.desc||'')).toLowerCase().includes(kw));
+  if(plazaCat!=='all')list=list.filter(t=>themeCat(t)===plazaCat);
+  if(!list.length){box.innerHTML='<div style="grid-column:1/-1;color:#8b98ac;text-align:center;padding:36px 10px">没找到匹配的主题<br>换个关键词或分类试试</div>';return;}
   list.forEach(t=>{
     const card=document.createElement('div');card.className='tcard glass';
-    card.innerHTML='<div class="thumb">预览加载中…</div><div class="info"><div class="nm"></div><div class="by"></div><div class="dl"><span></span><span class="dlic">⬇</span></div></div>';
+    card.innerHTML='<div class="thumb">预览加载中…</div><div class="info"><div class="nm"></div><div class="by"></div><div class="dl"><span></span><span>查看详情 ›</span></div></div>';
     card.querySelector('.nm').textContent=t.name;
     card.querySelector('.by').textContent='创作By：'+(t.author||'匿名');
-    card.querySelector('.dl span').textContent=dlCount(t)+' 次下载';
-    card.onclick=()=>openDetail(t);
+    card.querySelector('.dl span').innerHTML='<span class="flame">🔥 '+dlCount(t)+'</span> 次下载';
+    card.onclick=e=>openDetail(t,false,card);
     box.appendChild(card);queueThumb(t,card.querySelector('.thumb'));
   });
 }
@@ -1741,25 +2199,40 @@ async function loadPlaza(){
     renderPlaza();
   }catch(e){box.innerHTML='<div style="color:#8b98ac">商城加载失败，切走再回来重试</div>';}
 }
-function openDetail(t,fromMine){
+let __detailSrc=null;
+function openDetail(t,fromMine,srcEl){
+  __detailSrc=srcEl||null;
   detailTheme=t;
-  $('detailRemove').style.display=(fromMine||getMyThemes().some(x=>x.file===t.file))?'':'none';
   $('detailName').textContent=t.name;
-  $('detailMeta').textContent='创作By：'+(t.author||'匿名')+' · '+(t.size_kb||'-')+'KB · '+dlCount(t)+' 次下载'+(t.desc?'\n'+t.desc:'');
+  $('detailMeta').textContent='创作By：'+(t.author||'匿名')+' · '+(t.size_kb||'-')+'KB · '+dlCount(t)+' 次下载';
+  $('detailIntro').textContent=t.desc||'暂无主题介绍。点一键预览可查看驾驶舱、菜单、功率、音乐、导航与设置等页面，满意后再保存或刷到仪表。';
   const th=$('detailThumb');th.innerHTML='预览加载中…';
   queueThumb(t,th);
-  $('detailOverlay').classList.add('show');
-  $('detailOverlay').scrollTop=0;
+  const ov=$('detailOverlay'),cardEl=ov.querySelector('.detailCard');
+  if(__detailSrc){const r=__detailSrc.getBoundingClientRect();
+    cardEl.style.setProperty('--ox',(r.left+r.width/2)+'px');
+    cardEl.style.setProperty('--oy',(r.top+r.height/2)+'px');}
+  ov.classList.add('show','zooming');ov.scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove('zooming')));
 }
-function closeDetail(){$('detailOverlay').classList.remove('show');}
-async function fetchThemeB64(t){return nativeFetch(PLAZA_BASE+t.file);}
-$('detailBack').onclick=closeDetail;
-$('detailRemove').onclick=()=>{if(!detailTheme)return;if(confirm('只从「我的」移除记录，不删你保存的文件。确定？')){removeMyTheme(detailTheme.file);closeDetail();renderMine();toast('已移除');}};
-$('detailEnable').onclick=()=>alert('一键启用即将上线，先用刷写工具连接仪表上传');
+function closeDetail(){const ov=$('detailOverlay');if(!ov.classList.contains('show'))return;
+  ov.classList.add('zooming');setTimeout(()=>ov.classList.remove('show','zooming'),360);}
+const __b64Cache={};
+async function fetchThemeB64(t){
+  if(__b64Cache[t.file])return __b64Cache[t.file];
+  const bb=await nativeFetch(PLAZA_BASE+t.file);__b64Cache[t.file]=bb;return bb;
+}
+$('detailClose').onclick=closeDetail;
+$('detailEnable').onclick=async()=>{
+  if(!detailTheme)return;const b=$('detailEnable');b.textContent='加载主题中…';b.disabled=true;
+  try{const bb=await fetchThemeB64(detailTheme);closeDetail();flashThemeData(detailTheme.name,bb);}
+  catch(e){alert('主题加载失败，检查网络后重试');}
+  b.textContent='刷入仪表';b.disabled=false;
+};
 $('detailPreview').onclick=async()=>{
   if(!detailTheme)return;const b=$('detailPreview');b.textContent='加载中…';b.disabled=true;
   try{const bb=await fetchThemeB64(detailTheme);
-    await loadFile(new File([b64ToBlob(bb)],detailTheme.file.split('/').pop()));
+    await loadFile(new File([b64ToBlob(bb)],detailTheme.file.split('/').pop()));addRecent(detailTheme);
     closeDetail();showPage('home');window.scrollTo(0,0);
     toast('正在预览 '+detailTheme.name+'，觉得不错回商城保存');
   }catch(e){alert('预览加载失败，检查网络后重试');}
@@ -1770,29 +2243,32 @@ $('detailSave').onclick=async()=>{
   try{const bb=await fetchThemeB64(detailTheme);
     if(window.AndroidBridge&&AndroidBridge.saveThemeAs){AndroidBridge.saveThemeAs(detailTheme.file.split('/').pop(),bb);}
     else if(window.AndroidBridge&&AndroidBridge.saveFile){const saved=AndroidBridge.saveFile(detailTheme.file.split('/').pop(),bb);if(saved)alert('已保存到 '+saved);}
-    addMyTheme(detailTheme);$('detailRemove').style.display='';bumpCount(detailTheme.file).then(()=>{renderPlaza();});
+    addMyTheme(detailTheme);bumpCount(detailTheme.file).then(()=>{renderPlaza();});
     toast('已保存 '+detailTheme.name);
   }catch(e){alert('保存失败，检查网络后重试');}
   b.textContent='保存主题';b.disabled=false;
 };
 function setTab(name){plazaTab=name;['tabHot','tabNew','tabAll'].forEach(id=>$(id).classList.remove('on'));$({hot:'tabHot',new:'tabNew',all:'tabAll'}[name]).classList.add('on');renderPlaza();}
 $('tabHot').onclick=()=>setTab('hot');$('tabNew').onclick=()=>setTab('new');$('tabAll').onclick=()=>setTab('all');
+let __searchT=null;
+$('plazaSearch').addEventListener('input',()=>{clearTimeout(__searchT);__searchT=setTimeout(renderPlaza,180);});
+document.querySelectorAll('#plazaCats button').forEach(b=>b.onclick=()=>{plazaCat=b.dataset.cat;document.querySelectorAll('#plazaCats button').forEach(x=>x.classList.toggle('on',x===b));renderPlaza();});
 // Dock 页面切换
-function showPage(name){
-  const pages={home:'pageHome',themes:'pageThemes',settings:'pageSettings'};
-  const docks={home:'dockHome',themes:'dockThemes',settings:'dockSettings'};
+function showPage(name){const __ov=$('detailOverlay');if(__ov)__ov.classList.remove('show','zooming');
+  const pages={home:'pageHome',themes:'pageThemes',connect:'pageConnect',settings:'pageSettings'};
+  const docks={home:'dockHome',themes:'dockThemes',connect:'dockConnect',settings:'dockSettings'};
   Object.keys(pages).forEach(k=>{
     $(pages[k]).classList.toggle('active',k===name);
     $(docks[k]).classList.toggle('on',k===name);
   });
   $(pages[name]).scrollTop=0;
+  try{localStorage.setItem('lastPage',name);}catch(e){}
   if(name==='themes'){loadPlaza();pingStats();}
 }
 $('dockHome').onclick=()=>showPage('home');
 $('dockThemes').onclick=()=>showPage('themes');
+$('dockConnect').onclick=()=>showPage('connect');
 $('dockSettings').onclick=()=>showPage('settings');
-$('rowVehicle').onclick=()=>alert('车辆未连接\n一键启用功能即将上线，先用刷写工具连接仪表');
-$('rowEnable').onclick=()=>alert('一键启用即将上线，先用刷写工具连接仪表上传主题');
 
 // 后台统计（私有）
 let __dev=localStorage.getItem('ntmDev');
@@ -1803,47 +2279,356 @@ document.addEventListener('click',async e=>{
   if(e.target.id!=='plazaTitle')return;
   const now=Date.now();__tapN=(now-__tapT<2000)?__tapN+1:1;__tapT=now;
   if(__tapN<5)return;__tapN=0;
-  const pw=prompt('后台密码');if(!pw)return;
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex!=='6c4e911a2923e97e26d949e439141afcc8d5f6a6228555cbf9c71b76a7944f0b'){alert('密码不对');return;}
   alert('后台统计请用安卓版查看');
 });
-$('uploadPill').onclick=()=>alert('上传主题请用安卓版，iOS版可以逛广场、预览和保存');
+document.querySelector('.uploadpill').addEventListener('click',e=>{e.preventDefault();alert('上传主题请用安卓版，iOS版可以逛广场、预览和保存');});
+$('uploadFile').addEventListener('change',e=>{e.target.value='';alert('上传主题请用安卓版，iOS版可以逛广场、预览和保存');});
+
+// ===== 热门动态轮播：实时VM渲染，只渲染当前一张 =====
+let hotLive={items:[],idx:0,pauseUntil:0,scrollTimer:null,renderTimer:null,vms:[],t0:Date.now()};
+function setupHotLive(hot,car,dots){
+  clearInterval(hotLive.scrollTimer);clearInterval(hotLive.renderTimer);
+  const gen=(window.__hotGen=(window.__hotGen||0)+1);
+  hotLive={items:hot,idx:0,pauseUntil:0,scrollTimer:null,renderTimer:null,vms:[],t0:Date.now()};
+  const cards=[...car.children];
+  const stLive=JSON.parse(JSON.stringify(st));stLive.modal=null;stLive.chargeStandby=false;stLive.charge=false;stLive.dockOn=false;stLive.gear=3;stLive.bat=86;
+  stLive.setVals=st.setVals;stLive.settings=st.settings;stLive.setAnim=st.setAnim;stLive.speed=42;stLive.speedF=42;stLive.power=2400;stLive.powerF=2400;
+  hot.forEach(async(t,i)=>{
+    try{const bb=await fetchThemeB64(t);if(gen!==window.__hotGen)return;const bin=atob(bb);const buf=new Uint8Array(bin.length);
+      for(let j=0;j<bin.length;j++)buf[j]=bin.charCodeAt(j);
+      const cv=cards[i]&&cards[i].querySelector('.hotCanvas');if(!cv||!cv.isConnected)return;
+      const v=new VM(cv);v.load(parseNtm(buf));v.bootActive=0;hotLive.vms[i]=v;
+      try{for(let f=0;f<12;f++)v.render(stLive,0.09);}catch(e){} // 每张先渲染一帧，非当前卡也不黑
+    }catch(e){if(gen!==window.__hotGen)return;const cv=cards[i]&&cards[i].querySelector('.hotCanvas');if(cv){const g=cv.getContext('2d');g.fillStyle='#111827';g.fillRect(0,0,854,480);g.fillStyle='#8b98ac';g.font='28px sans-serif';g.textAlign='center';g.fillText('预览加载失败',427,240);}}
+  });
+  const setDots=i=>{hotLive.idx=i;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));};
+  car.onscroll=()=>{const i=Math.max(0,Math.min(hot.length-1,Math.round(car.scrollLeft/(car.clientWidth*0.92))));setDots(i);};
+  ['touchstart','pointerdown','wheel'].forEach(ev=>car.addEventListener(ev,()=>{hotLive.pauseUntil=Date.now()+8000;},{passive:true}));
+  hotLive.scrollTimer=setInterval(()=>{
+    if(!hot.length||document.hidden||Date.now()<hotLive.pauseUntil)return;
+    if(!$('pageThemes').classList.contains('active')||$('detailOverlay').classList.contains('show'))return;
+    if($('pageThemes').scrollTop>90)return; // 用户在下方浏览时暂停轮播，绝不拽回置顶
+    const next=(hotLive.idx+1)%hot.length;
+    if(cards[next])car.scrollTo({left:cards[next].offsetLeft-16,behavior:'smooth'}); // 只滚轮播容器自身
+    setDots(next);
+  },3500);
+  hotLive.renderTimer=setInterval(()=>{
+    if(document.hidden||!$('pageThemes').classList.contains('active')||$('detailOverlay').classList.contains('show')||$('pageThemes').scrollTop>car.offsetHeight+160)return;
+    const v=hotLive.vms[hotLive.idx];if(!v)return;
+    const t=(Date.now()-hotLive.t0)/1000;
+    stLive.speed=42+26*Math.sin(t*0.55);stLive.speedF=stLive.speed;
+    stLive.power=1800+1500*Math.sin(t*0.55+0.4);stLive.powerF=stLive.power;
+    try{v.render(stLive,0.09);}catch(e){}
+  },90);
+}
+// ===== 免责声明 =====
+function showDisclaimer(){$('disclaimerOverlay').classList.add('show');}
+function disclaimerAgreed(){return localStorage.getItem('disclaimerV1')==='1';}
+$('disclaimerOk').onclick=()=>{try{localStorage.setItem('disclaimerV1','1');}catch(e){}$('disclaimerOverlay').classList.remove('show');};
+$('rowDisclaimer').onclick=showDisclaimer;
+$('rowCarLink').onclick=()=>toast('车机互联即将上线 · CarPlay / CarLife 投屏');
+const THEME_MODES=[['dark','深色'],['light','浅色'],['race','赛车红黑'],['mint','薄荷绿']];
+function applyThemeMode(mode){
+  if(!THEME_MODES.some(m=>m[0]===mode))mode='dark';
+  document.body.classList.toggle('light',mode==='light');
+  document.body.classList.toggle('race',mode==='race');
+  document.body.classList.toggle('mint',mode==='mint');
+  $('themeVal').textContent=THEME_MODES.find(m=>m[0]===mode)[1];
+  try{localStorage.setItem('themeMode',mode);}catch(e){}
+}
+applyThemeMode(localStorage.getItem('themeMode')||'dark');
+$('rowTheme').onclick=()=>{const cur=localStorage.getItem('themeMode')||'dark';
+  const i=THEME_MODES.findIndex(m=>m[0]===cur);
+  const next=THEME_MODES[(i+1)%THEME_MODES.length];
+  applyThemeMode(next[0]);toast('已切换'+next[1]);};
+$('rowFirmwareSim').onclick=()=>{showPage('home');st.modal=9;st.dockOn=false;enterSettings();toast('固件模拟：原生设置与车辆状态由工具宿主数据驱动');refresh();};
+if(!disclaimerAgreed())setTimeout(showDisclaimer,600);
+// ===== 保存当前主题 =====
+$('bSaveCurrent').onclick=()=>{
+  const cur=window.__currentTheme;
+  if(!cur){toast('先选择或预览一个主题');return;}
+  if(window.AndroidBridge&&AndroidBridge.saveThemeAs)AndroidBridge.saveThemeAs(cur.name,cur.b64);
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b64ToBlob(cur.b64));a.download=cur.name;a.click();}
+  toast('保存主题：'+cur.name);
+};
+// ===== 连接车辆：手动分步（只刷主题，不刷固件） =====
+let connStep=1,pendingFlash=null;
+function flashLog(msg){
+  const el=$('flashLog');const time=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  el.textContent=(el.textContent?el.textContent+'\n':'')+'['+time+'] '+msg;
+}
+function setStep(n,doneText){
+  connStep=n;
+  document.querySelectorAll('#stepBar .stepdot').forEach(d=>{
+    const k=+d.dataset.step;
+    d.classList.toggle('done',k<n);d.classList.toggle('on',k===n);
+    d.querySelector('i').textContent=k<n?'✓':k;
+  });
+  document.querySelectorAll('#stepBar .stepline i').forEach((l,i)=>{l.style.width=i<n-1?'100%':'0';});
+  for(let k=1;k<=4;k++){
+    const card=$('step'+k);
+    card.classList.toggle('done',k<n);
+    card.classList.toggle('locked',k>n);
+  }
+  if(doneText&&n>1)$('done'+(n-1)).textContent='✓ '+doneText;
+}
+function bridge(){return window.AndroidBridge||null;}
+function needApp(){alert('苹果版暂不支持蓝牙配对和 Wi-Fi 直连，连接车辆刷主题请用安卓版。iOS版可以逛广场、预览和保存主题。');}
+window.__flashProgress=function(pct,msg){
+  const card=$('flashProg');card.classList.add('show');
+  $('fpPct').textContent=pct+'%';$('fpFill').style.width=pct+'%';$('fpMsg').textContent=msg||'';
+};
+$('fpDetail').onclick=function(){
+  const w=$('flashLogWrap'),open=w.classList.toggle('show');
+  this.textContent=open?'收起详情 ▴':'查看详情 ▾';
+  if(open)w.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+window.__flashEvent=function(msg){
+  flashLog(msg);
+  if(/开始上传启用主题/.test(msg))window.__flashProgress(0,'开始传输主题…');
+  if(/主题刷入完成/.test(msg))window.__flashProgress(100,'刷入完成，已启用 ✓');
+  if(/刷主题失败/.test(msg)){$('fpMsg').textContent='刷入失败，点查看详情看日志';$('flashLogWrap').classList.add('show');$('fpDetail').textContent='收起详情 ▴';}
+  if(/主题刷入完成/.test(msg)){setStep(4);$('done4').textContent='✓ 已刷入并启用';$('step4').classList.add('done');showCelebration();}
+  if(/主题刷入完成|刷主题失败|主题校验失败|没有车机IP|车机16869无响应/.test(msg)){$('bFlashCurrent').disabled=false;$('bFlashCurrent').textContent='刷当前主题';}
+};
+window.__permDenied=function(){
+  flashLog('权限被拒绝：蓝牙扫描/配对和 Wi-Fi 直连需要「附近设备/定位」权限，请在系统设置里允许后再试。手填IP测试连通和刷主题不受影响。');
+  $('bScanBle').disabled=false;$('bScanBle').textContent='重新扫描';
+  $('bScanWifi').disabled=false;$('bScanWifi').textContent='搜索车机 Wi-Fi';
+  document.querySelectorAll('#bleList .dev,#wifiList .dev').forEach(b=>b.disabled=false);
+};
+window.__bleDevice=function(name,addr,rssi,isNinebot){
+  if(!$('showAllBle').checked&&!isNinebot)return;
+  const list=$('bleList');
+  if([...list.children].some(c=>c.dataset.addr===addr))return;
+  const b=document.createElement('button');b.className='dev';b.dataset.addr=addr;
+  b.innerHTML='<span class="grow"></span>'+(isNinebot?'<span class="tag">九号车辆</span>':'')+'<span class="rssi">'+rssi+' dBm</span>';
+  b.querySelector('.grow').textContent=name||addr;
+  b.onclick=()=>{window.__lastBleName=name||addr;window.__lastBleAddr=addr;flashLog('已选车辆：'+(name||addr)+'，开始临时配对…');b.disabled=true;
+    if(bridge()&&bridge().pairBle)bridge().pairBle(addr);else needApp();};
+  list.appendChild(b);
+};
+window.__bleScanDone=function(n,nb){
+  if(nb!==undefined)flashLog('扫描完成：附近共 '+n+' 个蓝牙设备，其中疑似九号车辆 '+nb+' 个。'+(nb?'点选你的车配对。':'没识别到九号车辆——车名可能不带 Ninebot 字样，勾选「显示全部」手动找，或确认仪表开机、靠近车辆再扫。'));
+  else flashLog('扫描完成，发现 '+n+' 个设备。没看到你的车？确认仪表开机、靠近车辆再扫，或勾选显示全部。');
+  $('bScanBle').disabled=false;$('bScanBle').textContent='重新扫描';};
+window.__pairResult=function(ok,msg){
+  flashLog(msg);
+  if(ok){rememberVehicle({bleName:window.__lastBleName||'',bleAddr:window.__lastBleAddr||''});setStep(2,'蓝牙已配对');}
+  else document.querySelectorAll('#bleList .dev').forEach(b=>b.disabled=false);
+};
+window.__wifiDevice=function(name,addr,isNinebot){
+  const list=$('wifiList');
+  if([...list.children].some(c=>c.dataset.addr===addr))return;
+  const b=document.createElement('button');b.className='dev';b.dataset.addr=addr;
+  b.innerHTML='<span class="grow"></span>'+(isNinebot?'<span class="tag">疑似车机</span>':'');
+  b.querySelector('.grow').textContent=name||addr;
+  b.onclick=()=>{window.__lastWifiName=name||addr;window.__lastWifiAddr=addr;flashLog('已选车机 Wi-Fi：'+(name||addr)+'，直连中…');b.disabled=true;
+    if(bridge()&&bridge().connectWifi)bridge().connectWifi(addr);else needApp();};
+  list.appendChild(b);
+};
+window.__wifiResult=function(ok,ip,msg){
+  flashLog(msg);
+  $('bScanWifi').disabled=false;$('bScanWifi').textContent='重新搜索车机 Wi-Fi';
+  if(ok&&ip){$('vehicleIp').value=ip;try{localStorage.setItem('vehicleIp',ip);}catch(e){}rememberVehicle({wifiName:window.__lastWifiName||'',wifiAddr:window.__lastWifiAddr||'',ip:ip});setStep(3,'Wi-Fi已直连 '+ip);}
+  else document.querySelectorAll('#wifiList .dev').forEach(b=>b.disabled=false);
+};
+window.__wifiScanDone=function(n){
+  flashLog(n>0?('搜索结束：发现 '+n+' 个 Wi-Fi Direct 设备，点选你的车机直连。没看到车机？确认仪表开机、车机 Wi-Fi 已被蓝牙唤醒。')
+               :'搜索结束：没发现 Wi-Fi Direct 设备。确认手机 Wi-Fi 已打开、仪表开机。新用户先回第1步蓝牙配对：选车后仪表弹确认时按车把绿色键，配对成功才能唤醒车机 Wi-Fi；也可以手填IP到第3步测试。');
+  $('bScanWifi').disabled=false;$('bScanWifi').textContent='重新搜索车机 Wi-Fi';
+};
+window.__testResult=function(ok,msg){
+  flashLog(msg);
+  if(ok)setStep(4,'车机已连通');
+};
+$('bScanBle').onclick=()=>{
+  if(!bridge()||!bridge().scanBle){needApp();return;}
+  $('bleList').innerHTML='';$('bScanBle').disabled=true;$('bScanBle').textContent='扫描中…';
+  flashLog('扫描附近蓝牙设备…');bridge().scanBle($('showAllBle').checked);
+};
+$('bScanWifi').onclick=()=>{
+  if(!bridge()||!bridge().scanWifi){needApp();return;}
+  $('wifiList').innerHTML='';$('bScanWifi').disabled=true;$('bScanWifi').textContent='搜索中…（约25秒）';flashLog('搜索车机 Wi-Fi Direct…');bridge().scanWifi();
+};
+$('bTestLink').onclick=()=>{
+  const ip=($('vehicleIp').value||'').trim();
+  if(!ip){toast('先填车机IP，或完成上一步直连');return;}
+  if(!bridge()||!bridge().testLink){needApp();return;}
+  try{localStorage.setItem('vehicleIp',ip);}catch(e){}
+  flashLog('测试连通 '+ip+':16869 …');bridge().testLink(ip);
+};
+try{$('vehicleIp').value=localStorage.getItem('vehicleIp')||'';}catch(e){}
+function getLastVehicle(){try{return JSON.parse(localStorage.getItem('lastVehicle')||'null');}catch(e){return null;}}
+function rememberVehicle(patch){
+  const v=Object.assign({},getLastVehicle()||{},patch);
+  try{localStorage.setItem('lastVehicle',JSON.stringify(v));}catch(e){}
+  renderReconnect();
+}
+function renderReconnect(){
+  const v=getLastVehicle(),card=$('reconnectCard');
+  if(!v||(!v.bleAddr&&!v.ip)){card.classList.remove('show');return;}
+  card.classList.add('show');
+  $('reconnectHint').textContent=(v.bleName||v.wifiName||'我的车')+(v.ip?' · '+v.ip:'');
+}
+$('bReconnect').onclick=()=>{
+  const v=getLastVehicle();if(!v)return;
+  if(!bridge()){needApp();return;}
+  flashLog('一键重连上次的车…');
+  if(v.ip)$('vehicleIp').value=v.ip;
+  if(v.bleAddr&&bridge().pairBle){window.__lastBleName=v.bleName;window.__lastBleAddr=v.bleAddr;bridge().pairBle(v.bleAddr);}
+  else if(v.ip&&bridge().testLink){setStep(3);bridge().testLink(v.ip);}
+  else needApp();
+};
+renderReconnect();
+function flashThemeData(name,b64){
+  if(!disclaimerAgreed()){showDisclaimer();toast('请先阅读免责声明');return;}
+  pendingFlash={name:name,b64:b64};
+  $('flashThemeHint').textContent='待刷主题：「'+name+'」。完成前面三步后点下面按钮。';
+  showPage('connect');
+  flashLog('待刷主题「'+name+'」已就绪，按步骤连接车辆');
+}
+$('bFlashCurrent').onclick=()=>{
+  const cur=pendingFlash||window.__currentTheme;
+  if(!cur){toast('先在主页选择或预览一个主题');showPage('home');return;}
+  if(!disclaimerAgreed()){showDisclaimer();toast('请先阅读免责声明');return;}
+  const ip=($('vehicleIp').value||'').trim();
+  if(!ip){toast('先完成 Wi-Fi 直连或填车机IP');return;}
+  if(!confirm('把主题「'+cur.name+'」刷到仪表？\n请确保车辆静止、电源充足。只刷主题，不刷固件。'))return;
+  if(bridge()&&bridge().flashTheme){$('bFlashCurrent').disabled=true;$('bFlashCurrent').textContent='刷入中…别锁车别断电';flashLog('开始上传启用主题「'+cur.name+'」');bridge().flashTheme(cur.name,cur.b64,ip);}
+  else needApp();
+};
+// ===== 刷成功庆祝 =====
+function showCelebration(){
+  const ov=$('celeOverlay');ov.classList.add('show');
+  ov.querySelectorAll('.confetti').forEach(c=>c.remove());
+  const colors=['#3fd2ff','#fe2c55','#ffd34d','#4ade80','#a78bfa'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('i');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*0.5)+'s';
+    ov.appendChild(c);
+  }
+}
+$('celeOk').onclick=()=>$('celeOverlay').classList.remove('show');
+// ===== 记住上次主题（主页不再放最近预览，避免占车把空间） =====
+function addRecent(th){
+  if(!th||!th.file)return;
+  try{localStorage.setItem('lastTheme',JSON.stringify({file:th.file,name:th.name,author:th.author||'匿名',size_kb:th.size_kb||0,desc:th.desc||''}));}catch(e){}
+}
+function getDefaultTheme(){try{return JSON.parse(localStorage.getItem('defaultTheme')||'null');}catch(e){return null;}}
+function refreshDefaultVal(){const d=getDefaultTheme();const el=$('defaultThemeVal');if(el)el.textContent=d?d.name:'上次主题';}
+function setDefaultTheme(th){if(!th||!th.file){toast('先预览一个主题，再设为首页主题');return false;}
+  try{localStorage.setItem('defaultTheme',JSON.stringify({file:th.file,name:th.name,author:th.author||'匿名',size_kb:th.size_kb||0,desc:th.desc||''}));}catch(e){}
+  refreshDefaultVal();try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}
+  toast('✓ 已设为首页主题 · '+th.name);return true;}
+$('bSetDefaultHome').onclick=()=>{let th=null;try{th=JSON.parse(localStorage.getItem('lastTheme')||'null');}catch(e){}
+  if(window.__currentTheme&&(!th||th.name!==window.__currentTheme.name.replace(/\.(ntm|bin)$/i,'')))th=th||null;
+  if(setDefaultTheme(th)){$('bSetDefaultHome').textContent='✓ 已设为首页主题 · '+th.name;}};
+let __homeApplySeq=0;
+async function applyHomeTheme(th){
+  const seq=++__homeApplySeq;
+  if(th){if(!setDefaultTheme(th))return;}
+  else{try{localStorage.removeItem('defaultTheme');}catch(e){}refreshDefaultVal();}
+  $('homeThemeOverlay').classList.remove('show');
+  const target=th||(()=>{try{return JSON.parse(localStorage.getItem('lastTheme')||'null');}catch(e){return null;}})();
+  showPage('home');window.scrollTo(0,0);
+  if(!target||!target.file){toast('首页主题：上次预览的主题');return;}
+  toast('正在切换首页主题 · '+target.name);
+  try{
+    const bb=await fetchThemeB64(target);
+    if(seq!==__homeApplySeq)return;
+    await loadFile(new File([b64ToBlob(bb)],target.file.split('/').pop()));
+    if(seq!==__homeApplySeq)return;
+    addRecent(target);
+    st.powered=true;const pv=$('powerVeil');if(pv)pv.classList.remove('off');$('drop').style.visibility='';
+    st.gear=0;st.speed=0;st.speedF=0;st.power=0;st.powerF=0;st.cruise=false;refresh();
+    bootAnim();toast('✓ 首页主题已切换 · '+target.name);
+  }catch(e){toast('主题加载失败，检查网络后重试（选择已保存）');}
+}
+function renderHomeThemeList(){
+  const list=$('homeThemeList');list.innerHTML='';
+  const d=getDefaultTheme();
+  const mk=(label,sub,onPick,checked)=>{
+    const b=document.createElement('button');b.className='dev';
+    b.innerHTML='<span class="grow"></span>'+(checked?'<span class="check">✓ 当前</span>':'');
+    b.querySelector('.grow').innerHTML='';
+    const nm=document.createElement('span');nm.textContent=label;
+    const sb=document.createElement('span');sb.style.cssText='display:block;font-size:12px;opacity:.65;margin-top:1px';sb.textContent=sub;
+    b.querySelector('.grow').appendChild(nm);b.querySelector('.grow').appendChild(sb);
+    b.onclick=onPick;list.appendChild(b);return b;};
+  mk('上次预览的主题','打开软件显示上次看的那个',()=>{applyHomeTheme(null);},!d);
+  if(!plazaThemes.length){
+    const tip=document.createElement('div');tip.style.cssText='color:#8b98ac;text-align:center;padding:22px 10px';
+    tip.textContent='正在加载主题列表…';list.appendChild(tip);return;}
+  plazaThemes.forEach(t=>{
+    mk(t.name,'创作By：'+(t.author||'匿名'),()=>{applyHomeTheme(t);},!!(d&&d.file===t.file));});
+}
+$('rowDefaultTheme').onclick=async()=>{
+  $('homeThemeOverlay').classList.add('show');renderHomeThemeList();
+  if(!plazaThemes.length){try{await loadPlaza();}catch(e){}renderHomeThemeList();}};
+$('homeThemeClose').onclick=()=>$('homeThemeOverlay').classList.remove('show');
+refreshDefaultVal();
+async function restoreLastTheme(){
+  const seq=__homeApplySeq;
+  try{
+    const th=getDefaultTheme()||JSON.parse(localStorage.getItem('lastTheme')||'null');
+    if(!th||!th.file||window.__currentTheme)return;
+    const bb=await fetchThemeB64(th);
+    if(seq!==__homeApplySeq||window.__currentTheme)return;
+    await loadFile(new File([b64ToBlob(bb)],th.file.split('/').pop()));
+    // 像坐上小电驴：自动开机动画，播完常亮驾驶舱
+    st.gear=0;st.speed=0;st.speedF=0;st.power=0;st.powerF=0;
+    bootAnim();toast('开机 · '+th.name);
+  }catch(e){}
+}
+setTimeout(restoreLastTheme,700);
+
 applyAllHostRowsToTool();
 refresh();
-let last=performance.now(),lastLabel='';
+let last=performance.now(),lastLabel='',rafId=0,__lastTickAt=performance.now();
 function tick(ts){
-  const dt=Math.min(0.06,Math.max(0.001,(ts-last)/1000));last=ts;updateThrottle(dt);updateMotorSound();updateTurnSound(ts);
-  const label=vm.render(st,dt);
-  if(label!==lastLabel){$('mProg').textContent=label;lastLabel=label;}
-  requestAnimationFrame(tick);
+  rafId=requestAnimationFrame(tick); // 先排下一帧：单帧异常也不能让画面停死变黑
+  __lastTickAt=performance.now();
+  try{
+    const dt=Math.min(0.06,Math.max(0.001,(ts-last)/1000));last=ts;updateThrottle(dt);updateMotorSound();updateTurnSound(ts);
+    const label=vm.render(st,dt);
+    if(label!==lastLabel){$('mProg').textContent=label;lastLabel=label;}
+  }catch(e){}
 }
-requestAnimationFrame(tick);
+rafId=requestAnimationFrame(tick);
 
 // 自动更新检查
-const APP_VER=35;
+const APP_VER=48;const APP_VER_NAME='1.2.2';
 async function checkUpdate(manual){
   try{
     const v=b64Json(await nativeFetch(PLAZA_BASE+'version.json?t='+Date.now()));
     if(v.versionCode>APP_VER){
       if(window.AndroidBridge&&AndroidBridge.updateApk){
-        if(manual){if(confirm('有新版 v'+v.versionName+(v.notes?'（'+v.notes+'）':'')+'，现在更新？'))AndroidBridge.updateApk(v.apkUrl);}
+        if(manual){if(confirm('有新版 v'+v.versionName+(v.notes?'（'+v.notes+'）':'')+'。苹果版不能自动更新，请下载新版 ipa 重新签名安装。'))AndroidBridge.updateApk(v.apkUrl);}
         else{
           const bar=document.createElement('div');
           bar.style.cssText='position:fixed;left:12px;right:12px;bottom:96px;z-index:999;background:linear-gradient(90deg,#7b2ff7,#f107a3);color:#fff;padding:14px;border-radius:14px;font-size:15px;font-weight:700;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)';
-          bar.textContent='有新版 v'+v.versionName+'，点我更新'+(v.notes?'（'+v.notes+'）':'');
-          bar.onclick=()=>{bar.textContent='正在下载新版，稍等…';AndroidBridge.updateApk(v.apkUrl);};
+          bar.textContent='有新版 v'+v.versionName+'，苹果版请下载新 ipa 重新签名'+(v.notes?'（'+v.notes+'）':'');
+          bar.onclick=()=>{AndroidBridge.updateApk(v.apkUrl);};
           document.body.appendChild(bar);
         }
       }else if(manual)alert('有新版 v'+v.versionName+'，请在软件内更新');
-    }else if(manual)alert('已经是最新版 v4.6');
+    }else if(manual)alert('已经是最新版 v1.2.2');
   }catch(e){if(manual)alert('检查更新失败，看看网络');}
 }
 $('rowUpdate').onclick=()=>checkUpdate(true);
 setTimeout(()=>checkUpdate(false),1500);
 
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.body.style.transform='translateZ(0)';requestAnimationFrame(()=>{document.body.style.transform='';window.dispatchEvent(new Event('resize'));});}});
+try{const __lp=localStorage.getItem('lastPage');if(__lp&&__lp!=='home')showPage(__lp);}catch(e){}
+window.__repaint=function(){try{last=performance.now();}catch(e){}
+  if(performance.now()-__lastTickAt>400){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(tick);}
+  document.body.style.opacity='0.999';void document.body.offsetHeight;
+  const done=()=>{document.body.style.opacity='';window.dispatchEvent(new Event('resize'));try{refresh();}catch(e){}};
+  requestAnimationFrame(done);setTimeout(done,120);};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){document.body.style.opacity='';}else window.__repaint();});
+window.addEventListener('pageshow',()=>window.__repaint());
+window.addEventListener('focus',()=>window.__repaint());
 </script>
 </body>
 </html>
