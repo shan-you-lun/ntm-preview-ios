@@ -1,12 +1,12 @@
 # NTM主题预览 · 苹果版
 
-九号 5 寸仪表 NTM 主题预览工具 iOS 版：主题商城、预览、保存主题。
+九号 5 寸仪表 NTM 主题预览工具 iOS 版（与安卓版 1.2.2 同步）：主题广场、预览、保存主题、首页主题、四种外观。
+苹果版限制：上传主题、后台统计、连接车辆刷主题请用安卓版；下载计数只读。
 不上架 App Store，用户自己签名安装。
 
 ## 下载 ipa
 
-在 GitHub 仓库的 **Actions** 页面，打开最新一次成功的 `Build unsigned IPA`，
-在 Artifacts 里下载 `NTMPreview-ipa`，解压得到 `NTMPreview-unsigned.ipa`。
+在 Codemagic 项目里打开最新一次成功的构建，下载 `NTMPreview-unsigned.ipa`。
 
 ## 自己签名安装（任选一种）
 
@@ -31,5 +31,5 @@
 - 保存主题会弹出文件选择，自己选文件夹存，方便找到。
 
 ## 开发者构建
-公开仓库用 GitHub Actions 免费 macOS 编译。仓库 Secrets 需配置 `GITEE_TOKEN`
-（主题广场后端令牌，编译时注入，不进仓库代码）。
+用 Codemagic（codemagic.yaml）免费 macOS 编译 unsigned IPA。
+iOS 版 tool.html 无任何令牌：主题广场走公开 raw 直链只读。
