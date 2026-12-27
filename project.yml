@@ -11,6 +11,9 @@ targets:
       - path: NTMPreview
         excludes:
           - tool.html
+          - Resources
+      - path: NTMPreview/Resources/themes
+        type: folder
     info:
       path: NTMPreview/Info.plist
       properties:
