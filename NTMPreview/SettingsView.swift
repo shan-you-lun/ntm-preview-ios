@@ -90,6 +90,7 @@ struct SettingsView: View {
 
                 Spacer().frame(height: 96)
             }
+            .pageWidthCap()
         }
         .sheet(isPresented: $showAppearance) { AppearanceSheet(store: store) }
         .sheet(isPresented: $showAbout) { AboutSheet(store: store) }
@@ -126,17 +127,18 @@ struct SettingsView: View {
                                 colors: [Color.white.opacity(0.55), Color.white.opacity(0.08)],
                                 startPoint: .top, endPoint: .bottom), lineWidth: 1)
                     )
-                    .shadow(color: Color.black.opacity(0.18), radius: 5, x: 0, y: 3)
                 Text(label)
                     .font(.system(size: 16))
                     .foregroundColor(pal.txt)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                Spacer()
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .layoutPriority(1)
+                Spacer(minLength: 6)
                 Text(value)
                     .font(.system(size: 14))
                     .foregroundColor(pal.sub)
                     .lineLimit(1)
+                    .truncationMode(.tail)
                 Text("›")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(pal.sub.opacity(0.65))

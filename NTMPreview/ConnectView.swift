@@ -278,6 +278,7 @@ struct ConnectView: View {
                 }
                 Spacer().frame(height: 96)
             }
+            .pageWidthCap()
         }
         .onAppear { wireBle() }
         .alert("连接说明", isPresented: $showHelp) {
@@ -316,10 +317,11 @@ struct ConnectView: View {
     private func wireBle() {
         ble.onEvent = { [weak store] msg in store?.appendConnectLog(msg) }
         ble.onStatus = { [weak store] msg in store?.connectStatus = msg }
-        ble.onAuthed = { [weak self] ssid, _, ip in
-            guard let self = self else { return }
-            self.ipText = ip
-            if !ssid.isEmpty { self.joinWifi() }
+        // ConnectView 是 struct，不能 [weak self]；闭包捕获值拷贝，
+        // @State/@AppStorage 底层存储共享，赋值仍生效
+        ble.onAuthed = { ssid, _, ip in
+            ipText = ip
+            if !ssid.isEmpty { joinWifi() }
         }
     }
     private func joinWifi() {

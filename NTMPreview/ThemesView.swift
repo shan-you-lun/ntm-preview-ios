@@ -46,8 +46,8 @@ struct LiveThumbView: View {
 
     // 独立函数显式标注 some View，避免 TimelineView 的 Content 泛型推断失败
     private func liveCanvas(vm: NtmVm) -> some View {
-        TimelineView(.animation(minimumInterval: nil, paused: !active)) { timeline in
-            Canvas { context, size in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !active)) { timeline in
+            Canvas(opaque: true) { context, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 let st = vm.state
                 st.speed = 42 + 26 * sin(t * 0.55)
@@ -179,6 +179,7 @@ struct ThemesView: View {
 
                 Spacer().frame(height: 96)
             }
+            .pageWidthCap()
         }
         .refreshable { plaza.load(force: true) }
         .alert("上传主题请用安卓版", isPresented: $showUploadLimit) {
@@ -329,7 +330,6 @@ struct ThemesView: View {
                         }
                         .padding(10)
                         .glass(pal, radius: 20)
-                        .shadow(color: Palette.goldMain.opacity(0.35), radius: 12, x: 0, y: 5)
                         .padding(.horizontal, 26)
                     }
                     .buttonStyle(.plain)
@@ -391,7 +391,6 @@ struct ThemesView: View {
             .padding(8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .glass(pal, radius: 16)
-            .shadow(color: Palette.goldMain.opacity(pal.pure ? 0.10 : 0.28), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(PressScaleStyle())
     }
@@ -483,7 +482,6 @@ struct ThemesView: View {
             .padding(8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .glass(pal, radius: 16)
-            .shadow(color: Palette.goldMain.opacity(pal.pure ? 0.10 : 0.28), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(PressScaleStyle())
         .contextMenu {

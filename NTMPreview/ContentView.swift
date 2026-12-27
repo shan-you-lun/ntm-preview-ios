@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - 外观（四种：浅色默认 / 深色 / 赛车红黑 / 薄荷绿，配色同安卓 Core.paletteOf）
 
@@ -77,7 +78,7 @@ struct GlassModifier: ViewModifier {
             .background(
                 ZStack {
                     // 真毛玻璃模糊底层光晕
-                    shape.fill(Material.ultraThinMaterial)
+                    // 不用 Material 毛玻璃：每张卡实时模糊是卡顿主因，渐变面已足够
                     shape.fill(
                         LinearGradient(
                             stops: [
@@ -124,6 +125,11 @@ struct GlassModifier: ViewModifier {
 }
 
 extension View {
+    /// 页面内容宽度封顶屏幕宽：防长文本/横向条把竖向 ScrollView 内容撑宽、
+    /// 居中溢出导致左右切割（设置/主题/主页都中过）
+    func pageWidthCap() -> some View {
+        frame(maxWidth: UIScreen.main.bounds.width)
+    }
     func glass(_ pal: Palette, radius: CGFloat = 20, opaque: Bool = false) -> some View {
         modifier(GlassModifier(pal: pal, radius: radius, opaque: opaque))
     }
@@ -143,26 +149,25 @@ struct AppBackground: View {
                 LinearGradient(colors: [Color(hex: 0x050505), pal.bg, Color(hex: 0x050505)],
                                startPoint: .top, endPoint: .bottom)
             }
-            // 金色地平线光晕（浅色纯白去掉）
+            // 彩色光晕用径向渐变代替大半径 blur（blur 每帧重算，极耗性能）
             if !pal.pure {
-                Circle().fill(Palette.goldMain.opacity(pal.light ? 0.20 : 0.28))
-                    .frame(width: 460, height: 460).blur(radius: 110)
-                    .offset(x: 130, y: -330)
-                Circle().fill(Palette.goldLight.opacity(pal.light ? 0.12 : 0.15))
-                    .frame(width: 380, height: 380).blur(radius: 100)
-                    .offset(x: -150, y: 260)
+                glowCircle(Palette.goldMain.opacity(pal.light ? 0.20 : 0.28), 460, 130, -330)
+                glowCircle(Palette.goldLight.opacity(pal.light ? 0.12 : 0.15), 380, -150, 260)
             }
-            Circle().fill(pal.acc.opacity(pal.pure ? 0.06 : (pal.light ? 0.16 : 0.20)))
-                .frame(width: 420, height: 420).blur(radius: 110)
-                .offset(x: -140, y: -140)
-            Circle().fill(Color(hex: 0xFF5E9C).opacity(pal.pure ? 0 : (pal.light ? 0.10 : 0.12)))
-                .frame(width: 360, height: 360).blur(radius: 110)
-                .offset(x: 160, y: 120)
-            Circle().fill(Color(hex: 0x2EE6A8).opacity(pal.pure ? 0.04 : (pal.light ? 0.08 : 0.10)))
-                .frame(width: 400, height: 400).blur(radius: 120)
-                .offset(x: -60, y: 380)
+            glowCircle(pal.acc.opacity(pal.pure ? 0.06 : (pal.light ? 0.16 : 0.20)), 420, -140, -140)
+            glowCircle(Color(hex: 0xFF5E9C).opacity(pal.pure ? 0 : (pal.light ? 0.10 : 0.12)), 360, 160, 120)
+            glowCircle(Color(hex: 0x2EE6A8).opacity(pal.pure ? 0.04 : (pal.light ? 0.08 : 0.10)), 400, -60, 380)
         }
         .ignoresSafeArea()
+    }
+
+    private func glowCircle(_ color: Color, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat) -> some View {
+        Circle()
+            .fill(RadialGradient(colors: [color, color.opacity(0)],
+                                 center: .center, startRadius: 0, endRadius: size / 2))
+            .frame(width: size, height: size)
+            .offset(x: x, y: y)
+            .allowsHitTesting(false)
     }
 }
 
@@ -210,7 +215,6 @@ struct BigButton: View {
                         .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
                                                      startPoint: .top, endPoint: .bottom), lineWidth: 1)
                 )
-                .shadow(color: Color.black.opacity(enabled ? 0.18 : 0), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(PressScaleStyle())
         .disabled(!enabled)
@@ -285,8 +289,10 @@ struct PageTitle<Trailing: View>: View {
                 Text(title)
                     .font(.system(size: 26, weight: .heavy))
                     .foregroundColor(pal.txt)
+                    .lineLimit(1).truncationMode(.tail)
                 if let sub = sub {
                     Text(sub).font(.system(size: 13)).foregroundColor(pal.sub)
+                        .lineLimit(1).truncationMode(.tail)
                 }
             }
             Spacer()
@@ -331,8 +337,6 @@ struct AppCard<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(pad)
             .glass(pal, radius: 20, opaque: opaque)
-            .shadow(color: (pal.pure ? Color(hex: 0x64748B) : Palette.goldMain)
-                        .opacity(pal.pure ? 0.16 : 0.30), radius: 14, x: 0, y: 6)
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
     }

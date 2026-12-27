@@ -10,8 +10,8 @@ struct StageCanvas: View {
 
     var body: some View {
         ZStack {
-            TimelineView(.animation(minimumInterval: nil, paused: !active)) { _ in
-                Canvas { context, size in
+            TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !active)) { _ in
+                Canvas(opaque: true) { context, size in
                     guard let vm = store.vm else {
                         context.fill(Path(CGRect(origin: .zero, size: size)),
                                      with: .color(Color(hex: 0x05070C)))
@@ -59,7 +59,6 @@ struct StageCanvas: View {
                              Color.white.opacity(0.10)],
                     startPoint: .top, endPoint: .bottom), lineWidth: 1)
         )
-        .shadow(color: Palette.goldMain.opacity(0.45), radius: 16, x: 0, y: 6)
     }
 }
 
@@ -282,6 +281,7 @@ struct HomeView: View {
 
                 Spacer().frame(height: 96)
             }
+            .pageWidthCap()
         }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data],
                       allowsMultipleSelection: false) { result in
@@ -335,7 +335,7 @@ struct HomeView: View {
     // 油门条：按住拧油门，松开回落；金光流线随速度填充
     private func throttleGrip(pal: Palette) -> some View {
         ZStack {
-            TimelineView(.animation(minimumInterval: nil, paused: store.page != 0)) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: store.page != 0)) { timeline in
                 Canvas { context, size in
                     let frac = CGFloat(min(max(Double(store.speedUi) / 120, 0), 1))
                     if frac > 0.01 {
@@ -375,7 +375,6 @@ struct HomeView: View {
                     startPoint: .top, endPoint: .bottom), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .shadow(color: Color.black.opacity(0.25), radius: 8, x: 0, y: 4)
         .padding(.horizontal, 12)
         .highPriorityGesture(
             DragGesture(minimumDistance: 0)
@@ -514,6 +513,7 @@ struct HandlebarView: View {
     @State private var downPoint: CGPoint = .zero
     @State private var lastY: CGFloat = 0
     @State private var wheelAcc: CGFloat = 0
+    @State private var wheelRoll: CGFloat = 0   // 滚轮纹理滚动量（视觉跟手）
     @State private var wheelMoved = false
     @State private var wheelPushed = false
     @State private var dragMoved = false
@@ -528,7 +528,7 @@ struct HandlebarView: View {
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
-            let h = w * 242 / 390
+            let h = w * 265 / 390
             let dst = dstRect(w: w, h: h)
             ZStack {
                 // 底图 cover 铺满（轻微裁切，同安卓）
@@ -548,6 +548,21 @@ struct HandlebarView: View {
                         .frame(width: r.width, height: r.height)
                         .clipShape(RoundedRectangle(cornerRadius: r.width * 0.42, style: .continuous))
                         .position(x: r.midX, y: r.midY)
+                    // 滚动纹理：横纹随手指上下移动，看得出滚轮在转
+                    Canvas { context, size in
+                        let spacing: CGFloat = 7
+                        var y = wheelRoll.truncatingRemainder(dividingBy: spacing)
+                        if y < 0 { y += spacing }
+                        while y < size.height {
+                            context.fill(Path(CGRect(x: 0, y: y, width: size.width, height: 2)),
+                                         with: .color(Color.white.opacity(0.20)))
+                            y += spacing
+                        }
+                    }
+                    .frame(width: r.width, height: r.height)
+                    .clipShape(RoundedRectangle(cornerRadius: r.width * 0.42, style: .continuous))
+                    .position(x: r.midX, y: r.midY)
+                    .allowsHitTesting(false)
                 }
                 // 转向滑钮（随状态滑动）
                 if let knob = HandlebarImages.turnKnob {
@@ -593,23 +608,25 @@ struct HandlebarView: View {
             .contentShape(Rectangle())
             .highPriorityGesture(dragGesture(dst: dst, w: w))
         }
-        .aspectRatio(390 / 242, contentMode: .fit)
+        .aspectRatio(390 / 265, contentMode: .fit)
     }
 
     private func glow(_ dst: CGRect, x: CGFloat, y: CGFloat, color: Color, on: Bool) -> some View {
         Ellipse()
-            .fill(color.opacity(on ? 0.55 : 0.12))
+            .fill(RadialGradient(colors: [color.opacity(on ? 0.55 : 0.12), color.opacity(0)],
+                                 center: .center, startRadius: 0,
+                                 endRadius: dst.width * 0.045))
             .frame(width: dst.width * 0.09, height: dst.height * 0.045)
-            .blur(radius: 7)
             .position(x: dst.minX + x * dst.width, y: dst.minY + y * dst.height)
             .allowsHitTesting(false)
     }
 
     private func dstRect(w: CGFloat, h: CGFloat) -> CGRect {
+        // fit 整图不裁切：cover 会切掉底部圆钮（喇叭/双闪/绿键下半截被遮）
         let iw: CGFloat = 1256, ih: CGFloat = 854
-        let scale = max(w / iw, h / ih)
+        let scale = min(w / iw, h / ih)
         let dw = iw * scale, dh = ih * scale
-        return CGRect(x: (w - dw) / 2, y: (h - dh) / 2 + 7, width: dw, height: dh)
+        return CGRect(x: (w - dw) / 2, y: (h - dh) / 2, width: dw, height: dh)
     }
 
     private func rect(_ dst: CGRect, _ l: CGFloat, _ t: CGFloat, _ r: CGFloat, _ b: CGFloat) -> CGRect {
@@ -709,7 +726,8 @@ struct HandlebarView: View {
     private func handleWheelMove(_ p: CGPoint, u: CGFloat) {
         let dxTotal = p.x - downPoint.x
         let dyTotal = p.y - downPoint.y
-        let pushPx = 36 * u, stepPx = 42 * u
+        // 一格 14pt（原 42pt 太大，正常滑动根本触发不了，看着像坏了）
+        let pushPx = 44 * u, stepPx = 14 * u
         if !wheelPushed && abs(dxTotal) >= pushPx && abs(dxTotal) > abs(dyTotal) * 1.4 {
             if lastPushAt == nil || Date().timeIntervalSince(lastPushAt!) >= 0.35 {
                 lastPushAt = Date()
@@ -722,9 +740,9 @@ struct HandlebarView: View {
             return
         }
         if wheelPushed { lastY = p.y; return }
-        if abs(dxTotal) > 10 * u && abs(dxTotal) >= abs(dyTotal) { lastY = p.y; return }
         let dy = p.y - lastY
         lastY = p.y
+        wheelRoll += dy
         wheelAcc += dy
         while wheelAcc >= stepPx {
             wheelAcc -= stepPx
