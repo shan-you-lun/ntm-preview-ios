@@ -81,7 +81,7 @@ struct WebViewContainer: UIViewRepresentable {
                 }
                 guard let url = URL(string: urlStr) else { reply("", "bad-url"); return }
                 var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-                req.setValue("NTMPreview/2.8", forHTTPHeaderField: "User-Agent")
+                req.setValue("NTMPreview/1.0.0", forHTTPHeaderField: "User-Agent")
                 req.setValue("https://ntm-zhichi-plaza.app/", forHTTPHeaderField: "Referer")
                 URLSession.shared.dataTask(with: req) { data, resp, error in
                     if let error = error { reply("", "net \((error as NSError).code)"); return }

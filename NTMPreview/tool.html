@@ -494,7 +494,7 @@ body.mint footer{color:#7ba695}
 #powerVeil span{color:#5b6b82;font-size:13px;letter-spacing:3px;opacity:0;transition:opacity .4s ease .35s}
 #powerVeil.off span{opacity:1}
 
-/* ===== v1.3.0 车把收窄 + 图标加大加亮（照实物） ===== */
+/* ===== 旧版 车把收窄 + 图标加大加亮（照实物） ===== */
 .octa{width:84px;height:92px}
 .octa .well{width:56px;height:80px}
 .vwheel{width:37px;height:78px}
@@ -518,7 +518,7 @@ body.mint footer{color:#7ba695}
 .mode button{font-size:21px}
 .mode .lbl{font-size:11.5px}
 
-/* ===== v1.3.0 油门上收/滚轮瘦身/进度条/首次配对引导 ===== */
+/* ===== 旧版 油门上收/滚轮瘦身/进度条/首次配对引导 ===== */
 .bars{margin-top:14px}
 .pod{height:244px}
 .throttle{margin-top:5px}
@@ -540,6 +540,45 @@ body.mint footer{color:#7ba695}
 .pairGuide{margin-top:12px;border:1px solid rgba(255,211,77,.35);background:rgba(255,211,77,.08);border-radius:16px;padding:12px 14px;color:#e8dcc0;font-size:13px;line-height:1.75}
 .pairGuide b{color:#ffd34d}
 body.mint .pairGuide{color:#5b4a1e}
+
+/* ===== v1.0.0 同步安卓：60帧/使用次数/fps/崩溃日志/导出/反馈/关于 ===== */
+.tabs button{flex:1;padding:8px 4px}
+.fpsBadge{display:inline-block;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+#crashOverlay,#exportOverlay,#aboutOverlay,#feedbackOverlay{display:none;position:fixed;inset:0;z-index:135;background:rgba(5,8,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:auto;padding:18px 16px 110px;box-sizing:border-box}
+#crashOverlay.show,#exportOverlay.show,#aboutOverlay.show,#feedbackOverlay.show{display:block}
+body.light #crashOverlay,body.light #exportOverlay,body.light #aboutOverlay,body.light #feedbackOverlay{background:rgba(230,236,245,.72)}
+body.mint #crashOverlay,body.mint #exportOverlay,body.mint #aboutOverlay,body.mint #feedbackOverlay{background:rgba(214,242,228,.72)}
+.sheetCard{position:relative;border-radius:26px;max-width:560px;margin:26px auto 0;padding:58px 18px 18px}
+.sheetCard h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.sheetCard .meta2{opacity:.65;font-size:13px;margin:0 0 14px;line-height:1.7}
+.logBox{white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.65;max-height:46vh;overflow:auto;border:1px solid rgba(127,140,160,.35);border-radius:14px;padding:12px;margin:0 0 12px;user-select:text;-webkit-user-select:text}
+.optRow{display:flex;gap:10px;margin:8px 0 14px}
+.optCard{flex:1;border:1px solid rgba(127,140,160,.4);background:rgba(127,140,160,.1);color:inherit;border-radius:16px;padding:14px 10px;font:inherit;text-align:left;cursor:pointer}
+.optCard b{display:block;font-size:16px;margin-bottom:3px}
+.optCard span{font-size:12px;opacity:.65}
+.optCard.on{border-color:#e85d04;background:rgba(232,93,4,.16)}
+.specBox{border:1px solid rgba(127,140,160,.3);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:2}
+.specBox i{font-style:normal;opacity:.6;display:inline-block;width:64px}
+.bigbtn.red{background:linear-gradient(180deg,#ff3b47,#c40f1d);color:#fff;box-shadow:0 10px 26px rgba(255,40,55,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.expProg{display:none;height:10px;border-radius:999px;background:rgba(127,140,160,.25);overflow:hidden;margin:10px 0}
+.expProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e85d04,#f5a623);transition:width .3s}
+.fbCats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.fbCats button{border:1px solid rgba(127,140,160,.4);background:rgba(127,140,160,.1);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.fbCats button.on{background:#101828;color:#fff;border-color:#101828}
+body.race .fbCats button.on{background:linear-gradient(180deg,#ff3b47,#c40f1d);border-color:#ff8a92}
+body.mint .fbCats button.on{background:#0f766e;border-color:#0f766e}
+.fbText{width:100%;box-sizing:border-box;border:1px solid rgba(127,140,160,.4);border-radius:14px;background:rgba(127,140,160,.08);color:inherit;font:inherit;font-size:14px;padding:12px;margin-bottom:10px;user-select:text;-webkit-user-select:text}
+.aboutSec{font-size:14px;line-height:1.85;margin:0 0 14px}
+.aboutSec b{display:block;font-size:15px;margin-bottom:2px}
+.mineSeg{display:flex;gap:8px;padding:12px 16px 0}
+.mineSeg span{flex:1;text-align:center;padding:9px 4px;border-radius:999px;border:1px solid rgba(127,140,160,.35);font-size:14px;font-weight:700;cursor:pointer;opacity:.75}
+.mineSeg span.on{opacity:1;background:linear-gradient(180deg,#fff,#dbe6f4);color:#0b1220;border-color:#fff}
+body.light .mineSeg span.on{background:#101828;color:#fff;border-color:#101828}
+body.race .mineSeg span.on{background:linear-gradient(180deg,#ff3b47,#c40f1d);color:#fff;border-color:#ff8a92}
+body.mint .mineSeg span.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.removeMine{margin-top:8px;background:none;border:1px solid rgba(255,90,100,.5);color:#ff6b76;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.connBtns{display:flex;gap:8px;margin:0 18px 12px}
+.connBtns button{flex:1;border:1px solid rgba(127,140,160,.4);background:rgba(127,140,160,.1);color:inherit;border-radius:999px;padding:9px 4px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -569,6 +608,7 @@ body.mint .pairGuide{color:#5b4a1e}
 <input id="file" type="file" accept=".ntm,.bin" hidden>
 <button class="autobtn" id="bAuto">一键预览</button>
 <button class="savebtn" id="bSaveCurrent">保存主题</button>
+<button class="savebtn" id="bExportDemo">导出演示</button>
 </div>
 <button class="setDefaultHome" id="bSetDefaultHome">⏻ 把当前主题设为首页主题</button>
 
@@ -609,41 +649,44 @@ body.mint .pairGuide{color:#5b4a1e}
 </div>
 
 <div id="toast"></div>
-<footer>预览按 MiOS 固件手册语义渲染，与实机细微差别以仪表为准 · v1.3.0 · 主题本身无音频，音效为工具合成近似（非原厂采样）</footer>
+<footer>预览按 MiOS 固件手册语义渲染，与实机细微差别以仪表为准 · v1.0.0 · 主题本身无音频，音效为工具合成近似（非原厂采样）</footer>
 </div>
 
 <div class="page" id="pageThemes">
-<div class="shophead"><div><h2 id="plazaTitle">主题</h2></div><label class="uploadpill" for="uploadFile">＋ 上传主题</label></div>
+<div class="shophead"><div><h2 id="plazaTitle">主题管理</h2></div><label class="uploadpill" for="uploadFile">＋ 上传主题</label></div>
 <div style="padding:12px 18px 0"><div class="seg" style="display:inline-flex"><span class="on" id="segRec">推荐</span><span id="segMine">我的</span></div></div>
 <div id="recWrap"><div class="sectitle">热门精选</div>
 <div class="carousel" id="hotCarousel"><div style="color:#8b98ac;padding:10px 4px">正在加载主题…</div></div>
 <div class="dots" id="hotDots"></div>
 <div class="searchbar"><input id="plazaSearch" type="search" placeholder="搜索主题、作者…"></div>
 <div class="cats" id="plazaCats"><button data-cat="all" class="on">全部</button><button data-cat="anime">二次元</button><button data-cat="race">性能竞速</button><button data-cat="minimal">极简</button><button data-cat="tech">科技</button><button data-cat="other">其他</button></div>
-<div class="tabs"><button id="tabHot" class="on">热榜</button><button id="tabNew">最新</button><button id="tabAll">全部</button></div>
-<div id="plazaList"><div style="color:#8b98ac">正在加载主题…</div></div></div><div id="mineWrap" style="display:none"><div class="sectitle">我下载的主题</div><div id="mineList"></div></div>
+<div class="tabs"><button id="tabHot" class="on">热榜</button><button id="tabNew">最新</button><button id="tabFps60">60帧</button><button id="tabAll">全部</button></div>
+<div id="plazaList"><div style="color:#8b98ac">正在加载主题…</div></div></div><div id="mineWrap" style="display:none"><div class="mineSeg"><span class="on" id="mineSegDl">下载的 (0)</span><span id="mineSegSlots">已刷入 (0/8)</span></div><div id="mineDlWrap"><div class="sectitle">我下载的主题</div><div id="mineList"></div></div><div id="mineSlotsWrap" style="display:none"><div class="sectitle">已刷入车机的主题（最多8个槽位）</div><div style="padding:6px 18px 20px;line-height:1.85;font-size:14px;opacity:.85">苹果版受 iOS 蓝牙与 Wi-Fi 直连限制，不能连接车辆查看、启用或删除已刷入的主题槽位，也不能切回内置默认主题。请用安卓版连接车辆后在「我的 → 已刷入」里管理。</div></div></div>
 <input id="uploadFile" type="file" accept=".ntm,.bin" hidden>
 </div>
 
 <div class="page" id="pageSettings">
 <div class="pagehead"><h2>设置</h2><div class="sub2">更新 · 音效 · 反馈</div></div>
 <div class="setgroup glass"><div class="gtitle">软件</div>
-<button class="setrow" id="rowUpdate"><span class="sic" style="background:linear-gradient(160deg,#4ade80,#16a34a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="grow">检查更新</span><span class="val" id="verVal">v1.3.0</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowUpdate"><span class="sic" style="background:linear-gradient(160deg,#4ade80,#16a34a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="grow">检查更新</span><span class="val" id="verVal">v1.0.0</span><span class="chev2">›</span></button>
 <button class="setrow" id="bSound"><span class="sic" style="background:linear-gradient(160deg,#ffd34d,#f5a623)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4h3.5L13 18.5v-13L7.5 10z" fill="#fff" stroke="none"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg></span><span class="grow">音效</span><span class="val" id="soundVal">开</span><span class="chev2">›</span></button>
 <button class="setrow" id="rowFirmwareSim"><span class="sic" style="background:linear-gradient(160deg,#38bdf8,#2563eb)">◈</span><span class="grow">固件功能模拟</span><span class="val">原生设置/车辆状态</span><span class="chev2">›</span></button>
 <button class="setrow" id="rowCarLink"><span class="sic" style="background:linear-gradient(160deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span><span class="grow">车机互联<span style="display:block;font-size:12px;color:#8b98ac;margin-top:1px">CarPlay / CarLife 投屏</span></span><span class="val">即将上线</span><span class="chev2">›</span></button>
 <button class="setrow" id="rowDefaultTheme"><span class="sic" style="background:linear-gradient(160deg,#34d399,#059669)">⏻</span><span class="grow" style="white-space:nowrap;flex:none">首页主题</span><span class="val" id="defaultThemeVal" style="flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis">上次主题</span><span class="chev2">›</span></button>
 <button class="setrow" id="rowTheme"><span class="sic" style="background:linear-gradient(160deg,#fbbf24,#f59e0b)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.5 1.5M18 18l1.5 1.5M19.5 4.5L18 6M6 18l-1.5 1.5"/></svg></span><span class="grow">外观</span><span class="val" id="themeVal">深色</span><span class="chev2">›</span></button>
 <button class="setrow" id="rowDisclaimer"><span class="sic" style="background:linear-gradient(160deg,#fb7185,#e11d48)">!</span><span class="grow">免责声明</span><span class="val">刷主题前必读</span><span class="chev2">›</span></button>
-<a class="setrow" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener"><span class="sic" style="background:linear-gradient(160deg,#fe2c55,#c9184a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 5.5h16v11H9l-5 4z"/></svg></span><span class="grow">找我反馈</span><span class="val">抖音</span><span class="chev2">›</span></a>
+<button class="setrow" id="rowFeedback"><span class="sic" style="background:linear-gradient(160deg,#38bdf8,#0369a1)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 5.5h16v11H9l-5 4z"/></svg></span><span class="grow">在线反馈</span><span class="val">苹果版说明</span><span class="chev2">›</span></button>
+<button class="setrow" id="rowCrashLog"><span class="sic" style="background:linear-gradient(160deg,#f59e0b,#b45309)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4 3 20h18z"/><path d="M12 10v5"/><circle cx="12" cy="17.6" r=".6" fill="#fff"/></svg></span><span class="grow">崩溃日志</span><span class="val">查看/清除</span><span class="chev2">›</span></button>
+<a class="setrow" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener"><span class="sic" style="background:linear-gradient(160deg,#fe2c55,#c9184a)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 5.5h16v11H9l-5 4z"/></svg></span><span class="grow">抖音找我</span><span class="val">咫尺</span><span class="chev2">›</span></a>
 </div>
 <div class="setgroup glass"><div class="gtitle">关于</div>
-<div class="setrow" style="cursor:default"><span class="sic" style="background:linear-gradient(160deg,#64748b,#334155)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff"/></svg></span><span class="grow">NTM 主题预览</span><span class="val">v1.3.0 · 九号5寸</span></div>
+<button class="setrow" id="rowAbout"><span class="sic" style="background:linear-gradient(160deg,#64748b,#334155)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff"/></svg></span><span class="grow">关于</span><span class="val">v1.0.0</span><span class="chev2">›</span></button>
 </div>
 </div>
 <div class="page" id="pageConnect">
 <div class="pagehead"><h2>连接车辆</h2><div class="sub2">手动分步 · 只刷主题，不刷固件</div></div>
-<div class="pairGuide" style="margin:0 18px 12px"><b>苹果版说明：</b>iOS 暂不支持蓝牙配对与 Wi-Fi 直连，下面的连接刷主题流程请用安卓版完成。本页保留流程与进度条样式供查看。</div>
+<div class="pairGuide" style="margin:0 18px 12px"><b>苹果版说明：</b>受 iOS 系统限制，苹果版不能做蓝牙配对（拿不到车辆配对密钥通道），也不能做 Wi-Fi Direct 直连车机，所以连接车辆、刷主题到仪表、已刷入槽位管理都请用安卓版完成。苹果版可以逛主题广场、预览、保存主题和导出演示（视系统录制支持）。本页保留完整流程与进度条样式供查看，点下面按钮会如实提示。</div>
+<div class="connBtns"><button id="bConnHelp">连接说明</button><button id="bClearPairKey">清除配对密钥</button><button id="bClearConnLog">清除日志</button></div>
 <div class="steps" id="stepBar">
 <div class="stepdot on" data-step="1"><i>1</i>蓝牙配对</div><div class="stepline"><i></i></div>
 <div class="stepdot" data-step="2"><i>2</i>Wi-Fi直连</div><div class="stepline"><i></i></div>
@@ -661,7 +704,7 @@ body.mint .pairGuide{color:#5b4a1e}
 <div class="stepcard glass locked" id="step3"><h3>3. 测试连通</h3><div class="hint">检测车机主题服务（16869）是否响应。直连后 IP 自动填入，也可手动修改。</div><div class="doneTag" id="done3"></div>
 <div class="body"><div class="flashIp" style="padding:0"><input id="vehicleIp" placeholder="车机IP，如 192.168.49.1"><button id="bTestLink">测试连通</button></div></div></div>
 <div class="stepcard glass locked" id="step4"><h3>4. 刷主题到仪表</h3><div class="hint" id="flashThemeHint">先在主页选择或预览一个主题，或在主题详情里点「一键刷到仪表」。</div><div class="doneTag" id="done4"></div>
-<div class="body"><button class="bigbtn save" id="bFlashCurrent">刷当前主题</button></div></div>
+<div class="body"><button class="bigbtn red" id="bFlashCurrent">刷当前主题</button></div></div>
 <div class="flashProg glass" id="flashProg"><div class="fpHead"><span>刷主题进度</span><span class="fpPct" id="fpPct">0%</span></div><div class="fpBar"><div class="fpFill" id="fpFill"></div></div><div class="fpMsg" id="fpMsg">准备中…</div><button class="fpDetail" id="fpDetail">查看详情 ▾</button></div>
 <div id="flashLogWrap"><div class="setgroup glass"><div class="gtitle">连接日志</div><div id="flashLog">按上面四步来：配对成功后每步自动收起，进入下一步。</div></div></div>
 </div>
@@ -683,6 +726,26 @@ body.mint .pairGuide{color:#5b4a1e}
 <p>主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题的方法，风险自担。</p>
 <p>继续使用即表示你已阅读并同意以上内容。</p>
 <button class="bigbtn primary" id="disclaimerOk">我已阅读并同意</button></div></div>
+<div id="crashOverlay"><div class="sheetCard glass"><button class="detailClose" id="crashClose" aria-label="返回">‹ 返回</button><h3>崩溃日志</h3><div class="meta2">记录本机 JS 错误与启动信息，只存在这台手机上，不上传。反馈问题时可以复制发给开发者。</div><pre class="logBox" id="crashText">(无)</pre><button class="bigbtn ghost" id="bCopyCrash">复制日志</button><button class="bigbtn red" id="bClearCrash" style="margin-top:10px">清除日志</button></div></div>
+<div id="exportOverlay"><div class="sheetCard glass"><button class="detailClose" id="exportClose" aria-label="返回">‹ 返回</button><h3 id="exportTitle">导出演示视频</h3><div class="meta2" id="exportSub"></div>
+<div class="aboutSec"><b>演示内容</b><span id="exportSegs"></span></div>
+<div class="aboutSec"><b>导出帧率</b></div><div class="optRow"><button class="optCard" id="expFps30"><b>30 fps</b><span>文件更小 · 导出更快</span></button><button class="optCard on" id="expFps60"><b>60 fps</b><span>更流畅 · 文件更大</span></button></div>
+<div class="aboutSec"><b>导出分辨率</b></div><div class="optRow"><button class="optCard on" id="expRes480"><b>854×480</b><span>仪表原生 · 文件小</span></button><button class="optCard" id="expRes1080"><b>1920×1080</b><span>高清放大 · 发抖音清晰</span></button></div>
+<div class="specBox" id="exportSpec"></div>
+<div class="meta2" id="exportNote"></div>
+<div class="expProg" id="expProg"><i id="expProgFill"></i></div><div class="meta2" id="expMsg"></div>
+<button class="bigbtn red" id="bStartExport">⇪ 开始导出</button><button class="bigbtn ghost" id="bCancelExport" style="margin-top:10px;display:none">取消导出</button></div></div>
+<div id="aboutOverlay"><div class="sheetCard glass"><button class="detailClose" id="aboutClose" aria-label="返回">‹ 返回</button><h3 style="text-align:center">NTM 主题预览</h3><div class="meta2" style="text-align:center">九号 5 寸仪表主题预览工具<br>版本 v1.0.0（苹果版）</div>
+<div class="aboutSec"><b>简介</b>预览 .ntm 主题的真实渲染效果，浏览主题广场，保存主题，导出演示视频。只刷主题，不刷固件；苹果版受 iOS 蓝牙与 Wi-Fi 直连限制，连接车辆刷主题请用安卓版。</div>
+<div class="aboutSec"><b>开发者</b>抖音：咫尺</div>
+<div class="aboutSec"><b>联系方式</b>抖音：咫尺（设置页「抖音找我」）</div>
+<div class="aboutSec"><b>隐私说明</b>苹果版不保存车辆配对密钥，不含任何后台令牌：主题广场走公开链接只读（使用次数只看不回写），上传主题、在线反馈直达后台、后台统计请用安卓版。外观、首页主题、下载记录和崩溃日志只存在本机。本软件为第三方工具，与九号公司无隶属或授权关系。</div></div></div>
+<div id="feedbackOverlay"><div class="sheetCard glass"><button class="detailClose" id="feedbackClose" aria-label="返回">‹ 返回</button><h3>在线反馈</h3><div class="meta2">苹果版没有后台令牌，不能像安卓版那样把反馈直达后台（这是为了不把令牌放进苹果包里）。先在这里选类别、写好问题，草稿存在本机；点下面按钮去抖音找咫尺，把内容发过去，或用安卓版「在线反馈」直接发送。别填密码身份证。</div>
+<div class="aboutSec"><b>类别</b></div><div class="fbCats" id="fbCats"></div>
+<textarea class="fbText" id="fbText" rows="4" placeholder="问题描述，比如：iPhone 15，广场加载失败，网络正常…"></textarea>
+<input class="fbText" id="fbContact" placeholder="联系方式（选填，抖音号/微信）">
+<button class="bigbtn primary" id="bFbCopy">复制反馈内容</button>
+<a class="bigbtn ghost" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:10px" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener">去抖音找我反馈</a></div></div>
 <div id="celeOverlay"><div class="celeCard glass"><div class="bigcheck">✓</div><h3>主题刷入成功</h3><p id="celeText">看看仪表，是不是已经换上了。</p>
 <a class="bigbtn primary" style="text-decoration:none;box-sizing:border-box" href="https://v.douyin.com/yVC-KYzq6vY/" target="_blank" rel="noopener">去抖音找我反馈</a>
 <button class="bigbtn ghost" id="celeOk">好的</button></div></div>
@@ -695,6 +758,17 @@ body.mint .pairGuide{color:#5b4a1e}
 
 <script>
 "use strict";
+// ===== 崩溃日志（JS错误捕获，只存本机 localStorage，设置里查看/清除） =====
+let __crashLast='',__crashLastAt=0;
+function crashLogAdd(tag,msg){const key=tag+msg,now=Date.now();
+  if(key===__crashLast&&now-__crashLastAt<5000)return;__crashLast=key;__crashLastAt=now;
+  try{const t=new Date().toLocaleString('zh-CN',{hour12:false});
+  let old=localStorage.getItem('crashLog')||'';
+  old=(old+'['+t+'] ['+tag+'] '+String(msg).slice(0,600)+'\n').slice(-8000);
+  localStorage.setItem('crashLog',old);}catch(e){}}
+window.addEventListener('error',e=>{crashLogAdd('JS错误',(e.message||'error')+(e.filename?' @ '+String(e.filename).split('/').pop()+':'+(e.lineno||'?'):''));});
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;crashLogAdd('未处理Promise',r&&r.message?r.message:String(r));});
+crashLogAdd('启动','NTM主题预览 v1.0.0 苹果版');
 const W=854,H=480;
 const clamp=(x,lo=0,hi=1)=>!isFinite(x)?lo:(x<lo?lo:x>hi?hi:x);
 const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${(a===undefined?c[3]/255:clamp(a)).toFixed(4)})`;
@@ -840,7 +914,7 @@ function saveHostSetVals(st){try{localStorage.setItem('ntmSetValsV22',JSON.strin
 
 class VM{
   constructor(canvas){this.cv=canvas;this.ctx=canvas.getContext('2d');this.pkg=null;this.tint=new WeakMap();this.reset();}
-  reset(){this.reg=new Float64Array(64);this.state=new Float64Array(32);this.chargeState=new Float64Array(32);this.popupState=new Float64Array(32);this.arg=new Float64Array(8);this.bootActive=0;this.bootTime=0;this.timeS=0;}
+  reset(){this.loadCounting=false;this.loadPix=0;this.loadInstr=0;this.reg=new Float64Array(64);this.state=new Float64Array(32);this.chargeState=new Float64Array(32);this.popupState=new Float64Array(32);this.arg=new Float64Array(8);this.bootActive=0;this.bootTime=0;this.timeS=0;}
   load(pkg){this.pkg=pkg;this.tint=new WeakMap();this.reset();this.bootActive=pkg.progs.has(0)?1:0;}
   tinted(mask,r,g,b){
     let m=this.tint.get(mask);if(!m){m=new Map();this.tint.set(mask,m);}
@@ -848,8 +922,9 @@ class VM{
     if(!tc){if(m.size>=16)m.delete(m.keys().next().value);tc=document.createElement('canvas');tc.width=mask.width;tc.height=mask.height;const g2=tc.getContext('2d');g2.drawImage(mask,0,0);g2.globalCompositeOperation='source-in';g2.fillStyle=`rgb(${r},${g},${b})`;g2.fillRect(0,0,tc.width,tc.height);m.set(k,tc);}
     return tc;
   }
+  addPix(x,y,w,h){if(!this.loadCounting)return;const x0=Math.max(0,x),y0=Math.max(0,y),x1=Math.min(W,x+w),y1=Math.min(H,y+h);if(x1>x0&&y1>y0)this.loadPix+=(x1-x0)*(y1-y0);}
   blit(mask,x,y,col,w,h){
-    if(!mask||col[3]<=1)return;const a=(col[3]/255)*this.alphaMul;if(a<=0.004)return;
+    if(!mask||col[3]<=1)return;this.addPix(x,y,w!==undefined?w:mask.width,h!==undefined?h:mask.height);const a=(col[3]/255)*this.alphaMul;if(a<=0.004)return;
     const tc=this.tinted(mask,col[0],col[1],col[2]);const ctx=this.ctx;const prev=ctx.globalAlpha;
     if(a<0.996)ctx.globalAlpha=prev*a;
     if(w!==undefined)ctx.drawImage(tc,Math.round(x),Math.round(y),w,h);else ctx.drawImage(tc,Math.round(x),Math.round(y));
@@ -1022,7 +1097,7 @@ class VM{
     if(fillC[3]>0){ctx.fillStyle=rgba(fillC);ctx.fill();}
     if(lw>0&&borderC[3]>0){ctx.strokeStyle=rgba(borderC);ctx.lineWidth=lw;ctx.stroke();}
   }
-  rrect(x,y,w,h,rad,fill,stroke,lw){
+  rrect(x,y,w,h,rad,fill,stroke,lw){this.addPix(x,y,w,h);
     const ctx=this.ctx,r=Math.min(Math.max(0,rad),w/2,h/2);ctx.beginPath();
     ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);
     ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
@@ -1035,7 +1110,7 @@ class VM{
     this.ofsX=0;this.ofsY=0;this.alphaMul=1;this.pathPts=[];
     const bank=pid===8?this.chargeState:(pid===10?this.popupState:this.state);
     const callStk=[];let clipDepth=0,pc=info.start;const end=info.start+info.count;let fuel=16384;
-    while(pc<end&&fuel-->0){
+    while(pc<end&&fuel-->0){if(this.loadCounting)this.loadInstr++;
       const op=pkg.op[pc],a=pkg.A[pc],b=pkg.B[pc],c=pkg.C[pc],f0=pkg.F0[pc],f1=pkg.F1[pc],u0=pkg.U0[pc];
       let next=pc+1;const ra=a&63,rb=b&63,rc=c&63,canW=ra>=48;
       switch(op){
@@ -1060,7 +1135,7 @@ class VM{
         case 14: if(u0<info.count)next=info.start+u0; break;
         case 15: if(a<7){this.arg[a]=f0;this.arg[a+1]=f1;} break;
         case 16: if(a<7){this.arg[a]=r[rb];this.arg[a+1]=r[rc];} break;
-        case 17:{const cc=pkg.pal(a);ctx.fillStyle=`rgb(${cc[0]},${cc[1]},${cc[2]})`;ctx.fillRect(0,0,W,H);break;}
+        case 17:{const cc=pkg.pal(a);ctx.fillStyle=`rgb(${cc[0]},${cc[1]},${cc[2]})`;this.addPix(0,0,W,H);ctx.fillRect(0,0,W,H);break;}
         case 18:
           if(a>=64){if(clipDepth>0){ctx.restore();clipDepth--;}}
           else{const fv=clamp(r[ra]),hh=Math.max(1.5,f1*0.5*fv);ctx.save();ctx.beginPath();
@@ -1068,7 +1143,7 @@ class VM{
             const cc=pkg.pal(b);ctx.fillStyle=rgba(cc);ctx.fillRect(128,f0-hh,598,2);ctx.fillRect(128,f0+hh-2,598,2);}
           break;
         case 19:{const cc=pkg.pal(a);const al=(f0>=0?clamp(f0):(b<64?clamp(r[b]):1))*this.alphaMul;
-          ctx.fillStyle=rgba(cc,al);ctx.fillRect(this.arg[0]+this.ofsX,this.arg[1]+this.ofsY,this.arg[2],this.arg[3]);break;}
+          ctx.fillStyle=rgba(cc,al);this.addPix(this.arg[0]+this.ofsX,this.arg[1]+this.ofsY,this.arg[2],this.arg[3]);ctx.fillRect(this.arg[0]+this.ofsX,this.arg[1]+this.ofsY,this.arg[2],this.arg[3]);break;}
         case 20:{const cc=pkg.pal(a),al=clamp(f1*this.alphaMul);
           const x=this.arg[0]+this.ofsX,y=this.arg[1]+this.ofsY,w=this.arg[2],h=this.arg[3],rad=u0&255,lw=clamp(f0,0.5,16);
           if(rad>0.5)this.rrect(x,y,w,h,rad,null,rgba(cc,al),lw);
@@ -1974,6 +2049,10 @@ window.handleBack=function(){
   if(shown('celeOverlay')){$('celeOverlay').classList.remove('show');return 'handled';}
   if(shown('disclaimerOverlay')){$('disclaimerOverlay').classList.remove('show');return 'handled';}
   if(shown('homeThemeOverlay')){$('homeThemeOverlay').classList.remove('show');return 'handled';}
+  if(shown('crashOverlay')){$('crashOverlay').classList.remove('show');return 'handled';}
+  if(shown('exportOverlay')){if(window.__expRunning)cancelExport();$('exportOverlay').classList.remove('show');return 'handled';}
+  if(shown('aboutOverlay')){$('aboutOverlay').classList.remove('show');return 'handled';}
+  if(shown('feedbackOverlay')){$('feedbackOverlay').classList.remove('show');return 'handled';}
   if(shown('detailOverlay')){closeDetail();return 'handled';}
   if(fullOn){exitFull();if(autoOn)stopAuto(true);return 'handled';}
   if(autoOn){stopAuto();return 'handled';}
@@ -2057,7 +2136,7 @@ async function loadFile(file){
     $('mName').textContent=pkg.title+' · ABI v'+pkg.abi;
     const ok=pkg.hdrOk&&pkg.payOk;
     $('mCrc').textContent=ok?'CRC 校验通过':'CRC 警告';$('mCrc').className='pill'+(ok?' ok':'');
-    $('mInfo').textContent=(pkg.total/1024).toFixed(0)+' KB · '+pkg.fonts.length+' 字库 · '+pkg.sprites.length+' 精灵 · '+pkg.palette.length+' 色';
+    window.__metaBase=(pkg.total/1024).toFixed(0)+' KB · '+pkg.fonts.length+' 字库 · '+pkg.sprites.length+' 精灵 · '+pkg.palette.length+' 色';window.__fpsEma=0;updateMetaFps(0);
     refresh();
   }catch(e){alert('导入失败：'+e.message);}
 }
@@ -2102,8 +2181,13 @@ function queueThumb(t,el){
     }catch(e){el.textContent='暂无预览';}
   });
 }
+// 60帧专区静态名单（2026-12-27 离线检测31个候选，未经实车校准；非60的6个不进专区）
+const FPS60_CANDIDATES=new Set(["user-1798181719938.ntm", "eva_system01.ntm", "ktm_track_big.ntm", "xiaomi_os.ntm", "user-1798180129568.ntm", "user-1798285138979.ntm", "user-1798217020132.ntm", "user-1798217493581.ntm", "user-1798176081914.ntm", "user-1798184813561.ntm", "user-1798186990594.ntm", "user-1798193631279.ntm", "user-1798270621459.ntm", "user-1798179828890.ntm", "user-1798262569196.ntm", "user-1798299918382.ntm", "user-1798175549380.ntm", "user-1798217407290.ntm", "user-1798217469274.ntm", "user-1798217072111.ntm", "bmw_id8.ntm", "user-1798217380512.ntm", "user-1798188819901.ntm", "user-1798188806546.ntm", "user-1798177844514.ntm", "user-1798186940446.ntm", "user-1798176060772.ntm", "user-1798206215872.ntm", "one_take_road.ntm", "user-1798176144186.ntm", "user-1798175600268.ntm"]);
+const FPS_NON60=new Set(["user-1798188789352.ntm", "crimson_glitch.ntm", "user-1798206179411.ntm", "user-1798294221845.ntm", "user-1798202873947.ntm", "user-1798178413757.ntm"]);
+function isFps60(file){return !!file&&FPS60_CANDIDATES.has(file)&&!FPS_NON60.has(file);}
 let plazaThemes=[],plazaCounts={},plazaTab='hot',plazaCat='all',detailTheme=null;
 function themeCat(t){
+  if(t.cat&&['anime','race','minimal','tech','other'].includes(t.cat))return t.cat;
   const s=((t.name||'')+' '+(t.desc||'')).toLowerCase();
   if(/初音|明日香|绫波|eva|signal|动漫|二次元|少女|萌|六花|星际|miku|anime/.test(s))return 'anime';
   if(/赛道|竞速|ktm|bmw|赛车|性能|race|sport|glitch|故障|红|势能/.test(s))return 'race';
@@ -2116,7 +2200,7 @@ async function fetchCounts(){
   try{return b64Json(await nativeFetch(PLAZA_BASE+'counts.json?t='+Date.now()))||{};}catch(e){}
   return {};
 }
-async function bumpCount(file){/* iOS版无令牌，下载计数只读，不回写 */}
+async function bumpCount(file){/* iOS版无令牌，使用次数只读 counts.json，不回写 */}
 
 function getMyThemes(){try{return JSON.parse(localStorage.getItem('myThemes')||'[]');}catch(e){return[];}}
 function addMyTheme(th){
@@ -2129,6 +2213,7 @@ function removeMyTheme(file){
 }
 function fmtDate(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function renderMine(){
+  $('mineSegDl').textContent='下载的 ('+getMyThemes().length+')';
   const box=$('mineList');box.innerHTML='';
   const list=getMyThemes();
   if(!list.length){box.innerHTML='<div style="grid-column:1/-1;color:#8b98ac;text-align:center;padding:44px 20px;line-height:1.8">还没有下载的主题<br>去推荐里看看吧</div>';return;}
@@ -2138,6 +2223,9 @@ function renderMine(){
     card.querySelector('.nm').textContent=th.name;
     card.querySelector('.by').textContent='创作By：'+(th.author||'匿名');
     card.querySelector('.dl span').textContent=fmtDate(th.savedAt)+' 下载';
+    const rm=document.createElement('button');rm.className='removeMine';rm.textContent='移除下载记录';
+    rm.onclick=e=>{e.stopPropagation();if(confirm('从「我的下载」移除「'+th.name+'」？（不删已保存的文件）')){removeMyTheme(th.file);renderMine();}};
+    card.querySelector('.info').appendChild(rm);
     card.onclick=e=>openDetail(th,true,card);
     box.appendChild(card);queueThumb(th,card.querySelector('.thumb'));
   });
@@ -2153,10 +2241,15 @@ function setSeg(name){
 }
 $('segRec').onclick=()=>setSeg('rec');
 $('segMine').onclick=()=>setSeg('mine');
-function dlCount(t){return plazaCounts[t.file]||t.downloads||0;}
+$('mineSegDl').onclick=()=>{$('mineSegDl').classList.add('on');$('mineSegSlots').classList.remove('on');$('mineDlWrap').style.display='';$('mineSlotsWrap').style.display='none';renderMine();};
+$('mineSegSlots').onclick=()=>{$('mineSegSlots').classList.add('on');$('mineSegDl').classList.remove('on');$('mineDlWrap').style.display='none';$('mineSlotsWrap').style.display='';};
+function dlCount(t){const v=plazaCounts[t.file];
+  if(v&&typeof v==='object')return v.use!=null?v.use:((v.save||0)+(v.flash||0));
+  return v||t.downloads||0;}
+function cmpHot(a,b){return ((b.featured?1:0)-(a.featured?1:0))||(dlCount(b)-dlCount(a))||String(a.name||'').localeCompare(String(b.name||''),'zh');}
 function renderPlaza(){
   const box=$('plazaList');box.innerHTML='';
-  const hot=plazaThemes.slice().sort((a,b)=>dlCount(b)-dlCount(a)).slice(0,3);
+  const hot=plazaThemes.slice().sort(cmpHot).slice(0,4);
   const car=$('hotCarousel'),dots=$('hotDots');
   const __sig=hot.map(t=>t.file).join('|');
   if(__sig!==window.__hotSig){window.__hotSig=__sig;car.innerHTML='';dots.innerHTML='';
@@ -2164,24 +2257,26 @@ function renderPlaza(){
     const c=document.createElement('div');c.className='hotcard glass';
     c.innerHTML='<div class="thumb"><canvas class="hotCanvas" width="854" height="480"></canvas></div><div class="cap"><div class="nm"></div><div class="meta3"></div></div>';
     c.querySelector('.nm').textContent=t.name;
-    c.querySelector('.meta3').innerHTML='创作By：'+(t.author||'匿名')+' · <span class="flame">🔥 '+dlCount(t)+'</span> 次下载';
+    c.querySelector('.meta3').innerHTML='创作By：'+(t.author||'匿名')+' · <span class="flame">🔥 '+dlCount(t)+'</span> 次使用';
     c.onclick=e=>openDetail(t,false,c);car.appendChild(c);
     const d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d);
   });
   setupHotLive(hot,car,dots);}
-  let list=plazaThemes.slice();
-  if(plazaTab==='hot')list.sort((a,b)=>dlCount(b)-dlCount(a));
-  else if(plazaTab==='new')list.reverse();
+  let list=plazaThemes.map((t,i)=>({t,i}));
+  if(plazaTab==='fps60')list=list.filter(x=>isFps60(x.t.file));
+  if(plazaTab==='hot'||plazaTab==='fps60')list.sort((x,y)=>cmpHot(x.t,y.t));
+  else if(plazaTab==='new')list.sort((x,y)=>((y.t.ts||0)-(x.t.ts||0))||(y.i-x.i));
+  list=list.map(x=>x.t);
   const kw=(($('plazaSearch')||{}).value||'').trim().toLowerCase();
   if(kw)list=list.filter(t=>((t.name||'')+' '+(t.author||'')+' '+(t.desc||'')).toLowerCase().includes(kw));
   if(plazaCat!=='all')list=list.filter(t=>themeCat(t)===plazaCat);
-  if(!list.length){box.innerHTML='<div style="grid-column:1/-1;color:#8b98ac;text-align:center;padding:36px 10px">没找到匹配的主题<br>换个关键词或分类试试</div>';return;}
+  if(!list.length){box.innerHTML='<div style="grid-column:1/-1;color:#8b98ac;text-align:center;padding:36px 10px">'+(plazaTab==='fps60'?'60帧专区暂无主题':'没有符合的主题，换个分类或关键词')+'</div>';return;}
   list.forEach(t=>{
     const card=document.createElement('div');card.className='tcard glass';
     card.innerHTML='<div class="thumb">预览加载中…</div><div class="info"><div class="nm"></div><div class="by"></div><div class="dl"><span></span><span>查看详情 ›</span></div></div>';
     card.querySelector('.nm').textContent=t.name;
     card.querySelector('.by').textContent='创作By：'+(t.author||'匿名');
-    card.querySelector('.dl span').innerHTML='<span class="flame">🔥 '+dlCount(t)+'</span> 次下载';
+    card.querySelector('.dl span').innerHTML='<span class="flame">🔥 '+dlCount(t)+'</span> 次使用'+(isFps60(t.file)?'<span class="fpsBadge">60帧</span>':'');
     card.onclick=e=>openDetail(t,false,card);
     box.appendChild(card);queueThumb(t,card.querySelector('.thumb'));
   });
@@ -2192,7 +2287,9 @@ async function loadPlaza(){
   try{
     const idxB64=await nativeFetch(PLAZA_BASE+'index.json?t='+Date.now());
     const data=b64Json(idxB64);
-    plazaThemes=data.themes||[];
+    {const seenF=new Set(),seenN=new Set();plazaThemes=(data.themes||[]).filter(t=>{
+      const nf=String(t.name||'').replace(/[\s·・_-]/g,'').toLowerCase();
+      if(seenF.has(t.file)||seenN.has(nf))return false;seenF.add(t.file);seenN.add(nf);return true;});}
     renderPlaza();
     fetchCounts().then(c=>{plazaCounts=c;renderPlaza();});
   }catch(e){box.innerHTML='<div style="color:#8b98ac">商城加载失败（'+e.message+'），检查网络/应用联网权限后切走再回来重试</div>';}
@@ -2202,7 +2299,7 @@ function openDetail(t,fromMine,srcEl){
   __detailSrc=srcEl||null;
   detailTheme=t;
   $('detailName').textContent=t.name;
-  $('detailMeta').textContent='创作By：'+(t.author||'匿名')+' · '+(t.size_kb||'-')+'KB · '+dlCount(t)+' 次下载';
+  $('detailMeta').textContent='创作By：'+(t.author||'匿名')+' · '+(t.size_kb||'-')+'KB · 使用'+dlCount(t)+'次'+(isFps60(t.file)?' · 60帧专区':'');
   $('detailIntro').textContent=t.desc||'暂无主题介绍。点一键预览可查看驾驶舱、菜单、功率、音乐、导航与设置等页面，满意后再保存或刷到仪表。';
   const th=$('detailThumb');th.innerHTML='预览加载中…';
   queueThumb(t,th);
@@ -2246,8 +2343,8 @@ $('detailSave').onclick=async()=>{
   }catch(e){alert('保存失败，检查网络后重试');}
   b.textContent='保存主题';b.disabled=false;
 };
-function setTab(name){plazaTab=name;['tabHot','tabNew','tabAll'].forEach(id=>$(id).classList.remove('on'));$({hot:'tabHot',new:'tabNew',all:'tabAll'}[name]).classList.add('on');renderPlaza();}
-$('tabHot').onclick=()=>setTab('hot');$('tabNew').onclick=()=>setTab('new');$('tabAll').onclick=()=>setTab('all');
+function setTab(name){plazaTab=name;['tabHot','tabNew','tabFps60','tabAll'].forEach(id=>$(id).classList.remove('on'));$({hot:'tabHot',new:'tabNew',fps60:'tabFps60',all:'tabAll'}[name]).classList.add('on');renderPlaza();}
+$('tabHot').onclick=()=>setTab('hot');$('tabNew').onclick=()=>setTab('new');$('tabFps60').onclick=()=>setTab('fps60');$('tabAll').onclick=()=>setTab('all');
 let __searchT=null;
 $('plazaSearch').addEventListener('input',()=>{clearTimeout(__searchT);__searchT=setTimeout(renderPlaza,180);});
 document.querySelectorAll('#plazaCats button').forEach(b=>b.onclick=()=>{plazaCat=b.dataset.cat;document.querySelectorAll('#plazaCats button').forEach(x=>x.classList.toggle('on',x===b));renderPlaza();});
@@ -2325,17 +2422,17 @@ function disclaimerAgreed(){return localStorage.getItem('disclaimerV1')==='1';}
 $('disclaimerOk').onclick=()=>{try{localStorage.setItem('disclaimerV1','1');}catch(e){}$('disclaimerOverlay').classList.remove('show');};
 $('rowDisclaimer').onclick=showDisclaimer;
 $('rowCarLink').onclick=()=>toast('车机互联即将上线 · CarPlay / CarLife 投屏');
-const THEME_MODES=[['dark','深色'],['light','浅色'],['race','赛车红黑'],['mint','薄荷绿']];
+const THEME_MODES=[['light','浅色'],['dark','深色'],['race','赛车红黑'],['mint','薄荷绿']];
 function applyThemeMode(mode){
-  if(!THEME_MODES.some(m=>m[0]===mode))mode='dark';
+  if(!THEME_MODES.some(m=>m[0]===mode))mode='light';
   document.body.classList.toggle('light',mode==='light');
   document.body.classList.toggle('race',mode==='race');
   document.body.classList.toggle('mint',mode==='mint');
   $('themeVal').textContent=THEME_MODES.find(m=>m[0]===mode)[1];
   try{localStorage.setItem('themeMode',mode);}catch(e){}
 }
-applyThemeMode(localStorage.getItem('themeMode')||'dark');
-$('rowTheme').onclick=()=>{const cur=localStorage.getItem('themeMode')||'dark';
+applyThemeMode(localStorage.getItem('themeMode')||'light');
+$('rowTheme').onclick=()=>{const cur=localStorage.getItem('themeMode')||'light';
   const i=THEME_MODES.findIndex(m=>m[0]===cur);
   const next=THEME_MODES[(i+1)%THEME_MODES.length];
   applyThemeMode(next[0]);toast('已切换'+next[1]);};
@@ -2371,7 +2468,10 @@ function setStep(n,doneText){
   if(doneText&&n>1)$('done'+(n-1)).textContent='✓ '+doneText;
 }
 function bridge(){return window.AndroidBridge||null;}
-function needApp(){alert('苹果版暂不支持蓝牙配对和 Wi-Fi 直连，连接车辆刷主题请用安卓版。iOS版可以逛广场、预览和保存主题。');}
+function needApp(){alert('受 iOS 系统限制，苹果版不能蓝牙配对、不能 Wi-Fi Direct 直连车机，连接车辆刷主题请用安卓版。苹果版可以逛广场、预览、保存主题。');}
+$('bConnHelp').onclick=()=>alert('连接说明\n\n第一次连接（新用户）：仪表开机、车辆静止，手机靠近车把。点扫描后选你的车；首次配对仪表弹出确认时，按一下车把绿色键确认（60秒内），密钥保存在本机，下次自动登录。认证成功会自动读车机Wi-Fi并直连。车名多是序列号样式，认准信号最强的。\n连上后若第2步搜不到车机Wi-Fi：划掉九号App后台、打开手机定位开关、仪表重启再试；也可以手填IP到第3步。以前连过的车可直接点「一键重连」。\n只刷主题，不刷固件。\n\n苹果版受 iOS 蓝牙与 Wi-Fi 直连限制，以上流程请用安卓版完成。');
+$('bClearPairKey').onclick=()=>alert('苹果版没有保存车辆配对密钥（iOS 不能配对连接车辆），无需清除。安卓版的配对密钥在安卓版连接页清除。');
+$('bClearConnLog').onclick=()=>{$('flashLog').textContent='';toast('连接日志已清除');};
 window.__flashProgress=function(pct,msg){
   const card=$('flashProg');card.classList.add('show');
   $('fpPct').textContent=pct+'%';$('fpFill').style.width=pct+'%';$('fpMsg').textContent=msg||'';
@@ -2584,20 +2684,116 @@ setTimeout(restoreLastTheme,700);
 
 applyAllHostRowsToTool();
 refresh();
+window.__fpsEma=0;window.__fpsTick=0;window.__fpsOff=false;window.__metaBase='';
+function updateMetaFps(fps){const el=$('mInfo');if(!el||!window.__metaBase)return;
+  el.textContent=window.__metaBase.replace(' KB · ',' KB · '+(fps>0?fps+'fps':'--fps')+' · ');}
 let last=performance.now(),lastLabel='',rafId=0,__lastTickAt=performance.now();
 function tick(ts){
   rafId=requestAnimationFrame(tick); // 先排下一帧：单帧异常也不能让画面停死变黑
   __lastTickAt=performance.now();
   try{
     const dt=Math.min(0.06,Math.max(0.001,(ts-last)/1000));last=ts;updateThrottle(dt);updateMotorSound();updateTurnSound(ts);
-    const label=vm.render(st,dt);
+    // 主页实时fps：逐帧负载估算（照安卓公式 ms=7+像素屏数+指令/3000，EMA平滑，约5次/秒发布）
+    let label;
+    if(vm.pkg&&!window.__fpsOff){vm.loadPix=0;vm.loadInstr=0;vm.loadCounting=true;
+      try{label=vm.render(st,dt);}finally{vm.loadCounting=false;}
+      try{const ms=7+vm.loadPix/(854*480)+vm.loadInstr/3000;
+        const f=Math.min(120,Math.max(10,1000/ms));
+        window.__fpsEma=window.__fpsEma>0?window.__fpsEma*0.75+f*0.25:f;
+        if(++window.__fpsTick>=12){window.__fpsTick=0;updateMetaFps(Math.round(window.__fpsEma));}
+      }catch(e){window.__fpsOff=true;crashLogAdd('fps监测已自动关',e&&e.message||e);}
+    }else label=vm.render(st,dt);
     if(label!==lastLabel){$('mProg').textContent=label;lastLabel=label;}
-  }catch(e){}
+  }catch(e){crashLogAdd('帧渲染',e&&e.message||e);}
 }
 rafId=requestAnimationFrame(tick);
 
+// ===== 设置：崩溃日志 / 关于 / 在线反馈（苹果版如实标注） =====
+$('rowCrashLog').onclick=()=>{$('crashText').textContent=localStorage.getItem('crashLog')||'(无)';$('crashOverlay').classList.add('show');};
+$('crashClose').onclick=()=>$('crashOverlay').classList.remove('show');
+$('bClearCrash').onclick=()=>{try{localStorage.removeItem('crashLog');}catch(e){}$('crashText').textContent='(无)';toast('日志已清除');};
+$('bCopyCrash').onclick=async()=>{try{await navigator.clipboard.writeText($('crashText').textContent);toast('日志已复制');}catch(e){toast('复制失败，长按日志手动复制');}};
+$('rowAbout').onclick=()=>$('aboutOverlay').classList.add('show');
+$('aboutClose').onclick=()=>$('aboutOverlay').classList.remove('show');
+const FB_CATS=['连不上车辆','刷主题失败','界面/卡顿','主题问题','其他'];let fbCat=FB_CATS[0];
+FB_CATS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(i===0)b.classList.add('on');
+  b.onclick=()=>{fbCat=c;document.querySelectorAll('#fbCats button').forEach(x=>x.classList.toggle('on',x===b));};
+  $('fbCats').appendChild(b);});
+try{const d=JSON.parse(localStorage.getItem('fbDraft')||'null');if(d){$('fbText').value=d.text||'';$('fbContact').value=d.contact||'';}}catch(e){}
+const saveFbDraft=()=>{try{localStorage.setItem('fbDraft',JSON.stringify({text:$('fbText').value,contact:$('fbContact').value}));}catch(e){}};
+$('fbText').addEventListener('input',saveFbDraft);$('fbContact').addEventListener('input',saveFbDraft);
+$('rowFeedback').onclick=()=>$('feedbackOverlay').classList.add('show');
+$('feedbackClose').onclick=()=>$('feedbackOverlay').classList.remove('show');
+$('bFbCopy').onclick=async()=>{if(!$('fbText').value.trim()){toast('先写下问题');return;}
+  const txt='【NTM主题预览反馈】类别：'+fbCat+'\n'+$('fbText').value.trim()+($('fbContact').value.trim()?'\n联系方式：'+$('fbContact').value.trim():'');
+  try{await navigator.clipboard.writeText(txt);toast('已复制，去抖音发给咫尺吧');}catch(e){alert(txt);}};
+
+// ===== 导出演示（MediaRecorder 录一键预览全程；不支持则如实提示，入口保留） =====
+let expFps=60,expRes=480,expRec=null,expChunks=[],expTimer=null,expRaf=0,expStartAt=0;
+window.__expRunning=false;
+function expSupported(){return !!(window.MediaRecorder&&document.createElement('canvas').captureStream);}
+function expMime(){const list=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+  for(const m of list){try{if(MediaRecorder.isTypeSupported(m))return m;}catch(e){}}return '';}
+function refreshExport(){
+  $('exportTitle').textContent='导出演示视频 · '+((window.__currentTheme&&window.__currentTheme.name.replace(/\.(ntm|bin)$/i,''))||(vm.pkg&&vm.pkg.title)||'未导入主题');
+  $('exportSub').textContent='录制一键预览全程 · '+(expRes===1080?'1920×1080':'854×480')+' @ '+expFps+'fps · 约 '+Math.round(AUTO_TOTAL)+' 秒 · 无声';
+  $('exportSegs').textContent='一键预览全程 '+AUTO_SEGS.length+' 幕：开机、加速、巡航、氮气、转向、双闪、菜单、各功能页、待机充电';
+  $('expFps30').classList.toggle('on',expFps===30);$('expFps60').classList.toggle('on',expFps===60);
+  $('expRes480').classList.toggle('on',expRes===480);$('expRes1080').classList.toggle('on',expRes===1080);
+  $('exportSpec').innerHTML='<i>帧率</i>'+expFps+' fps<br><i>时长</i>'+AUTO_TOTAL.toFixed(1)+' 秒<br><i>分辨率</i>'+(expRes===1080?'1920 × 1080':'854 × 480')+' @ '+expFps+' fps<br><i>场景</i>'+AUTO_SEGS.length+' 幕<br><i>保存到</i>导出后弹出文件选择，自己选文件夹存';
+  $('exportNote').textContent=expSupported()
+    ?'导出在本机完成，不连接车辆或网络；导出中请保持软件在前台、别切页面。录的是仪表画面（无声），完成后弹出保存位置。'
+    :'这台设备的系统不支持网页录制（MediaRecorder），苹果版暂时导不出视频文件。可以先用主页「一键预览」+ iOS 系统录屏录下来，或用安卓版「导出演示」导出。入口保留，系统支持后即可直接用。';
+  $('bStartExport').textContent=expSupported()?'⇪ 开始导出':'当前系统不支持导出';
+}
+$('expFps30').onclick=()=>{expFps=30;refreshExport();};
+$('expFps60').onclick=()=>{expFps=60;refreshExport();};
+$('expRes480').onclick=()=>{expRes=480;refreshExport();};
+$('expRes1080').onclick=()=>{expRes=1080;refreshExport();};
+$('bExportDemo').onclick=()=>{if(!vm.pkg){toast('先选择主题再导出演示');return;}refreshExport();$('exportOverlay').classList.add('show');};
+$('exportClose').onclick=()=>{if(window.__expRunning)cancelExport();$('exportOverlay').classList.remove('show');};
+function expCleanup(){$('expProg').style.display='none';$('bCancelExport').style.display='none';$('bStartExport').style.display='';}
+function cancelExport(){if(expRec&&expRec.state!=='inactive'){expRec.__cancelled=true;try{expRec.stop();}catch(e){}}
+  clearInterval(expTimer);cancelAnimationFrame(expRaf);stopAuto(true);window.__expRunning=false;expCleanup();$('expMsg').textContent='已取消导出';}
+$('bCancelExport').onclick=cancelExport;
+$('bStartExport').onclick=()=>{
+  if(!vm.pkg){toast('先选择主题再导出演示');return;}
+  if(!expSupported()){alert('这台设备的系统不支持网页录制（MediaRecorder），苹果版暂时导不出视频文件。\n可以先用主页「一键预览」+ iOS 系统录屏，或用安卓版「导出演示」导出。');return;}
+  const mime=expMime(),ext=mime.indexOf('mp4')>=0?'mp4':'webm';
+  const oc=document.createElement('canvas');oc.width=expRes===1080?1920:854;oc.height=expRes===1080?1080:480;
+  const og=oc.getContext('2d');og.fillStyle='#000';og.fillRect(0,0,oc.width,oc.height);
+  let stream;try{stream=oc.captureStream(expFps);}catch(e){alert('当前系统不支持画布录制，请用一键预览+系统录屏，或安卓版导出。');return;}
+  expChunks=[];
+  try{expRec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:expRes===1080?16000000:8000000}:undefined);}
+  catch(e){alert('当前系统不支持该录制格式，请用一键预览+系统录屏，或安卓版导出。');return;}
+  expRec.ondataavailable=e=>{if(e.data&&e.data.size)expChunks.push(e.data);};
+  expRec.onstop=()=>{
+    clearInterval(expTimer);cancelAnimationFrame(expRaf);stopAuto(true);window.__expRunning=false;expCleanup();
+    if(expRec.__cancelled)return;
+    const blob=new Blob(expChunks,{type:mime||'video/webm'});
+    if(!blob.size){$('expMsg').textContent='导出失败：没有录到画面，请重试或用系统录屏';return;}
+    const name='NTM演示-'+(((window.__currentTheme&&window.__currentTheme.name.replace(/\.(ntm|bin)$/i,''))||'主题'))+'-'+expFps+'fps.'+ext;
+    $('expMsg').textContent='导出完成，正在保存…';
+    const rd=new FileReader();
+    rd.onload=()=>{const b64=String(rd.result).split(',')[1]||'';
+      if(window.AndroidBridge&&AndroidBridge.saveThemeAs){AndroidBridge.saveThemeAs(name,b64);$('expMsg').textContent='导出完成，在弹出的文件选择里选保存位置';}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();$('expMsg').textContent='导出完成：'+name;}};
+    rd.readAsDataURL(blob);
+  };
+  window.__expRunning=true;$('bStartExport').style.display='none';$('bCancelExport').style.display='';
+  $('expProg').style.display='block';$('expProgFill').style.width='0%';$('expMsg').textContent='导出中… 保持软件在前台';
+  const draw=()=>{if(!window.__expRunning)return;og.drawImage(canvas,0,0,oc.width,oc.height);expRaf=requestAnimationFrame(draw);};
+  draw();startAuto();expRec.start(500);expStartAt=performance.now();
+  expTimer=setInterval(()=>{const el=(performance.now()-expStartAt)/1000;
+    $('expProgFill').style.width=Math.min(100,el/AUTO_TOTAL*100).toFixed(1)+'%';
+    $('expMsg').textContent='导出中… '+Math.min(AUTO_TOTAL,el).toFixed(0)+' / '+Math.round(AUTO_TOTAL)+' 秒';
+    if(el>=AUTO_TOTAL+0.3){clearInterval(expTimer);if(expRec&&expRec.state!=='inactive')expRec.stop();}
+  },200);
+};
+
+
 // 自动更新检查
-const APP_VER=50;const APP_VER_NAME='1.3.0';
+const APP_VER=107;const APP_VER_NAME='1.0.0';
 async function checkUpdate(manual){
   try{
     const v=b64Json(await nativeFetch(PLAZA_BASE+'version.json?t='+Date.now()));
@@ -2612,7 +2808,7 @@ async function checkUpdate(manual){
           document.body.appendChild(bar);
         }
       }else if(manual)alert('有新版 v'+v.versionName+'，请在软件内更新');
-    }else if(manual)alert('已经是最新版 v1.3.0');
+    }else if(manual)alert('已经是最新版 v1.0.0');
   }catch(e){if(manual)alert('检查更新失败，看看网络');}
 }
 $('rowUpdate').onclick=()=>checkUpdate(true);
