@@ -11,7 +11,6 @@ struct SettingsView: View {
     @State private var showFeedback = false
     @State private var showHomePicker = false
     @State private var updateMessage: String? = nil
-    @State private var checkingUpdate = false
 
     var body: some View {
         let pal = store.pal
@@ -24,7 +23,7 @@ struct SettingsView: View {
                     VStack(spacing: 8) {
                         setRow(pal: pal, icon: "arrow.triangle.2.circlepath",
                                iconBg: Color(hex: 0x16A34A), label: "检查更新",
-                               value: checkingUpdate ? "检查中…" : "v\(appVersion)") {
+                               value: "v\(appVersion)") {
                             checkUpdate()
                         }
                         setRow(pal: pal, icon: "music.note",
@@ -168,33 +167,10 @@ struct SettingsView: View {
         }
     }
 
-    /// 只读拉 version.json 看有没有新版信息；苹果版不能自动更新，下载新 ipa 重新签名
+    /// 苹果版不读安卓 version.json（那是安卓包的版本，拿来提示苹果用户会误导）。
+    /// 只说明本机版本与苹果版更新方式：下载新 ipa 重新签名覆盖安装。
     private func checkUpdate() {
-        guard !checkingUpdate else { return }
-        checkingUpdate = true
-        Task {
-            var message = "已经是最新版 v\(appVersion)。苹果版不能自动更新：有新版时下载新 ipa 重新签名覆盖安装（免费账号 7 天过期，数据一般保留）。"
-            if let url = PlazaStore.rawURL("version.json") {
-                var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-                req.setValue("NTMPreview/\(appVersion) (iOS)", forHTTPHeaderField: "User-Agent")
-                if let (data, resp) = try? await URLSession.shared.data(for: req),
-                   (resp as? HTTPURLResponse)?.statusCode == 200,
-                   let obj = try? JSONSerialization.jsonObject(with: data),
-                   let dict = obj as? [String: Any] {
-                    let remoteName = dict["versionName"] as? String ?? ""
-                    let notes = dict["notes"] as? String ?? ""
-                    if !remoteName.isEmpty && remoteName != appVersion {
-                        message = "广场版本信息：v\(remoteName)（本机 v\(appVersion)）。\(notes.isEmpty ? "" : "\n" + notes)\n苹果版不能自动更新，请下载新版 ipa 后重新签名安装。"
-                    }
-                } else {
-                    message = "检查更新失败，稍后再试。苹果版不能自动更新：有新版时下载新 ipa 重新签名覆盖安装。"
-                }
-            }
-            await MainActor.run {
-                checkingUpdate = false
-                updateMessage = message
-            }
-        }
+        updateMessage = "当前版本 v\(appVersion)。苹果版不能自动更新：有新版时下载新 ipa 重新签名覆盖安装（免费账号 7 天过期，数据一般保留）。"
     }
 }
 
@@ -277,10 +253,10 @@ struct AboutSheet: View {
         SettingsSheetShell(store: store, title: "关于") {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(spacing: 4) {
-                    Text("NTM 主题预览")
+                    Text("智联表显")
                         .font(.system(size: 24, weight: .heavy))
                         .foregroundColor(pal.txt)
-                    Text("九号 5 寸仪表主题预览与刷入工具")
+                    Text("SMARTLINK · 仪表主题预览与刷入")
                         .font(.system(size: 14))
                         .foregroundColor(pal.sub)
                     Text("版本 v\(appVersion)（原生版）")
@@ -291,7 +267,7 @@ struct AboutSheet: View {
                 .padding(.bottom, 14)
 
                 aboutSection(pal: pal, title: "简介",
-                             body: "预览 .ntm 主题的真实渲染效果，浏览主题广场，保存主题，导出演示视频。只刷主题，不刷固件；连接车辆走蓝牙配对认证后加入车机Wi-Fi刷入。")
+                             body: "预览主题的真实渲染效果，浏览主题广场（5寸专区，7寸专区即将上线），连接车辆后把主题刷入仪表主题槽位。只刷主题，不刷固件。")
                 aboutSection(pal: pal, title: "开发者", body: "抖音：咫尺")
                 aboutSection(pal: pal, title: "联系方式",
                              body: "抖音：咫尺（设置页「抖音找我」）\n问题反馈：设置页「在线反馈」")
@@ -426,7 +402,7 @@ struct FeedbackSheet: View {
                     if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         store.toast("先写下问题")
                     } else {
-                        var out = "【NTM主题预览反馈】类别：\(cat)\n\(text.trimmingCharacters(in: .whitespacesAndNewlines))"
+                        var out = "【智联表显反馈】类别：\(cat)\n\(text.trimmingCharacters(in: .whitespacesAndNewlines))"
                         if !contact.trimmingCharacters(in: .whitespaces).isEmpty {
                             out += "\n联系方式：\(contact.trimmingCharacters(in: .whitespaces))"
                         }

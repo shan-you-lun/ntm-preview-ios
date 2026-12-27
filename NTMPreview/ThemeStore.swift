@@ -122,7 +122,7 @@ struct ThemeDocument: FileDocument {
     }
 }
 
-/// 系统分享面板（导出演示视频 / 截图）
+/// 系统分享面板（导出演示视频）
 struct ActivityView: UIViewControllerRepresentable {
     var items: [Any]
     func makeUIViewController(context: Context) -> UIActivityViewController {
@@ -141,7 +141,7 @@ func bundleImage(_ name: String, _ ext: String) -> UIImage? {
 }
 
 var appVersion: String {
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.1"
 }
 
 struct MyThemeRecord: Codable, Identifiable, Equatable {
@@ -480,9 +480,6 @@ final class ThemeStore: NSObject, ObservableObject {
     @Published var metaCrcOk = true
     @Published var metaInfo = "-"
     @Published var sizeKb = 0
-    @Published var themeFps = 0
-    private var fpsEma = 0.0
-    private var fpsOff = false
 
     // 主页 UI 同步值
     @Published var gearUi = 3
@@ -511,12 +508,13 @@ final class ThemeStore: NSObject, ObservableObject {
     @Published var connectLog = ""
     @Published var pendingFlashName = ""
     private(set) var pendingFlashFile = ""
+    /// 车机主题服务已连通（连接页同步写入，主页/详情刷入跳转用）
+    @Published var vehicleLinked = false
 
     // 导出演示
     @Published var exportRunning = false
     @Published var exportProgress: Double = -1
     @Published var exportedURL: URL?
-    @Published var screenshotURL: URL?
     private var exportCancelFlag = false
 
     private var displayLink: CADisplayLink?
@@ -526,8 +524,19 @@ final class ThemeStore: NSObject, ObservableObject {
     private var lastPDing: CFTimeInterval = 0
 
     override init() {
-        let savedMode = UserDefaults.standard.string(forKey: "themeMode") ?? ""
-        appearance = AppearanceMode(rawValue: savedMode) ?? .light   // 浅色默认
+        // 清爽设为默认：首次升级到本版自动切清爽，之后尊重用户在设置里的选择（同安卓）
+        if !UserDefaults.standard.bool(forKey: "cleanDefaultV1") {
+            UserDefaults.standard.set(true, forKey: "cleanDefaultV1")
+            UserDefaults.standard.set(AppearanceMode.clean.rawValue, forKey: "themeMode")
+            appearance = .clean
+        } else {
+            let savedMode = UserDefaults.standard.string(forKey: "themeMode") ?? ""
+            switch savedMode {
+            case "light", "liquid", "": appearance = .clean
+            case "liquidDark": appearance = .dark
+            default: appearance = AppearanceMode(rawValue: savedMode) ?? .clean
+            }
+        }
         soundOn = UserDefaults.standard.object(forKey: "soundOn") as? Bool ?? true
         let agreed = UserDefaults.standard.bool(forKey: "disclaimerV1")
         showDisclaimer = !agreed
@@ -540,7 +549,7 @@ final class ThemeStore: NSObject, ObservableObject {
            let list = try? JSONDecoder().decode([MyThemeRecord].self, from: raw) {
             myThemes = list
         }
-        appendCrash(tag: "启动", msg: "NTM主题预览 v\(appVersion) 苹果版（原生）")
+        appendCrash(tag: "启动", msg: "智联表显 v\(appVersion) 苹果版（原生）")
         restoreInitialTheme()
         let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
         link.add(to: .main, forMode: .common)
@@ -590,7 +599,6 @@ final class ThemeStore: NSObject, ObservableObject {
         metaCrc = metaCrcOk ? "CRC 校验通过" : "CRC 警告"
         metaInfo = newVm.infoText
         sizeKb = Int((Double(data.count) / 1024.0).rounded())
-        fpsEma = 0; fpsOff = false; themeFps = 0
         let st = newVm.state
         st.powered = true
         st.modal = -1; st.dockOn = false
@@ -654,27 +662,8 @@ final class ThemeStore: NSObject, ObservableObject {
         return base.hasSuffix(".ntm") ? base : base + ".ntm"
     }
 
-    func saveScreenshot() {
-        guard let vm = vm else { toast("先导入主题"); return }
-        let size = CGSize(width: ThemeRender.W, height: ThemeRender.H)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        let img = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
-            ThemeRender.draw(vm: vm, in: ctx.cgContext, size: size, time: renderTime)
-        }
-        guard let png = img.pngData() else { toast("截图失败"); return }
-        let name = (currentName.isEmpty ? "ntm" : currentName) + "-预览.png"
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
-        do {
-            try png.write(to: url, options: .atomic)
-            screenshotURL = url
-        } catch {
-            toast("截图失败")
-        }
-    }
 
-    // MARK: 帧循环（油门物理 / 一键预览 / 转向滴答 / fps 发布）
+    // MARK: 帧循环（油门物理 / 一键预览 / 转向滴答）
 
     @objc private func tick(_ link: CADisplayLink) {
         let now = link.timestamp
@@ -689,20 +678,9 @@ final class ThemeStore: NSObject, ObservableObject {
         if now - uiSyncAt >= 0.2 {
             uiSyncAt = now
             syncUi(force: false)
-            let fps = (hasTheme && !fpsOff && fpsEma > 0) ? Int(fpsEma.rounded()) : 0
-            if fps != themeFps { themeFps = fps }
         }
     }
 
-    /// 绘制阶段调用：只算普通变量，绝不发布状态（同安卓 onRenderLoad 教训）
-    func noteRenderLoad() {
-        guard let vm = vm, !fpsOff else { return }
-        let pixScreens = vm.loadPix / Double(ThemeRender.W * ThemeRender.H)
-        let ms = 7.0 + pixScreens + vm.loadInstr / 3000.0
-        guard ms > 0 else { return }
-        let fps = min(120.0, max(10.0, 1000.0 / ms))
-        fpsEma = fpsEma <= 0 ? fps : fpsEma * 0.75 + fps * 0.25
-    }
 
     private func syncUi(force: Bool) {
         guard let st = state else { return }
@@ -842,12 +820,6 @@ final class ThemeStore: NSObject, ObservableObject {
         sound.click()
         switch act {
         case "boot": bootAnim()
-        case "nitro":
-            st.nitro = !st.nitro
-            toast(st.nitro ? "氮气加速" : "氮气关闭")
-        case "hazard":
-            st.hazard = !st.hazard
-            if st.hazard { st.turnL = false; st.turnR = false }
         case "charge":
             st.chargeStandby = !st.chargeStandby
             st.charge = st.chargeStandby
@@ -855,7 +827,6 @@ final class ThemeStore: NSObject, ObservableObject {
         case "dock":
             st.dockOn = !st.dockOn
             if st.dockOn { st.modal = -1 }
-        case "shot": saveScreenshot()
         default:
             guard let prog = Int(act) else { return }
             st.modal = (st.modal == prog) ? -1 : prog
@@ -1246,6 +1217,24 @@ final class ThemeStore: NSObject, ObservableObject {
     func setPendingFlash(name: String, file: String) {
         pendingFlashName = name
         pendingFlashFile = file
+    }
+
+    /// 主页红色「刷入仪表」：刷当前预览主题，不用回商店重找（同安卓 flashCurrentFromHome）。
+    /// 已连通跳连接页点红色「刷当前主题」；未连通跳连接页从第1步配对，待刷主题保留。
+    func flashCurrentFromHome() {
+        guard currentData != nil else { toast("先选择或预览一个主题"); return }
+        stopAuto(silent: true)
+        sound.click()
+        setPendingFlash(name: currentName, file: currentFile)
+        page = 2
+        if vehicleLinked {
+            connectStatus = "主题「\(currentName)」已就绪，点红色「刷当前主题」刷入"
+            toast("已连通，点红色「刷当前主题」")
+        } else {
+            connectStatus = "主题「\(currentName)」已就绪，先连接车辆：从第1步蓝牙配对开始，连通后刷这个主题"
+            toast("先连接车辆，再刷主题")
+        }
+        appendConnectLog("待刷主题「\(currentName)」已载入（主页刷入）")
     }
 
     // MARK: 崩溃日志（只存本机，设置里查看/清除）

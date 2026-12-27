@@ -132,7 +132,7 @@ final class PlazaStore: ObservableObject {
     private static func fetchRaw(_ path: String) async throws -> Data {
         guard let url = rawURL(path) else { throw URLError(.badURL) }
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        req.setValue("NTMPreview/1.0.0 (iOS)", forHTTPHeaderField: "User-Agent")
+        req.setValue("NTMPreview/1.0.1 (iOS)", forHTTPHeaderField: "User-Agent")
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         let (data, resp) = try await URLSession.shared.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0

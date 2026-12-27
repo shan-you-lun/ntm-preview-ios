@@ -497,9 +497,8 @@ public final class NtmVm {
     private var cardAnim: Double = 0
     private var curSt: State?
     private var ctx: CGContext!
-    // 实时主题帧率监测：只计数不改渲染。默认开启，loadPix/loadInstr 为最近一帧的计数
-    // （每帧渲染开始时清零）；endLoadCount() 可关，beginLoadCount() 重开并清零。
-    public var loadCounting = true
+    // 渲染负载计数（保留字段供离线分析；估算帧率显示已去掉，默认关闭省开销）
+    public var loadCounting = false
     public var loadPix: Double = 0
     public var loadInstr: Double = 0
     private var lastRenderTime: Double?

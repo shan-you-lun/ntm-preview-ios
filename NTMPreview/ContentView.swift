@@ -1,12 +1,13 @@
 import SwiftUI
 import UIKit
 
-// MARK: - 外观（四种：浅色默认 / 深色 / 赛车红黑 / 薄荷绿，配色同安卓 Core.paletteOf）
+// MARK: - 外观（五种：清爽默认 / 浅色 / 深色 / 赛车红黑 / 薄荷绿，配色同安卓 Core.paletteOf）
 
 enum AppearanceMode: String, CaseIterable {
-    case light, dark, race, mint
+    case clean, light, dark, race, mint
     var label: String {
         switch self {
+        case .clean: return "清爽"
         case .light: return "浅色"
         case .dark: return "深色"
         case .race: return "赛车红黑"
@@ -30,6 +31,7 @@ struct Palette {
     var acc: Color, green: Color, red: Color, gold: Color
     var light: Bool
     var pure: Bool = false    // 浅色纯白：去掉黑金元素（无金色光晕/描边）
+    var clean: Bool = false   // 清爽（苹果式）：纯白底细灰边黑字，选中浅灰玻璃，只一个蓝色主按钮
 
     static let goldMain = Color(hex: 0xE8A33D)
     static let goldLight = Color(hex: 0xFFD98A)
@@ -37,6 +39,12 @@ struct Palette {
 
     static func of(_ mode: AppearanceMode) -> Palette {
         switch mode {
+        case .clean:
+            return Palette(bg: Color(hex: 0xFFFFFF), card: Color(hex: 0xFFFFFF),
+                           card2: Color(hex: 0xF5F5F7), txt: Color(hex: 0x1D1D1F),
+                           sub: Color(hex: 0x6E6E73), acc: Color(hex: 0x0071E3),
+                           green: Color(hex: 0x248A3D), red: Color(hex: 0xD70015),
+                           gold: Color(hex: 0x0071E3), light: true, pure: true, clean: true)
         case .light:
             return Palette(bg: Color(hex: 0xFFFFFF), card: Color(hex: 0xFFFFFF),
                            card2: Color(hex: 0xF5F7FA), txt: Color(hex: 0x111418),
@@ -81,7 +89,11 @@ struct GlassModifier: ViewModifier {
                     // 不用 Material 毛玻璃：每张卡实时模糊是卡顿主因，渐变面已足够
                     shape.fill(
                         LinearGradient(
-                            stops: [
+                            stops: pal.clean ? [
+                                .init(color: Color.white, location: 0),
+                                .init(color: Color(hex: 0xFCFCFD), location: 0.5),
+                                .init(color: Color(hex: 0xF5F5F7), location: 1)
+                            ] : [
                                 .init(color: Color.white.opacity(pal.light ? (opaque ? 0.80 : 0.72) : (opaque ? 0.24 : 0.30)), location: 0),
                                 .init(color: pal.card.opacity(pal.light ? (opaque ? 0.90 : 0.66) : (opaque ? 0.78 : 0.44)), location: 0.2),
                                 .init(color: pal.card2.opacity(pal.light ? (opaque ? 0.86 : 0.58) : (opaque ? 0.70 : 0.36)), location: 0.8),
@@ -93,10 +105,10 @@ struct GlassModifier: ViewModifier {
                     shape.fill(
                         LinearGradient(
                             stops: [
-                                .init(color: Color.white.opacity(pal.light ? 0.35 : 0.22), location: 0),
+                                .init(color: Color.white.opacity(pal.clean ? 0 : (pal.light ? 0.35 : 0.22)), location: 0),
                                 .init(color: Color.clear, location: 0.25),
                                 .init(color: Color.clear, location: 0.85),
-                                .init(color: (pal.pure ? Color.clear : Palette.goldMain).opacity(0.10), location: 1)
+                                .init(color: (pal.pure ? Color.clear : Palette.goldMain).opacity(pal.clean ? 0 : 0.10), location: 1)
                             ],
                             startPoint: .top, endPoint: .bottom)
                     )
@@ -113,7 +125,9 @@ struct GlassModifier: ViewModifier {
 
     private var borderGradient: LinearGradient {
         let colors: [Color]
-        if pal.pure {
+        if pal.clean {
+            colors = [Color.white, Color(hex: 0xE5E5EA), Color(hex: 0xDCDCE0)]
+        } else if pal.pure {
             colors = [Color.white.opacity(0.98), Color(hex: 0xD7DEE8).opacity(0.85), Color(hex: 0xC3CEDD).opacity(0.75)]
         } else if pal.light {
             colors = [Color.white.opacity(0.95), Palette.goldDeep.opacity(0.50), Color(hex: 0x5B6B82).opacity(0.42)]
@@ -154,9 +168,11 @@ struct AppBackground: View {
                 glowCircle(Palette.goldMain.opacity(pal.light ? 0.20 : 0.28), 460, 130, -330)
                 glowCircle(Palette.goldLight.opacity(pal.light ? 0.12 : 0.15), 380, -150, 260)
             }
-            glowCircle(pal.acc.opacity(pal.pure ? 0.06 : (pal.light ? 0.16 : 0.20)), 420, -140, -140)
-            glowCircle(Color(hex: 0xFF5E9C).opacity(pal.pure ? 0 : (pal.light ? 0.10 : 0.12)), 360, 160, 120)
-            glowCircle(Color(hex: 0x2EE6A8).opacity(pal.pure ? 0.04 : (pal.light ? 0.08 : 0.10)), 400, -60, 380)
+            if !pal.clean {
+                glowCircle(pal.acc.opacity(pal.pure ? 0.06 : (pal.light ? 0.16 : 0.20)), 420, -140, -140)
+                glowCircle(Color(hex: 0xFF5E9C).opacity(pal.pure ? 0 : (pal.light ? 0.10 : 0.12)), 360, 160, 120)
+                glowCircle(Color(hex: 0x2EE6A8).opacity(pal.pure ? 0.04 : (pal.light ? 0.08 : 0.10)), 400, -60, 380)
+            }
         }
         .ignoresSafeArea()
     }
@@ -195,29 +211,60 @@ struct BigButton: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: height < 48 ? 14 : 15, weight: .bold))
-                .foregroundColor(enabled ? fg : pal.sub)
+                .foregroundColor(!enabled ? pal.sub
+                                 : (pal.clean && !isAcc && !isRed
+                                    ? Color(hex: 0x1D1D1F)
+                                    : (pal.clean ? Color.white : fg)))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
                 .frame(height: height)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(enabled
-                              ? LinearGradient(stops: [
+                              ? (pal.clean
+                                 ? LinearGradient(colors: [cleanBg, cleanBg],
+                                                  startPoint: .top, endPoint: .bottom)
+                                 : LinearGradient(stops: [
                                     .init(color: bg.opacity(0.88), location: 0),
                                     .init(color: bg.opacity(0.74), location: 0.35),
                                     .init(color: bg.opacity(0.82), location: 1)],
-                                  startPoint: .top, endPoint: .bottom)
+                                  startPoint: .top, endPoint: .bottom))
                               : LinearGradient(colors: [pal.card2.opacity(0.55), pal.card2.opacity(0.45)],
                                                startPoint: .top, endPoint: .bottom))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
-                                                     startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                        .strokeBorder(pal.clean
+                                      ? LinearGradient(colors: [cleanBorder, cleanBorder],
+                                                       startPoint: .top, endPoint: .bottom)
+                                      : LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
+                                                       startPoint: .top, endPoint: .bottom), lineWidth: 1)
                 )
         }
         .buttonStyle(PressScaleStyle())
         .disabled(!enabled)
+    }
+
+    // 颜色按分量比较（不依赖 Color 相等语义）
+    private func sameColor(_ a: Color, _ b: Color) -> Bool {
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        UIColor(a).getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        UIColor(b).getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return abs(r1 - r2) < 0.01 && abs(g1 - g2) < 0.01 && abs(b1 - b2) < 0.01
+    }
+    private var isAcc: Bool { sameColor(bg, pal.acc) }
+    private var isRed: Bool { sameColor(bg, pal.red) }
+    private var cleanBg: Color {
+        if sameColor(bg, Color.white) { return Color.white }
+        if isAcc { return Color(hex: 0x0071E3) }
+        if isRed { return Color(hex: 0xD70015) }
+        return Color(hex: 0xF5F5F7)
+    }
+    private var cleanBorder: Color {
+        if isAcc { return Color(hex: 0x0071E3) }
+        if isRed { return Color(hex: 0xD70015) }
+        return Color(hex: 0xE5E5EA)
     }
 }
 
@@ -226,19 +273,26 @@ struct SegButton: View {
     var pal: Palette
     var title: String
     var on: Bool
+    var height: CGFloat = 42
     var action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 15, weight: .bold))
-                .foregroundColor(on ? (pal.pure ? Color.white : Color(hex: 0x2A1802)) : pal.txt)
+                .foregroundColor(pal.clean ? Color(hex: 0x1D1D1F)
+                                 : (on ? (pal.pure ? Color.white : Color(hex: 0x2A1802)) : pal.txt))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
-                .frame(height: 42)
+                .frame(height: height)
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(on
+                        .fill(pal.clean
+                              ? LinearGradient(colors: on
+                                    ? [Color(hex: 0xE8E8ED), Color(hex: 0xE8E8ED)]
+                                    : [Color.white, Color(hex: 0xF5F5F7)],
+                                  startPoint: .top, endPoint: .bottom)
+                              : (on
                               ? LinearGradient(colors: pal.pure
                                     ? [pal.acc.opacity(0.95), pal.acc.opacity(0.92)]
                                     : [Palette.goldLight.opacity(0.92), Palette.goldMain.opacity(0.84)],
@@ -247,11 +301,14 @@ struct SegButton: View {
                                     Color.white.opacity(pal.light ? 0.65 : 0.20),
                                     pal.card.opacity(pal.light ? 0.60 : 0.40),
                                     pal.card2.opacity(pal.light ? 0.55 : 0.34)],
-                                  startPoint: .top, endPoint: .bottom))
+                                  startPoint: .top, endPoint: .bottom)))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(LinearGradient(
+                        .strokeBorder(pal.clean
+                            ? LinearGradient(colors: [Color(hex: 0xE5E5EA), Color(hex: 0xE5E5EA)],
+                                             startPoint: .top, endPoint: .bottom)
+                            : LinearGradient(
                             colors: [Color.white.opacity(on ? 0.75 : 0.40),
                                      (pal.pure ? pal.acc : Palette.goldMain).opacity(on ? 0.40 : 0.20)],
                             startPoint: .top, endPoint: .bottom), lineWidth: 1)
@@ -394,7 +451,7 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: store.toastText)
-        .preferredColorScheme(store.appearance == .light ? .light : .dark)
+        .preferredColorScheme(store.pal.light ? .light : .dark)
         .onAppear { plaza.load() }
         .fullScreenCover(isPresented: $store.fullOn) {
             FullscreenPreview(store: store)
@@ -430,49 +487,69 @@ struct DockView: View {
 
     var body: some View {
         let pal = store.pal
-        GeometryReader { geo in
-            let pillW = (geo.size.width - 16) / 4
-            ZStack(alignment: .leading) {
-                // 选中药丸（独立一层弹性滑动）
-                RoundedRectangle(cornerRadius: 999, style: .continuous)
-                    .fill(LinearGradient(colors: pillColors, startPoint: .top, endPoint: .bottom))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 999, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.55), lineWidth: 1)
-                    )
-                    .frame(width: pillW, height: 48)
-                    .offset(x: 8 + CGFloat(store.page) * pillW)
-                    .animation(.spring(response: 0.45, dampingFraction: 0.72), value: store.page)
+        // Dock 宽度锁死屏幕宽-28（父级左右各 14 边距）：药丸再怎么弹性滑动
+        // 都在 Dock 内，绝不探出屏幕边缘被切（咫尺实测 bug：主页药丸左端出屏）。
+        let dockW = max(UIScreen.main.bounds.width - 28, 280)
+        let pillW = (dockW - 16) / 4
+        ZStack(alignment: .leading) {
+            // 选中药丸（独立一层弹性滑动，左右各留 8 内边距）
+            RoundedRectangle(cornerRadius: 999, style: .continuous)
+                .fill(LinearGradient(colors: pillColors, startPoint: .top, endPoint: .bottom))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 999, style: .continuous)
+                        .strokeBorder(Color.white.opacity(pal.clean ? 0 : 0.55), lineWidth: 1)
+                )
+                .frame(width: pillW, height: 48)
+                .offset(x: 8 + CGFloat(store.page) * pillW)
+                .animation(.spring(response: 0.45, dampingFraction: 0.72), value: store.page)
 
-                HStack(spacing: 0) {
-                    ForEach(0..<4, id: \.self) { i in
-                        Button {
-                            store.goPage(i)
-                        } label: {
-                            VStack(spacing: 2) {
-                                Image(systemName: items[i].icon)
-                                    .font(.system(size: 20, weight: .semibold))
-                                Text(items[i].label)
-                                    .font(.system(size: 11, weight: .semibold))
-                            }
-                            .foregroundColor(store.page == i ? selFg : idleFg)
-                            .frame(width: pillW, height: 48)
-                            .contentShape(Rectangle())
+            HStack(spacing: 0) {
+                ForEach(0..<4, id: \.self) { i in
+                    Button {
+                        store.goPage(i)
+                    } label: {
+                        VStack(spacing: 2) {
+                            Image(systemName: items[i].icon)
+                                .font(.system(size: 20, weight: .semibold))
+                            Text(items[i].label)
+                                .font(.system(size: 11, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .foregroundColor(store.page == i ? selFg : idleFg)
+                        .frame(width: pillW, height: 48)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
-                .padding(.horizontal, 8)
             }
-            .frame(height: 62)
-            .glass(pal, radius: 999)
-            .shadow(color: Color.black.opacity(pal.light ? 0.14 : 0.45), radius: 24, x: 0, y: 10)
+            .padding(.horizontal, 8)
         }
-        .frame(height: 62)
+        .frame(width: dockW, height: 62)
+        // 毛玻璃霜面：真模糊 + 足够厚的不透明度，Dock 底下只剩模糊光影，
+        // 滑杆/文字透不出来读不成字（咫尺实测 bug：Dock 太透，内容与图标重叠）。
+        // 只这一处用 Material 实时模糊，不拖全页性能。
+        .background(
+            ZStack {
+                RoundedRectangle(cornerRadius: 999, style: .continuous)
+                    .fill(.ultraThinMaterial)
+                RoundedRectangle(cornerRadius: 999, style: .continuous)
+                    .fill(pal.clean ? Color.white.opacity(0.78)
+                          : (pal.light ? Color.white.opacity(0.72)
+                             : pal.card.opacity(0.68)))
+            }
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 999, style: .continuous)
+                .strokeBorder(pal.clean ? Color(hex: 0xE5E5EA)
+                              : Color.white.opacity(pal.light ? 0.65 : 0.28), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 999, style: .continuous))
+        .shadow(color: Color.black.opacity(pal.clean ? 0.12 : (pal.light ? 0.14 : 0.45)),
+                radius: pal.clean ? 10 : 24, x: 0, y: pal.clean ? 4 : 10)
     }
 
     private var pillColors: [Color] {
         switch store.appearance {
+        case .clean: return [Color(hex: 0xE8E8ED), Color(hex: 0xE8E8ED)]
         case .light: return [Color.white.opacity(0.98), Color(hex: 0xF1F5F9).opacity(0.98)]
         case .race: return [Color(hex: 0xD98A90).opacity(0.82), Color(hex: 0xA34A52).opacity(0.88)]
         case .mint: return [Color(hex: 0x6FAF9F).opacity(0.82), Color(hex: 0x41766A).opacity(0.88)]
@@ -482,6 +559,7 @@ struct DockView: View {
 
     private var selFg: Color {
         switch store.appearance {
+        case .clean: return Color(hex: 0x1D1D1F)
         case .light: return Color(hex: 0x111418)
         case .dark: return Color(hex: 0x5B8DB8)
         case .race, .mint: return Color.white
@@ -490,6 +568,7 @@ struct DockView: View {
 
     private var idleFg: Color {
         switch store.appearance {
+        case .clean: return Color(hex: 0x8E8E93)
         case .light: return Color(hex: 0x64748B)
         case .race: return Color(hex: 0xD8B7BB)
         case .mint: return Color(hex: 0xBFE3D2)

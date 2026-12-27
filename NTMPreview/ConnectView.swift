@@ -21,6 +21,7 @@ struct ConnectView: View {
     @State private var open3 = true
     @State private var logShown = false
     @State private var wifiJoined = false
+    @State private var wifiJoining = false
     @State private var linked = false
     @State private var flashPct = -1
     @State private var flashMsg = ""
@@ -36,7 +37,7 @@ struct ConnectView: View {
                 PageTitle(pal: pal, title: "连接车辆", sub: "手动分步 · 只刷主题，不刷固件") {
                     Button { showHelp = true } label: {
                         Text("!").font(.system(size: 18, weight: .heavy))
-                            .foregroundColor(pal.gold).frame(width: 36, height: 36)
+                            .foregroundColor(pal.clean ? pal.acc : pal.gold).frame(width: 36, height: 36)
                             .glass(pal, radius: 18)
                     }.buttonStyle(.plain)
                 }
@@ -82,7 +83,8 @@ struct ConnectView: View {
                                       fg: pal.light ? Color.white : Color.black, enabled: !ble.busy) {
                                 ble.scan()
                             }
-                            BigButton(pal: pal, title: "清除配对密钥", bg: pal.card2, fg: pal.txt) {
+                            BigButton(pal: pal, title: "清除配对密钥", bg: pal.acc,
+                                      fg: pal.light ? Color.white : Color.black) {
                                 confirmClear = true
                             }
                         }
@@ -111,6 +113,9 @@ struct ConnectView: View {
                                 .padding(.vertical, 3)
                             }
                         }
+                        if ble.busy {
+                            stepProgress(pal: pal, label: ble.scanning ? "扫描车辆中…" : "蓝牙配对认证中…")
+                        }
                         Spacer().frame(height: 6)
                         Text("优先显示九号车辆，车名多是序列号样式，认准信号最强的。首次配对仪表弹确认时按车把绿色键（60秒内）。")
                             .font(.system(size: 13)).foregroundColor(pal.sub).lineSpacing(4)
@@ -132,8 +137,12 @@ struct ConnectView: View {
                             joinWifi()
                         }
                         Spacer().frame(height: 8)
-                        BigButton(pal: pal, title: "去系统设置手动连", bg: pal.card2, fg: pal.txt) {
+                        BigButton(pal: pal, title: "去系统设置手动连", bg: pal.acc,
+                                  fg: pal.light ? Color.white : Color.black) {
                             VehicleWifi.openWifiSettings()
+                        }
+                        if wifiJoining {
+                            stepProgress(pal: pal, label: "加入车机 Wi-Fi 中…")
                         }
                         Spacer().frame(height: 6)
                         Text(ble.ssid.isEmpty
@@ -166,6 +175,9 @@ struct ConnectView: View {
                                   fg: pal.light ? Color.white : Color.black, enabled: !working) {
                             testLink()
                         }
+                        if working {
+                            stepProgress(pal: pal, label: "测试连通中…")
+                        }
                     }
                 }
 
@@ -187,12 +199,18 @@ struct ConnectView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 14).padding(.vertical, 10)
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(LinearGradient(colors: [Color(hex: 0xFF6B5E), Color(hex: 0xE53935), Color(hex: 0xB71C1C)],
-                                             startPoint: .top, endPoint: .bottom)))
+                        .fill(pal.clean
+                              ? LinearGradient(colors: [Color(hex: 0xD70015), Color(hex: 0xD70015)],
+                                               startPoint: .top, endPoint: .bottom)
+                              : LinearGradient(colors: [Color(hex: 0xFF6B5E), Color(hex: 0xE53935), Color(hex: 0xB71C1C)],
+                                               startPoint: .top, endPoint: .bottom)))
                     .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
-                                                     startPoint: .top, endPoint: .bottom), lineWidth: 1))
-                    .shadow(color: Color(hex: 0xE53935).opacity(0.35), radius: 10, x: 0, y: 5)
+                        .strokeBorder(pal.clean
+                                      ? LinearGradient(colors: [Color(hex: 0xD70015), Color(hex: 0xD70015)],
+                                                       startPoint: .top, endPoint: .bottom)
+                                      : LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
+                                                       startPoint: .top, endPoint: .bottom), lineWidth: 1))
+                    .shadow(color: Color(hex: 0xE53935).opacity(pal.clean ? 0.18 : 0.35), radius: 10, x: 0, y: 5)
                 }
                 .buttonStyle(PressScaleStyle())
                 .padding(.horizontal, 14).padding(.vertical, 4)
@@ -247,7 +265,8 @@ struct ConnectView: View {
                             Text("车机里还没有刷入的主题").font(.system(size: 13)).foregroundColor(pal.sub)
                         }
                         Spacer().frame(height: 6)
-                        BigButton(pal: pal, title: "切回内置默认主题", bg: pal.card2, fg: pal.txt, enabled: !working) {
+                        BigButton(pal: pal, title: "切回内置默认主题", bg: pal.acc,
+                                  fg: pal.light ? Color.white : Color.black, enabled: !working) {
                             slotOp(op: 32, slot: SlotInfo(slot: 255, used: true, verified: false, size: 0, crc: 0, slug: "", title: "内置"))
                         }
                     }
@@ -325,9 +344,11 @@ struct ConnectView: View {
         }
     }
     private func joinWifi() {
+        wifiJoining = true
         store.connectStatus = "正在加入车机Wi-Fi「\(ble.ssid)」…"
         VehicleWifi.join(ssid: ble.ssid, pass: ble.wifiPass) { ok, msg in
             DispatchQueue.main.async {
+                self.wifiJoining = false
                 self.wifiJoined = ok
                 self.store.connectStatus = msg
                 self.store.appendConnectLog(msg)
@@ -357,6 +378,7 @@ struct ConnectView: View {
             DispatchQueue.main.async {
                 working = false
                 linked = ok
+                store.vehicleLinked = ok
                 wifiJoined = wifiJoined || ok
                 store.connectStatus = ok ? "连通成功：车机主题服务有响应，可以刷主题了"
                     : "无响应：确认已连上车机Wi-Fi（系统设置里看）、固件是mios-tft、IP正确"
@@ -381,6 +403,7 @@ struct ConnectView: View {
                 ble.disconnect()
                 DispatchQueue.main.async {
                     working = false; flashPct = -1; linked = false; wifiJoined = false
+                    store.vehicleLinked = false
                     store.connectStatus = "主题刷入完成：已上传并启用「\(name)」，已断开连接，请看仪表是否切换"
                     store.appendConnectLog(store.connectStatus)
                     showSuccess = true
@@ -440,19 +463,85 @@ struct ConnectView: View {
     private func stepDot(pal: Palette, n: Int, label: String, current: Bool, done: Bool) -> some View {
         VStack(spacing: 4) {
             ZStack {
-                Circle().fill(done ? pal.green : (current ? Palette.goldMain : pal.card2))
-                    .frame(width: 30, height: 30)
-                Text(done ? "✓" : "\(n)").font(.system(size: 14, weight: .bold))
-                    .foregroundColor(done || current ? Color.black : pal.sub)
+                Circle().fill(done ? pal.green
+                              : (current ? (pal.clean ? pal.acc : Palette.goldMain) : pal.card2))
+                    .frame(width: 34, height: 34)
+                Text(done ? "✓" : "\(n)").font(.system(size: 15, weight: .bold))
+                    .foregroundColor(pal.clean && (done || current) ? Color.white
+                                     : (done || current ? Color.black : pal.sub))
             }
             Text(label).font(.system(size: 11, weight: current ? .bold : .regular))
-                .foregroundColor(current ? (pal.pure ? pal.acc : Palette.goldLight) : pal.sub)
+                .foregroundColor(done ? pal.green
+                                 : (pal.clean ? (current ? pal.txt : pal.sub)
+                                    : (current ? Palette.goldLight : pal.sub)))
         }
     }
+
+    /// 连接步骤线 = 动态进度条：当前步骤持续流动，完成变绿；
+    /// 最后一步完成时两条线与三个圆点全部变绿（同安卓 StepLine）。
     private func stepLine(pal: Palette, done: Bool) -> some View {
-        Rectangle().fill(done ? pal.green : pal.card2).frame(height: 3)
-            .padding(.horizontal, 6).padding(.bottom, 18)
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: done)) { timeline in
+            GeometryReader { geo in
+                let w = geo.size.width
+                let phase = timeline.date.timeIntervalSinceReferenceDate
+                    .truncatingRemainder(dividingBy: 1.1) / 1.1
+                let band = w * 0.38
+                let x = -band + (w + band) * CGFloat(phase)
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(pal.clean ? Color(hex: 0xC7C7CC) : pal.sub.opacity(0.45))
+                    if done {
+                        Capsule().fill(pal.green)
+                    } else {
+                        Capsule().fill(pal.acc.opacity(0.18))
+                        Capsule()
+                            .fill(LinearGradient(
+                                colors: [Color.clear, pal.acc.opacity(0.55),
+                                         Color.white.opacity(0.95), pal.acc.opacity(0.55),
+                                         Color.clear],
+                                startPoint: .leading, endPoint: .trailing))
+                            .frame(width: band)
+                            .offset(x: x)
+                    }
+                }
+                .clipShape(Capsule())
+            }
+            .frame(height: 5)
+        }
+        .padding(.horizontal, 6).padding(.bottom, 18)
     }
+
+    /// 每步自己的进度条（放在各自步骤下面）：流动光带表示进行中
+    private func stepProgress(pal: Palette, label: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(label).font(.system(size: 13, weight: .bold)).foregroundColor(pal.txt)
+            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                GeometryReader { geo in
+                    let w = geo.size.width
+                    let phase = timeline.date.timeIntervalSinceReferenceDate
+                        .truncatingRemainder(dividingBy: 1.1) / 1.1
+                    let band = w * 0.38
+                    let x = -band + (w + band) * CGFloat(phase)
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(pal.clean ? Color(hex: 0xE5E5EA) : pal.card2)
+                        Capsule().fill(pal.acc.opacity(0.25))
+                        Capsule()
+                            .fill(LinearGradient(
+                                colors: [Color.clear, pal.acc.opacity(0.7),
+                                         Color.white.opacity(0.95), pal.acc.opacity(0.7),
+                                         Color.clear],
+                                startPoint: .leading, endPoint: .trailing))
+                            .frame(width: band)
+                            .offset(x: x)
+                    }
+                    .clipShape(Capsule())
+                }
+                .frame(height: 6)
+            }
+        }
+        .padding(.top, 10)
+    }
+
     private func stepHead(pal: Palette, title: String, open: Bool, done: Bool = false,
                           action: @escaping () -> Void) -> some View {
         Button(action: action) {

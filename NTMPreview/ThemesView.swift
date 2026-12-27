@@ -30,7 +30,7 @@ struct LiveThumbView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Palette.goldMain.opacity(0.35), lineWidth: 1)
+                .strokeBorder(store.pal.clean ? Color(hex: 0xE5E5EA) : Palette.goldMain.opacity(0.35), lineWidth: 1)
         )
         .task(id: theme.file) {
             if vm != nil { return }
@@ -85,7 +85,7 @@ struct ThumbImageView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Palette.goldMain.opacity(0.35), lineWidth: 1)
+                .strokeBorder(store.pal.clean ? Color(hex: 0xE5E5EA) : Palette.goldMain.opacity(0.35), lineWidth: 1)
         )
     }
 }
@@ -97,6 +97,7 @@ struct ThemesView: View {
     @ObservedObject var plaza: PlazaStore
 
     @State private var seg = 0          // 0 推荐 1 我的
+    @State private var sizeZone = 5     // 5寸专区 / 7寸专区（即将上线）
     @State private var mineMode = 0     // 0 下载的 1 已刷入
     @State private var query = ""
     @State private var cat = "all"
@@ -170,10 +171,21 @@ struct ThemesView: View {
                     SegButton(pal: pal, title: "我的", on: seg == 1) { seg = 1 }
                 }
                 .padding(.horizontal, 14)
-                .padding(.vertical, 4)
+                .padding(.vertical, 2)
 
                 if seg == 0 {
-                    recommendSection(pal: pal)
+                    // 5寸/7寸专区紧凑分段条：字体不改小，条做矮、间距收紧，净增高度小
+                    HStack(spacing: 8) {
+                        SegButton(pal: pal, title: "5寸专区", on: sizeZone == 5, height: 36) { sizeZone = 5 }
+                        SegButton(pal: pal, title: "7寸专区", on: sizeZone == 7, height: 36) { sizeZone = 7 }
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 2)
+                    if sizeZone == 7 {
+                        sevenZoneSection(pal: pal)
+                    } else {
+                        recommendSection(pal: pal)
+                    }
                 } else {
                     mineSection(pal: pal)
                 }
@@ -206,6 +218,38 @@ struct ThemesView: View {
         } message: {
             Text("从「我的下载」移除「\(removeTarget?.name ?? "")」？（不删已保存的文件）")
         }
+    }
+
+    // MARK: 7寸专区（即将上线占位，同安卓）
+
+    @ViewBuilder
+    private func sevenZoneSection(pal: Palette) -> some View {
+        VStack(spacing: 0) {
+            Text("7寸专区")
+                .font(.system(size: 22, weight: .heavy))
+                .foregroundColor(pal.txt)
+            Spacer().frame(height: 8)
+            Text("即将上线")
+                .font(.system(size: 15, weight: .bold))
+                .foregroundColor(pal.acc)
+            Spacer().frame(height: 10)
+            Text("大屏仪表主题正在准备中，敬请期待。\n先去5寸专区逛逛吧。")
+                .font(.system(size: 14))
+                .foregroundColor(pal.sub)
+                .multilineTextAlignment(.center)
+                .lineSpacing(7)
+            Spacer().frame(height: 18)
+            BigButton(pal: pal, title: "回5寸专区", bg: pal.acc, fg: Color.white, height: 44) {
+                sizeZone = 5
+            }
+            .frame(maxWidth: 240)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 36)
+        .glass(pal, radius: 20)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
     }
 
     // MARK: 推荐
@@ -275,12 +319,6 @@ struct ThemesView: View {
         }
         .padding(.horizontal, 14)
 
-        if tab == "fps60" {
-            Text("60帧专区为离线检测估算名单，未经实车校准，仅供参考")
-                .font(.system(size: 12)).foregroundColor(pal.sub)
-                .padding(.horizontal, 18).padding(.top, 6)
-        }
-
         if filtered.isEmpty && plaza.loaded && !plaza.loadError {
             Text(plaza.themes.isEmpty ? "正在加载主题…"
                  : (tab == "fps60" ? "60帧专区暂无主题" : "没有符合的主题，换个分类或关键词"))
@@ -323,11 +361,11 @@ struct ThemesView: View {
                                     .lineLimit(1)
                                 Spacer()
                                 if theme.featured {
+                                    // 热门精选：去掉蓝色色块，只保留黄色文字
                                     Text("热门精选")
-                                        .font(.system(size: 11, weight: .bold))
-                                        .foregroundColor(.black)
-                                        .padding(.horizontal, 8).padding(.vertical, 3)
-                                        .background(RoundedRectangle(cornerRadius: 8).fill(pal.gold))
+                                        .font(.system(size: 12, weight: .bold))
+                                        .foregroundColor(Color(hex: 0xF2B705))
+                                        .padding(.horizontal, 4).padding(.vertical, 3)
                                 }
                             }
                             Text("\(theme.author) · 使用\(plaza.useCount(theme))次")
@@ -348,7 +386,7 @@ struct ThemesView: View {
             HStack(spacing: 6) {
                 ForEach(0..<hot.count, id: \.self) { i in
                     Capsule()
-                        .fill(carouselPage == i ? pal.acc : pal.card2)
+                        .fill(carouselPage == i ? (pal.clean ? Color(hex: 0x1D1D1F) : pal.acc) : pal.card2)
                         .frame(width: carouselPage == i ? 18 : 7, height: 7)
                         .animation(.easeInOut(duration: 0.25), value: carouselPage)
                 }
@@ -385,13 +423,6 @@ struct ThemesView: View {
                         .font(.system(size: 12))
                         .foregroundColor(pal.sub)
                         .lineLimit(1)
-                    if isFps60(theme.file) {
-                        Text("60帧")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundColor(pal.light ? Color.white : Color.black)
-                            .padding(.horizontal, 5).padding(.vertical, 1)
-                            .background(Capsule().fill(pal.acc))
-                    }
                 }
             }
             .padding(8)
@@ -405,6 +436,14 @@ struct ThemesView: View {
 
     @ViewBuilder
     private func mineSection(pal: Palette) -> some View {
+        // 「我的」里补上传入口（同安卓）；苹果版无令牌，点开是诚实说明，不假装能传
+        HStack(spacing: 8) {
+            BigButton(pal: pal, title: "＋ 上传主题", bg: pal.acc, fg: Color.white, height: 44) {
+                showUploadLimit = true
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 4)
         HStack(spacing: 8) {
             SegButton(pal: pal, title: "下载的 (\(store.myThemes.count))", on: mineMode == 0) { mineMode = 0 }
             SegButton(pal: pal, title: "已刷入 (0/8)", on: mineMode == 1) { mineMode = 1 }
@@ -511,7 +550,6 @@ struct ThemeDetailView: View {
     @State private var busy = false
     @State private var showSave = false
     @State private var saveData: Data? = nil
-    @State private var showFlashLimit = false
 
     var body: some View {
         let pal = store.pal
@@ -539,18 +577,11 @@ struct ThemeDetailView: View {
                             .foregroundColor(pal.txt)
                         Spacer()
                         if theme.featured {
+                            // 热门精选：去掉蓝色色块，只保留黄色文字
                             Text("热门精选")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(.black)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(pal.gold))
-                        }
-                        if isFps60(theme.file) {
-                            Text("60帧")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(pal.light ? Color.white : Color.black)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(pal.acc))
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundColor(Color(hex: 0xF2B705))
+                                .padding(.horizontal, 4).padding(.vertical, 4)
                         }
                     }
                     .padding(.top, 14)
@@ -593,9 +624,17 @@ struct ThemeDetailView: View {
                             fetch { data in
                                 if store.load(data: data, file: theme.file, name: theme.name, boot: false) {
                                     store.setPendingFlash(name: theme.name, file: theme.file)
-                                    store.connectStatus = "主题「\(theme.name)」已就绪。去连接页完成蓝牙配对、连车机Wi-Fi、测试连通后点红色「刷当前主题」。"
                                     store.appendConnectLog("待刷主题「\(theme.name)」已载入")
-                                    showFlashLimit = true
+                                    store.detailTheme = nil
+                                    dismiss()
+                                    store.goPage(2)
+                                    if store.vehicleLinked {
+                                        store.connectStatus = "主题「\(theme.name)」已就绪，点红色「刷当前主题」刷入"
+                                        store.toast("已连通，点红色「刷当前主题」")
+                                    } else {
+                                        store.connectStatus = "主题「\(theme.name)」已就绪，先连接车辆：从第1步蓝牙配对开始"
+                                        store.toast("先连接车辆，再刷主题")
+                                    }
                                 }
                             }
                         }
@@ -654,15 +693,6 @@ struct ThemeDetailView: View {
                     store.toast("保存失败")
                 }
             }
-        }
-        .alert("去连接页刷入", isPresented: $showFlashLimit) {
-            Button("知道了") {
-                store.detailTheme = nil
-                dismiss()
-                store.goPage(2)
-            }
-        } message: {
-            Text("主题已载入并记为待刷。去连接页：第1步蓝牙配对（首次按绿键），第2步加入车机Wi-Fi，第3步测试连通，然后点红色「刷当前主题」。")
         }
     }
 
@@ -740,7 +770,8 @@ struct OneTakeVideoView: UIViewRepresentable {
         }
     }
 
-    @available(iOS 16.0, *)    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PlayerUIView,
+    @available(iOS 16.0, *)
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PlayerUIView,
                       context: Context) -> CGSize? {
         let w = proposal.width ?? 340
         return CGSize(width: w, height: w * 480.0 / 854.0)
