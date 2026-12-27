@@ -68,6 +68,28 @@ final class PlazaStore: ObservableObject {
     private var thumbFailed: Set<String> = []   // 失败后不反复重试（下拉刷新时清）
     private var loadTask: Task<Void, Never>?
 
+    /// 内置资源（与安卓一致全打包）：44 个主题本体 + index/counts 快照进包，
+    /// 打开即有列表、离线可预览/保存/刷入；联网后用线上最新数据刷新。
+    init() {
+        if let url = Bundle.main.url(forResource: "bundled_index", withExtension: "json"),
+           let data = try? Data(contentsOf: url) {
+            themes = Self.parseIndex(data)
+            loaded = !themes.isEmpty
+        }
+        if let url = Bundle.main.url(forResource: "bundled_counts", withExtension: "json"),
+           let data = try? Data(contentsOf: url) {
+            counts = Self.parseCounts(data)
+        }
+    }
+
+    static func bundledData(_ file: String) -> Data? {
+        let base = (file as NSString).deletingPathExtension
+        let ext = (file as NSString).pathExtension
+        guard let url = Bundle.main.url(forResource: base, withExtension: ext,
+                                        subdirectory: "themes") else { return nil }
+        return try? Data(contentsOf: url)
+    }
+
     // MARK: 计数（真实使用次数，只读不回写；界面只显示「使用n次」）
 
     func useCount(_ t: PlazaTheme) -> Int {
@@ -268,6 +290,12 @@ final class PlazaStore: ObservableObject {
         cacheLock.unlock()
         if let d = hit { return d }
         if let d = try? Data(contentsOf: Self.cacheFileURL(file)), !d.isEmpty {
+            cacheLock.lock()
+            bytesCache[file] = d
+            cacheLock.unlock()
+            return d
+        }
+        if let d = Self.bundledData(file), !d.isEmpty {
             cacheLock.lock()
             bytesCache[file] = d
             cacheLock.unlock()

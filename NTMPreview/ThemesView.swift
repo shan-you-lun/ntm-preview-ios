@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import AVFoundation
 
 // MARK: - 实时动态封面（独立 VM 渲染，速度/功率随时间起伏，同安卓 LiveThumb）
 
@@ -307,9 +308,14 @@ struct ThemesView: View {
                         store.detailTheme = theme
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
-                            LiveThumbView(store: store, plaza: plaza, theme: theme,
-                                          active: store.page == 1 && carouselPage == i
-                                              && store.detailTheme == nil)
+                            if theme.file == "one_take_road.ntm" || theme.name == "一体式公路" {
+                                OneTakeVideoView(active: store.page == 1 && carouselPage == i
+                                                 && store.detailTheme == nil)
+                            } else {
+                                LiveThumbView(store: store, plaza: plaza, theme: theme,
+                                              active: store.page == 1 && carouselPage == i
+                                                  && store.detailTheme == nil)
+                            }
                             HStack(alignment: .center) {
                                 Text(theme.name)
                                     .font(.system(size: 16, weight: .bold))
@@ -680,5 +686,63 @@ struct ThemeDetailView: View {
                 }
             }
         }
+    }
+}
+
+
+// MARK: - 一体式公路精选视频（内置 one_take_preview.mp4，同安卓轮播：静音循环，
+// 只在轮播当前页播放，滑走/开详情暂停；不吃点击）
+
+struct OneTakeVideoView: UIViewRepresentable {
+    var active: Bool
+
+    final class PlayerUIView: UIView {
+        override class var layerClass: AnyClass { AVPlayerLayer.self }
+        var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+        var player: AVPlayer?
+        var endObserver: NSObjectProtocol?
+        deinit {
+            if let o = endObserver { NotificationCenter.default.removeObserver(o) }
+            player?.pause()
+        }
+    }
+
+    func makeUIView(context: Context) -> PlayerUIView {
+        let v = PlayerUIView()
+        v.backgroundColor = UIColor(red: 0.05, green: 0.09, blue: 0.15, alpha: 1)
+        v.isUserInteractionEnabled = false
+        v.layer.cornerRadius = 12
+        v.layer.masksToBounds = true
+        if let url = Bundle.main.url(forResource: "one_take_preview", withExtension: "mp4") {
+            let item = AVPlayerItem(url: url)
+            let player = AVPlayer(playerItem: item)
+            player.isMuted = true
+            player.actionAtItemEnd = .none
+            v.player = player
+            v.playerLayer.player = player
+            v.playerLayer.videoGravity = .resizeAspectFill
+            v.endObserver = NotificationCenter.default.addObserver(
+                forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak player] _ in
+                player?.seek(to: .zero)
+                player?.play()
+            }
+            if active { player.play() }
+        }
+        return v
+    }
+
+    func updateUIView(_ v: PlayerUIView, context: Context) {
+        guard let player = v.player else { return }
+        if active {
+            if player.rate == 0 { player.play() }
+        } else {
+            player.pause()
+        }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PlayerUIView,
+                      context: Context) -> CGSize? {
+        let w = proposal.width ?? 340
+        return CGSize(width: w, height: w * 480.0 / 854.0)
     }
 }

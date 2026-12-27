@@ -150,7 +150,10 @@ struct MyThemeRecord: Codable, Identifiable, Equatable {
     var id: String { file }
 }
 
-// MARK: - 合成音效（主题本身无音频；安卓 SoundEngine 的轻量版：按键/确认/转向滴答/喇叭）
+// MARK: - 合成音效（完整移植安卓 SoundEngine：原厂风提示音=基音+泛音、
+// 带通噪声咔哒、双音方波喇叭、电机嗡嗡+谐波+啸叫+风噪随速度升调、
+// 转向继电器 420ms 滴答、开机自检音阶、档位音按主题定调。无音频文件，
+// 与安卓一样全合成；一次性音效缓存混音，电机/喇叭走实时渲染节点。）
 
 final class SoundSynth {
     var enabled = true
@@ -158,6 +161,83 @@ final class SoundSynth {
     private let player = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!
     private var started = false
+    private var cache: [String: AVAudioPCMBuffer] = [:]
+    private let lock = NSLock()
+
+    // 持续音参数（渲染回调读取）
+    private var motorDriving = false
+    private var motorSpeed = 0.0
+    private var motorLoad = 0.0
+    private var motorNitro = false
+    private var themeMult = 1.0
+    private var hornOn = false
+    private var hornMinUntil = Date.distantPast
+    private var lastTickAt = Date.distantPast
+    private var tickPhase = false
+
+    private lazy var sourceNode: AVAudioSourceNode = {
+        var phaseBase = 0.0, phaseHarm = 0.0, phaseWhine = 0.0
+        var phaseHorn1 = 0.0, phaseHorn2 = 0.0
+        var curFreq = 70.0, curMotorGain = 0.0, curHornGain = 0.0
+        var noiseLpFast = 0.0, noiseLpSlow = 0.0, outLp = 0.0
+        var hornLpFast = 0.0, hornLpSlow = 0.0
+        var rng: UInt64 = 0xBEEF
+        func rand() -> Double {
+            rng = rng &* 6364136223846793005 &+ 1442695040888963407
+            return Double((rng >> 33) & 0xFFFFFF) / Double(0x800000) - 1.0
+        }
+        return AVAudioSourceNode(format: format) { [weak self] _, _, frameCount, audioBufferList in
+            let abl = UnsafeMutableAudioBufferListPointer(audioBufferList)
+            guard let self = self, let ch = abl.first?.mData?.assumingMemoryBound(to: Float.self) else {
+                return noErr
+            }
+            let sr = 44100.0
+            self.lock.lock()
+            let on = self.enabled
+            let driving = on && self.motorDriving
+            let load = self.motorLoad, speed = self.motorSpeed
+            let targetFreq = (driving ? 90 + speed * 3.9 + load * 130 + (self.motorNitro ? 60 : 0) : 70) * self.themeMult
+            let targetMotorGain = driving ? 0.035 + load * 0.085 + min(0.03, speed / 3000.0) : 0.0
+            let hornActive = self.hornOn || Date() < self.hornMinUntil
+            let targetHornGain = (on && hornActive) ? 0.14 : 0.0
+            self.lock.unlock()
+            let freqCoeff = targetFreq > curFreq ? 0.00012 : 0.00007
+            let motorCoeff = targetMotorGain > curMotorGain ? 0.00032 : 0.00010
+            let hornCoeff = targetHornGain > curHornGain ? 0.0019 : 0.00076
+            let cutoff = 900 + load * 2200 + curFreq * 1.6
+            let aOut = 1 - exp(-2 * Double.pi * cutoff / sr)
+            let noiseFreq = 1800 + curFreq * 3
+            let aNoiseFast = 1 - exp(-2 * Double.pi * noiseFreq * 1.6 / sr)
+            let aNoiseSlow = 1 - exp(-2 * Double.pi * noiseFreq * 0.45 / sr)
+            let noiseGain = driving ? 0.01 + load * 0.035 : 0.004
+            let aHornFast = 1 - exp(-2 * Double.pi * 920 * 1.7 / sr)
+            let aHornSlow = 1 - exp(-2 * Double.pi * 920 * 0.42 / sr)
+            for i in 0..<Int(frameCount) {
+                curFreq += (targetFreq - curFreq) * freqCoeff
+                curMotorGain += (targetMotorGain - curMotorGain) * motorCoeff
+                curHornGain += (targetHornGain - curHornGain) * hornCoeff
+                phaseBase += 2 * Double.pi * curFreq / sr
+                phaseHarm += 2 * Double.pi * curFreq * 2 / sr
+                phaseWhine += 2 * Double.pi * curFreq * 6.02 / sr
+                let white = rand()
+                noiseLpFast += aNoiseFast * (white - noiseLpFast)
+                noiseLpSlow += aNoiseSlow * (white - noiseLpSlow)
+                var motor = sin(phaseBase) + 0.45 * sin(phaseHarm) + 0.12 * sin(phaseWhine)
+                motor = motor * curMotorGain + (noiseLpFast - noiseLpSlow) * 2.2 * noiseGain * (curMotorGain > 0.001 ? 1 : 0)
+                outLp += aOut * (motor - outLp)
+                phaseHorn1 += 2 * Double.pi * 370 / sr
+                phaseHorn2 += 2 * Double.pi * 466 / sr
+                let hornRaw = tanh(2.4 * sin(phaseHorn1)) * 0.6 + tanh(2.4 * sin(phaseHorn2)) * 0.4
+                hornLpFast += aHornFast * (hornRaw - hornLpFast)
+                hornLpSlow += aHornSlow * (hornRaw - hornLpSlow)
+                let horn = (hornLpFast - hornLpSlow * 0.3) * curHornGain
+                var v = (outLp + horn) * 2.0
+                v = tanh(v)  // 软削波≈网页版压缩器
+                ch[i] = Float(v * 0.9)
+            }
+            return noErr
+        }
+    }()
 
     private func ensureStarted() -> Bool {
         if started { return engine.isRunning }
@@ -165,7 +245,9 @@ final class SoundSynth {
             try AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
             try AVAudioSession.sharedInstance().setActive(true)
             engine.attach(player)
+            engine.attach(sourceNode)
             engine.connect(player, to: engine.mainMixerNode, format: format)
+            engine.connect(sourceNode, to: engine.mainMixerNode, format: format)
             try engine.start()
             started = true
             return true
@@ -174,34 +256,191 @@ final class SoundSynth {
         }
     }
 
-    func tone(freq: Double, dur: Double, vol: Float = 0.25, harmonic: Bool = false) {
-        guard enabled, ensureStarted() else { return }
-        let frames = AVAudioFrameCount(44100 * dur)
-        guard frames > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
-              let ch = buf.floatChannelData?[0] else { return }
-        buf.frameLength = frames
-        for i in 0..<Int(frames) {
-            let t = Double(i) / 44100.0
-            let env = min(1.0, Double(i) / 220.0) * min(1.0, Double(Int(frames) - i) / 880.0)
-            var v = sin(2 * Double.pi * freq * t)
-            if harmonic { v += 0.45 * sin(2 * Double.pi * freq * 2 * t) + 0.2 * sin(2 * Double.pi * freq * 3 * t) }
-            ch[i] = Float(v * env) * vol
+    // MARK: 一次性音效合成（参数照安卓 SoundEngine / 网页版）
+
+    private struct Note { var f0, f1, dur, vol, delay: Double; var type: Int }
+    private struct NoiseHit { var dur, vol, freq, delay: Double }
+    private struct Builder {
+        var notes: [Note] = []
+        var noises: [NoiseHit] = []
+        mutating func tone(_ f: Double, _ dur: Double, _ type: Int, _ vol: Double,
+                           _ slideTo: Double = 0, _ delay: Double = 0) {
+            notes.append(Note(f0: f, f1: slideTo, dur: dur, vol: vol, delay: delay, type: type))
         }
+        mutating func factory(_ f: Double, _ dur: Double, _ vol: Double, _ delay: Double = 0) {
+            tone(f, dur, 0, vol, 0, delay)
+            tone(f * 2, dur * 0.7, 0, vol * 0.22, 0, delay)
+            tone(f * 3.01, dur * 0.35, 1, vol * 0.07, 0, delay)
+        }
+        mutating func noise(_ dur: Double, _ vol: Double, _ freq: Double, _ delay: Double = 0) {
+            noises.append(NoiseHit(dur: dur, vol: vol, freq: freq, delay: delay))
+        }
+    }
+
+    private func render(_ b: Builder) -> AVAudioPCMBuffer? {
+        let sr = 44100.0
+        var total = 0.03
+        for n in b.notes { total = max(total, n.delay + n.dur) }
+        for n in b.noises { total = max(total, n.delay + n.dur) }
+        let len = max(1, Int(total * sr))
+        var mix = [Double](repeating: 0, count: len)
+        for n in b.notes {
+            let start = Int(n.delay * sr), count = Int(n.dur * sr)
+            var phase = 0.0
+            for i in 0..<count where start + i < len {
+                let t = Double(i) / sr
+                let frac = count <= 1 ? 1.0 : Double(i) / Double(count)
+                var freq = n.f0
+                if n.f1 > 0 { freq = n.f0 * pow(max(30, n.f1) / n.f0, frac) }
+                phase += 2 * Double.pi * freq / sr
+                let s: Double
+                if n.type == 1 {
+                    let p = (phase / (2 * Double.pi)).truncatingRemainder(dividingBy: 1.0)
+                    s = p < 0.5 ? (4 * p - 1) : (3 - 4 * p)
+                } else if n.type == 2 {
+                    s = tanh(2.4 * sin(phase))
+                } else {
+                    s = sin(phase)
+                }
+                let attack = min(0.006, n.dur * 0.3)
+                let env = min(1.0, t / max(0.0001, attack)) * exp(-6.0 * t / max(0.001, n.dur))
+                mix[start + i] += s * n.vol * env
+            }
+        }
+        var rng: UInt64 = 0x5EED
+        for n in b.noises {
+            let start = Int(n.delay * sr), count = Int(n.dur * sr)
+            let aFast = 1 - exp(-2 * Double.pi * n.freq * 1.6 / sr)
+            let aSlow = 1 - exp(-2 * Double.pi * n.freq * 0.45 / sr)
+            var lpFast = 0.0, lpSlow = 0.0
+            for i in 0..<count where start + i < len {
+                rng = rng &* 6364136223846793005 &+ 1442695040888963407
+                let white = Double((rng >> 33) & 0xFFFFFF) / Double(0x800000) - 1.0
+                lpFast += aFast * (white - lpFast)
+                lpSlow += aSlow * (white - lpSlow)
+                let t = Double(i) / sr
+                let env = exp(-4.5 * t / max(0.001, n.dur))
+                mix[start + i] += (lpFast - lpSlow) * 2.2 * n.vol * env
+            }
+        }
+        guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(len)),
+              let ch = buf.floatChannelData?[0] else { return nil }
+        buf.frameLength = AVAudioFrameCount(len)
+        for i in 0..<len { ch[i] = Float(tanh(mix[i] * 2.0) * 0.9) }
+        return buf
+    }
+
+    private func play(_ key: String, _ build: (inout Builder) -> Void) {
+        guard enabled, ensureStarted() else { return }
+        lock.lock()
+        var buf = cache[key]
+        if buf == nil {
+            var b = Builder()
+            build(&b)
+            buf = render(b)
+            if let buf = buf { cache[key] = buf }
+        }
+        lock.unlock()
+        guard let buf = buf else { return }
         player.scheduleBuffer(buf, at: nil, options: [], completionHandler: nil)
         if !player.isPlaying { player.play() }
     }
 
-    func click() { tone(freq: 1400, dur: 0.035, vol: 0.16) }
-    func confirm() { tone(freq: 880, dur: 0.09, vol: 0.22); tone(freq: 1320, dur: 0.12, vol: 0.2) }
-    func back() { tone(freq: 660, dur: 0.08, vol: 0.2) }
-    func toggle(_ on: Bool) { tone(freq: on ? 1180 : 780, dur: 0.06, vol: 0.2) }
-    func detent() { tone(freq: 1900, dur: 0.025, vol: 0.13) }
-    func pDing() { tone(freq: 1560, dur: 0.16, vol: 0.22) }
-    func turnTick() { tone(freq: 2100, dur: 0.03, vol: 0.15) }
-    func hornStart() { tone(freq: 370, dur: 1.8, vol: 0.4, harmonic: true) }
-    func hornStop() { if started { player.stop() } }
-    func boot() { tone(freq: 523, dur: 0.14, vol: 0.22); tone(freq: 784, dur: 0.18, vol: 0.22) }
-    func powerOff() { tone(freq: 784, dur: 0.12, vol: 0.2); tone(freq: 440, dur: 0.2, vol: 0.2) }
+    func click() { play("click") { $0.noise(0.012, 0.05, 4200); $0.factory(1397, 0.075, 0.085) } }
+    func detent() { detent(dir: 1) }
+    func detent(dir: Int) {
+        play("detent\(dir > 0 ? 1 : -1)") {
+            $0.noise(0.01, 0.045, 4600); $0.factory(dir > 0 ? 1568 : 1319, 0.055, 0.07)
+        }
+    }
+    func push(dir: Int) {
+        play("push\(dir > 0 ? 1 : -1)") {
+            $0.factory(dir > 0 ? 1175 : 1047, 0.07, 0.08)
+            $0.factory(dir > 0 ? 1760 : 1568, 0.09, 0.075, 0.055)
+        }
+    }
+    func confirm() { play("confirm") { $0.factory(1047, 0.08, 0.085); $0.factory(1568, 0.14, 0.09, 0.07) } }
+    func back() { play("back") { $0.factory(1319, 0.07, 0.08); $0.factory(880, 0.12, 0.08, 0.06) } }
+    func mode(up: Bool) {
+        play("mode\(up ? 1 : 0)") {
+            $0.factory(up ? 988 : 1319, 0.07, 0.085)
+            $0.factory(up ? 1480 : 988, 0.12, 0.09, 0.06)
+        }
+    }
+    func setThemeKey(_ themeKey: String) {
+        let semi = themeKey.isEmpty ? 0 : ((themeKey.utf8.reduce(0) { ($0 &* 31) &+ Int($1) } % 9) + 9) % 9 - 4
+        lock.lock(); themeMult = pow(2.0, Double(semi) / 12.0); lock.unlock()
+    }
+    func toggle(_ on: Bool) {
+        play("toggle\(on ? 1 : 0)") {
+            $0.factory(on ? 1175 : 988, 0.07, 0.08)
+            $0.factory(on ? 1760 : 784, 0.12, 0.085, 0.06)
+        }
+    }
+    func powerOff() {
+        play("powerOff") {
+            $0.noise(0.02, 0.12, 2200)
+            $0.factory(1319, 0.16, 0.1, 0.05)
+            $0.factory(880, 0.2, 0.1, 0.2)
+            $0.factory(659, 0.42, 0.1, 0.36)
+        }
+    }
+    func pDing() {
+        play("pDing") {
+            $0.noise(0.015, 0.1, 3200)
+            $0.tone(1175, 0.22, 1, 0.14)
+            $0.tone(1760, 0.14, 0, 0.05)
+        }
+    }
+    func boot() {
+        play("boot") {
+            $0.noise(0.02, 0.12, 2600)
+            $0.tone(392, 0.55, 1, 0.035, 784, 0.03)
+            $0.factory(659, 0.16, 0.09, 0.08)
+            $0.factory(880, 0.16, 0.095, 0.22)
+            $0.factory(1109, 0.18, 0.1, 0.36)
+            $0.factory(1319, 0.42, 0.11, 0.52)
+            $0.factory(2637, 0.3, 0.03, 0.52)
+            $0.factory(1760, 0.1, 0.06, 0.98)
+        }
+    }
+    func turnTick() { turnTick(active: true) }
+    func turnTick(active: Bool) {
+        if !active {
+            lock.lock(); lastTickAt = .distantPast; lock.unlock()
+            return
+        }
+        lock.lock()
+        let now = Date()
+        if now.timeIntervalSince(lastTickAt) < 0.42 { lock.unlock(); return }
+        lastTickAt = now
+        tickPhase.toggle()
+        let phase = tickPhase
+        lock.unlock()
+        play("tick\(phase ? 1 : 0)") {
+            $0.noise(0.03, 0.19, phase ? 3100 : 2300)
+            $0.tone(phase ? 1750 : 1350, 0.032, 2, 0.035)
+        }
+    }
+    func hornStart() {
+        lock.lock()
+        hornOn = true
+        hornMinUntil = Date().addingTimeInterval(0.35)
+        lock.unlock()
+        _ = ensureStarted()
+    }
+    func hornStop() {
+        lock.lock(); hornOn = false; lock.unlock()
+    }
+    func motor(driving: Bool, speed: Double, load: Double, nitro: Bool) {
+        lock.lock()
+        motorDriving = driving
+        motorSpeed = min(140, max(0, speed))
+        motorLoad = min(1, max(0, load))
+        motorNitro = nitro
+        lock.unlock()
+        if driving { _ = ensureStarted() }
+    }
 }
 
 // MARK: - 全局状态（对应安卓 Core.kt 的 App）
@@ -343,6 +582,7 @@ final class ThemeStore: NSObject, ObservableObject {
         vmStart = CACurrentMediaTime()
         currentData = data
         currentFile = file
+        sound.setThemeKey(file.isEmpty ? name : file)
         hasTheme = true
         currentName = name.isEmpty ? newVm.title : name
         metaName = newVm.title.isEmpty ? currentName : newVm.title
@@ -476,6 +716,9 @@ final class ThemeStore: NSObject, ObservableObject {
         if hazardUi != st.hazard { hazardUi = st.hazard }
         if lightUi != st.light { lightUi = st.light }
         if cruiseUi != st.cruise { cruiseUi = st.cruise }
+        // 电机声随速度/油门（同安卓 SoundEngine.motor）
+        sound.motor(driving: st.powered && (st.throttle > 0.005 || st.speed > 0.5),
+                    speed: st.speed, load: st.throttle, nitro: st.nitro)
         _ = force
     }
 
