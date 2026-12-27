@@ -1,11 +1,11 @@
-# NTM主题预览 iOS 原生版 1.0.0
+# 智联表显 iOS 原生版 1.0.1
 
-SwiftUI 原生重做，与安卓 1.0.0 同步：主页车把、主题商城、连接、设置、液态玻璃外观、实时fps、导出演示、崩溃日志。VM 主题渲染 Swift 移植（opcode 0-45）。
+SwiftUI 原生版，与安卓 1.0.1（build 112）同步：清爽默认外观、5寸/7寸专区、主页直接刷入、主题商城、连接刷入、设置、导出演示、崩溃日志。VM 主题渲染 Swift 移植（opcode 0-45）。
 
-iOS 限制：蓝牙配对/Wi-Fi Direct/刷入请用安卓版。未签名 IPA 需自签安装。
+iOS 连接：CoreBluetooth 配对认证后加入车机 Wi-Fi（NEHotspotConfiguration，失败可手动连），UDP MTH1 刷主题；真机/真车待验。苹果版不含后台令牌，广场只读，上传主题请用安卓版。未签名 IPA 需自签安装。
 
 ## 内置资源（全打包，与安卓一致）
 - 车把高清图（与安卓同一文件）+ 旋钮/滚轮图
 - 精选视频 one_take_preview.mp4（一体式公路轮播静音循环）
-- 广场全部主题本体（Resources/themes/，44 个）+ bundled_index/counts 快照：离线可开商城、预览、保存、刷入；联网自动刷新最新列表
+- 广场全部主题本体（Resources/themes/，构建时从广场下载）+ bundled_index/counts 快照：离线可开商城、预览、保存、刷入；联网自动刷新最新列表
 - 音效全合成完整移植安卓 SoundEngine（电机/喇叭/转向滴答/开机音阶/档位按主题定调），无音频文件与安卓一致
