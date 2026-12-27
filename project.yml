@@ -24,6 +24,12 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
+        NSBluetoothAlwaysUsageDescription: 连接车辆蓝牙配对认证，读取车机Wi-Fi信息以刷入主题
+        NSLocalNetworkUsageDescription: 连接车机Wi-Fi后刷入主题、测试连通与管理已装主题
+    entitlements:
+      path: NTMPreview/NTMPreview.entitlements
+      properties:
+        com.apple.developer.networking.HotspotConfiguration: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zhichi.ntmpreview
