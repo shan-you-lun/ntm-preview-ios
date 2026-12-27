@@ -740,7 +740,7 @@ struct OneTakeVideoView: UIViewRepresentable {
         }
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PlayerUIView,
+    @available(iOS 16.0, *)    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PlayerUIView,
                       context: Context) -> CGSize? {
         let w = proposal.width ?? 340
         return CGSize(width: w, height: w * 480.0 / 854.0)
