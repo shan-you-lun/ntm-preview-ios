@@ -350,19 +350,26 @@ struct ContentView: View {
             AppBackground(pal: pal)
 
             // 四页常驻（保留滚动/轮播状态），只切换可见与可点
-            ZStack {
-                pageView(0) { HomeView(store: store, plaza: plaza) }
-                pageView(1) { ThemesView(store: store, plaza: plaza) }
-                pageView(2) { ConnectView(store: store) }
-                pageView(3) { SettingsView(store: store, plaza: plaza) }
+            // 限宽到屏幕宽：防横向分类条等宽内容把整页撑出屏幕左右切割
+            GeometryReader { geo in
+                ZStack {
+                    pageView(0) { HomeView(store: store, plaza: plaza) }
+                    pageView(1) { ThemesView(store: store, plaza: plaza) }
+                    pageView(2) { ConnectView(store: store) }
+                    pageView(3) { SettingsView(store: store, plaza: plaza) }
+                }
+                .frame(width: geo.size.width, height: geo.size.height)
+                .clipped()
             }
 
             VStack {
                 Spacer()
                 DockView(store: store)
                     .padding(.horizontal, 14)
-                    .padding(.bottom, 10)
+                    .padding(.bottom, 6)
             }
+            // Dock 贴近屏幕底，不再叠加 Home 条安全区导致偏高
+            .ignoresSafeArea(.container, edges: .bottom)
 
             if let toast = store.toastText {
                 VStack {
@@ -376,7 +383,7 @@ struct ContentView: View {
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
                                         .fill(Color.black.opacity(0.78)))
                         .padding(.horizontal, 32)
-                        .padding(.bottom, 96)
+                        .padding(.bottom, 82)
                 }
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
                 .allowsHitTesting(false)
@@ -429,7 +436,7 @@ struct DockView: View {
                         RoundedRectangle(cornerRadius: 999, style: .continuous)
                             .strokeBorder(Color.white.opacity(0.55), lineWidth: 1)
                     )
-                    .frame(width: pillW, height: 54)
+                    .frame(width: pillW, height: 48)
                     .offset(x: 8 + CGFloat(store.page) * pillW)
                     .animation(.spring(response: 0.45, dampingFraction: 0.72), value: store.page)
 
@@ -445,7 +452,7 @@ struct DockView: View {
                                     .font(.system(size: 11, weight: .semibold))
                             }
                             .foregroundColor(store.page == i ? selFg : idleFg)
-                            .frame(width: pillW, height: 54)
+                            .frame(width: pillW, height: 48)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -453,11 +460,11 @@ struct DockView: View {
                 }
                 .padding(.horizontal, 8)
             }
-            .frame(height: 70)
+            .frame(height: 62)
             .glass(pal, radius: 999)
             .shadow(color: Color.black.opacity(pal.light ? 0.14 : 0.45), radius: 24, x: 0, y: 10)
         }
-        .frame(height: 70)
+        .frame(height: 62)
     }
 
     private var pillColors: [Color] {
@@ -502,7 +509,7 @@ struct DisclaimerView: View {
                     Text("免责声明")
                         .font(.system(size: 24, weight: .heavy))
                         .foregroundColor(pal.txt)
-                    Text("本软件为第三方主题预览与主题上传工具，与九号公司无隶属或授权关系，相关商标归其权利人所有。\n\n本软件只向仪表主题槽位上传主题，不刷写固件。刷主题前请确保车辆静止、电源充足、手机与仪表连接稳定；操作过程中不要锁车、断电或远离车辆。\n\n主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题的方法，风险自担。\n\n苹果版受 iOS 蓝牙与 Wi-Fi 直连限制，不能连接车辆刷主题；刷入、已刷入槽位管理、上传主题请用安卓版。苹果版不含任何后台令牌，主题广场只读。")
+                    Text("本软件为第三方主题预览与主题上传工具，与九号公司无隶属或授权关系，相关商标归其权利人所有。\n\n本软件只向仪表主题槽位上传主题，不刷写固件。刷主题前请确保车辆静止、电源充足、手机与仪表连接稳定；操作过程中不要锁车、断电或远离车辆。\n\n主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题的方法，风险自担。\n\n苹果版连接车辆走蓝牙配对认证后加入车机Wi-Fi刷主题；上传主题请用安卓版。苹果版不含任何后台令牌，主题广场只读。")
                         .font(.system(size: 15))
                         .foregroundColor(pal.sub)
                         .lineSpacing(6)

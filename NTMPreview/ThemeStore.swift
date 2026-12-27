@@ -987,7 +987,7 @@ final class ThemeStore: NSObject, ObservableObject {
         }
     }
 
-    // MARK: 连接页日志 / 待刷主题（iOS 不能刷入，只记录与提示）
+    // MARK: 连接页日志 / 待刷主题
 
     func appendConnectLog(_ msg: String) {
         let fmt = DateFormatter()

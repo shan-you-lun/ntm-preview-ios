@@ -1,24 +1,32 @@
 import SwiftUI
 
-// MARK: - 连接页
+// MARK: - 连接页（真功能）
 //
-// 苹果版限制（与网页版一致，如实标注）：受 iOS 系统限制，拿不到车辆蓝牙
-// 配对密钥通道，也不能 Wi-Fi Direct 直连车机，所以连接车辆、刷主题、
-// 已刷入槽位管理都请用安卓版。本页保留完整分步流程、红色「刷当前主题」
-// 格子与日志，点按钮如实提示，不假装能连。
+// 第1步 CoreBluetooth 扫描配对认证（Protocol2，首次按绿键）；
+// 第2步 NEHotspotConfiguration 申请加入车机 Wi-Fi（系统弹确认），
+// 失败引导去系统设置手动连；iOS 无 Wi-Fi Direct，这是苹果的路。
+// 第3步 UDP MTH1 测试连通；红色刷当前主题真刷入；已刷入管理
+// LIST/SELECT/DELETE。只刷主题，不刷固件。
 
 struct ConnectView: View {
     @ObservedObject var store: ThemeStore
+    @StateObject private var ble = VehicleBle()
 
     @State private var showHelp = false
     @State private var confirmClear = false
     @State private var confirmFlash = false
-    @State private var showLimit = false
-    @State private var limitMessage = ""
+    @State private var showSuccess = false
     @State private var open1 = true
     @State private var open2 = true
     @State private var open3 = true
     @State private var logShown = false
+    @State private var wifiJoined = false
+    @State private var linked = false
+    @State private var flashPct = -1
+    @State private var flashMsg = ""
+    @State private var working = false
+    @State private var slotList: SlotList?
+    @State private var deleteSlot: SlotInfo?
     @AppStorage("vehicleIP") private var ipText = "192.168.1.1"
 
     var body: some View {
@@ -26,63 +34,38 @@ struct ConnectView: View {
         ScrollView {
             VStack(spacing: 0) {
                 PageTitle(pal: pal, title: "连接车辆", sub: "手动分步 · 只刷主题，不刷固件") {
-                    Button {
-                        showHelp = true
-                    } label: {
-                        Text("!")
-                            .font(.system(size: 18, weight: .heavy))
-                            .foregroundColor(pal.gold)
-                            .frame(width: 36, height: 36)
+                    Button { showHelp = true } label: {
+                        Text("!").font(.system(size: 18, weight: .heavy))
+                            .foregroundColor(pal.gold).frame(width: 36, height: 36)
                             .glass(pal, radius: 18)
-                    }
-                    .buttonStyle(.plain)
+                    }.buttonStyle(.plain)
                 }
 
-                // 苹果版说明
-                AppCard(pal: pal, opaque: true) {
-                    Text("苹果版说明")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(pal.txt)
-                    Spacer().frame(height: 6)
-                    Text("受 iOS 系统限制，苹果版不能做蓝牙配对（拿不到车辆配对密钥通道），也不能做 Wi-Fi Direct 直连车机，所以连接车辆、刷主题到仪表、已刷入槽位管理都请用安卓版完成。苹果版可以逛主题广场、预览、保存主题和导出演示。本页保留完整流程供查看，点下面按钮会如实提示。")
-                        .font(.system(size: 13))
-                        .foregroundColor(pal.sub)
-                        .lineSpacing(4)
-                }
-
-                // 步骤指示（iOS 无法推进，始终停在第 1 步）
                 HStack(spacing: 0) {
-                    stepDot(pal: pal, n: 1, label: "蓝牙配对", current: true, done: false)
-                    stepLine(pal: pal, done: false)
-                    stepDot(pal: pal, n: 2, label: "Wi-Fi直连", current: false, done: false)
-                    stepLine(pal: pal, done: false)
-                    stepDot(pal: pal, n: 3, label: "测试连通", current: false, done: false)
+                    stepDot(pal: pal, n: 1, label: "蓝牙配对", current: !ble.authed, done: ble.authed)
+                    stepLine(pal: pal, done: ble.authed)
+                    stepDot(pal: pal, n: 2, label: "连车机Wi-Fi", current: ble.authed && !wifiJoined, done: wifiJoined)
+                    stepLine(pal: pal, done: wifiJoined)
+                    stepDot(pal: pal, n: 3, label: "测试连通", current: wifiJoined && !linked, done: linked)
                 }
-                .padding(.horizontal, 18)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 18).padding(.vertical, 8)
 
-                // 上次的车
-                AppCard(pal: pal) {
-                    Text("上次的车")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(pal.txt)
-                    Spacer().frame(height: 4)
-                    Text("苹果版还没连过车（也不能连），配对记录在安卓版上")
-                        .font(.system(size: 13))
-                        .foregroundColor(pal.sub)
-                    Spacer().frame(height: 8)
-                    BigButton(pal: pal, title: "一键重连", bg: pal.acc,
-                              fg: pal.light ? Color.white : Color.black) {
-                        limit("一键重连", "苹果版不能蓝牙配对车辆，一键重连请用安卓版（配对密钥保存在安卓手机本机）。")
+                if !ble.lastVehicleName.isEmpty {
+                    AppCard(pal: pal) {
+                        Text("上次的车").font(.system(size: 16, weight: .bold)).foregroundColor(pal.txt)
+                        Spacer().frame(height: 4)
+                        Text(ble.lastVehicleName).font(.system(size: 13)).foregroundColor(pal.sub)
+                        Spacer().frame(height: 8)
+                        BigButton(pal: pal, title: ble.busy ? "连接中…" : "一键重连", bg: pal.acc,
+                                  fg: pal.light ? Color.white : Color.black, enabled: !ble.busy) {
+                            ble.reconnectLast()
+                        }
                     }
                 }
 
-                // 状态行
                 HStack {
-                    Text(store.connectStatus)
-                        .font(.system(size: 14))
-                        .foregroundColor(pal.light ? pal.txt : Color(hex: 0xE8F4FF))
-                        .lineSpacing(4)
+                    Text(store.connectStatus).font(.system(size: 14))
+                        .foregroundColor(pal.light ? pal.txt : Color(hex: 0xE8F4FF)).lineSpacing(4)
                     Spacer()
                 }
                 .padding(.horizontal, 14).padding(.vertical, 11)
@@ -91,129 +74,196 @@ struct ConnectView: View {
 
                 // 第 1 步
                 AppCard(pal: pal) {
-                    stepHead(pal: pal, title: "1. 蓝牙连接与配对", open: open1) { open1.toggle() }
+                    stepHead(pal: pal, title: "1. 蓝牙连接与配对", open: open1, done: ble.authed) { open1.toggle() }
                     if open1 {
                         Spacer().frame(height: 8)
                         HStack(spacing: 8) {
-                            BigButton(pal: pal, title: "扫描车辆", bg: pal.acc,
-                                      fg: pal.light ? Color.white : Color.black) {
-                                store.connectStatus = "苹果版不能扫描配对车辆，请用安卓版从第1步蓝牙配对开始"
-                                store.appendConnectLog("扫描车辆：iOS 限制，未执行")
-                                limit("扫描车辆", "iOS 拿不到车辆配对密钥通道，蓝牙扫描配对请用安卓版：仪表开机、车辆静止，手机靠近车把，选你的车，首次配对按车把绿色键确认。")
+                            BigButton(pal: pal, title: ble.scanning ? "扫描中…" : "扫描车辆", bg: pal.acc,
+                                      fg: pal.light ? Color.white : Color.black, enabled: !ble.busy) {
+                                ble.scan()
                             }
                             BigButton(pal: pal, title: "清除配对密钥", bg: pal.card2, fg: pal.txt) {
                                 confirmClear = true
                             }
                         }
-                        Spacer().frame(height: 8)
-                        Text("默认优先显示九号车辆，车名多是序列号样式，认准信号最强的（安卓版扫描时）")
-                            .font(.system(size: 13))
-                            .foregroundColor(pal.sub)
+                        if !ble.devices.isEmpty {
+                            Spacer().frame(height: 8)
+                            ForEach(ble.devices.prefix(12)) { d in
+                                Button { ble.connect(device: d) } label: {
+                                    HStack {
+                                        Text(d.name.isEmpty ? "（无名设备）" : d.name)
+                                            .font(.system(size: 15, weight: d.ninebot ? .bold : .regular))
+                                            .foregroundColor(pal.txt).lineLimit(1)
+                                        if d.ninebot {
+                                            Text("九号车辆").font(.system(size: 11, weight: .bold))
+                                                .foregroundColor(.white)
+                                                .padding(.horizontal, 7).padding(.vertical, 2)
+                                                .background(Capsule().fill(pal.green))
+                                        }
+                                        Spacer()
+                                        Text("\(d.rssi) dBm").font(.system(size: 12)).foregroundColor(pal.sub)
+                                    }
+                                    .padding(.horizontal, 12).padding(.vertical, 10)
+                                    .glass(pal, radius: 12)
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(ble.busy)
+                                .padding(.vertical, 3)
+                            }
+                        }
+                        Spacer().frame(height: 6)
+                        Text("优先显示九号车辆，车名多是序列号样式，认准信号最强的。首次配对仪表弹确认时按车把绿色键（60秒内）。")
+                            .font(.system(size: 13)).foregroundColor(pal.sub).lineSpacing(4)
                     }
                 }
 
                 // 第 2 步
                 AppCard(pal: pal) {
-                    stepHead(pal: pal, title: "2. Wi-Fi Direct 直连车机", open: open2) { open2.toggle() }
+                    stepHead(pal: pal, title: "2. 连接车机 Wi-Fi", open: open2, done: wifiJoined) { open2.toggle() }
                     if open2 {
                         Spacer().frame(height: 8)
-                        BigButton(pal: pal, title: "搜索车机 Wi-Fi", bg: pal.acc,
-                                  fg: pal.light ? Color.white : Color.black) {
-                            store.connectStatus = "苹果版不能 Wi-Fi Direct 直连车机，请用安卓版"
-                            store.appendConnectLog("搜索车机 Wi-Fi：iOS 限制，未执行")
-                            limit("搜索车机 Wi-Fi", "iOS 不开放 Wi-Fi Direct 直连车机。安卓版认证成功会自动读车机 Wi-Fi 并直连；搜不到时划掉九号 App 后台、打开定位、仪表重启再试。")
+                        if !ble.ssid.isEmpty {
+                            Text("车机Wi-Fi：\(ble.ssid)").font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(pal.txt)
+                            Spacer().frame(height: 8)
                         }
+                        BigButton(pal: pal, title: "加入车机 Wi-Fi", bg: pal.acc,
+                                  fg: pal.light ? Color.white : Color.black, enabled: !ble.ssid.isEmpty) {
+                            joinWifi()
+                        }
+                        Spacer().frame(height: 8)
+                        BigButton(pal: pal, title: "去系统设置手动连", bg: pal.card2, fg: pal.txt) {
+                            VehicleWifi.openWifiSettings()
+                        }
+                        Spacer().frame(height: 6)
+                        Text(ble.ssid.isEmpty
+                             ? "先完成第1步蓝牙认证，认证成功会自动读出车机Wi-Fi名称和密码（同时唤醒车机Wi-Fi）。"
+                             : "点「加入」后系统会弹确认，点加入即可。没弹或失败就去系统设置→无线局域网手动连上面这个名称，连上回这里做第3步。")
+                            .font(.system(size: 13)).foregroundColor(pal.sub).lineSpacing(4)
                     }
                 }
 
                 // 第 3 步
                 AppCard(pal: pal) {
-                    stepHead(pal: pal, title: "3. 测试连通", open: open3) { open3.toggle() }
+                    stepHead(pal: pal, title: "3. 测试连通", open: open3, done: linked) { open3.toggle() }
                     if open3 {
                         Spacer().frame(height: 8)
                         HStack(spacing: 8) {
-                            Text("车机IP")
-                                .font(.system(size: 14))
-                                .foregroundColor(pal.sub)
+                            Text("车机IP").font(.system(size: 14)).foregroundColor(pal.sub)
                             TextField("如 192.168.1.1", text: $ipText)
-                                .font(.system(size: 15))
-                                .foregroundColor(pal.txt)
-                                .keyboardType(.decimalPad)
-                                .autocapitalization(.none)
+                                .font(.system(size: 15)).foregroundColor(pal.txt)
+                                .keyboardType(.decimalPad).autocapitalization(.none)
                                 .disableAutocorrection(true)
                         }
                         .padding(.horizontal, 14).padding(.vertical, 11)
                         .glass(pal, radius: 12)
-
                         if !store.pendingFlashName.isEmpty {
-                            Text("待刷主题：「\(store.pendingFlashName)」，连通后点刷当前主题（安卓版）")
-                                .font(.system(size: 13))
-                                .foregroundColor(pal.sub)
-                                .padding(.vertical, 6)
+                            Text("待刷主题：「\(store.pendingFlashName)」，连通后点下面红色「刷当前主题」")
+                                .font(.system(size: 13)).foregroundColor(pal.sub).padding(.vertical, 6)
                         }
                         Spacer().frame(height: 8)
-                        BigButton(pal: pal, title: "测试连通", bg: pal.acc,
-                                  fg: pal.light ? Color.white : Color.black) {
-                            store.connectStatus = "苹果版未直连车机，无法测试连通，请用安卓版"
-                            store.appendConnectLog("测试连通 \(ipText)：iOS 未直连，未执行")
-                            limit("测试连通", "苹果版没有直连车机，测不了连通。安卓版连上后在这里填车机 IP（如 192.168.1.1）点测试连通。")
+                        BigButton(pal: pal, title: working ? "处理中…" : "测试连通", bg: pal.acc,
+                                  fg: pal.light ? Color.white : Color.black, enabled: !working) {
+                            testLink()
                         }
                     }
                 }
 
-                // 红色刷当前主题格子（单独一格，同安卓）
+                // 红色刷当前主题
                 Button {
-                    if store.currentData == nil && store.pendingFlashName.isEmpty {
+                    if store.currentData == nil {
                         store.toast("先在主页选择或预览一个主题，或在主题详情里点「刷入仪表」")
+                    } else if !linked {
+                        store.toast("先完成上面三步连通车机，再刷")
                     } else {
                         confirmFlash = true
                     }
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("刷当前主题")
-                            .font(.system(size: 17, weight: .heavy))
-                            .foregroundColor(.white)
-                        Text(flashSubtitle)
-                            .font(.system(size: 12))
-                            .foregroundColor(Color.white.opacity(0.88))
-                            .lineLimit(1)
+                        Text("刷当前主题").font(.system(size: 17, weight: .heavy)).foregroundColor(.white)
+                        Text(flashSubtitle).font(.system(size: 12))
+                            .foregroundColor(Color.white.opacity(0.88)).lineLimit(1)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 14).padding(.vertical, 10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(LinearGradient(
-                                colors: [Color(hex: 0xFF6B5E), Color(hex: 0xE53935), Color(hex: 0xB71C1C)],
-                                startPoint: .top, endPoint: .bottom))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .strokeBorder(LinearGradient(
-                                colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
-                                startPoint: .top, endPoint: .bottom), lineWidth: 1)
-                    )
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(LinearGradient(colors: [Color(hex: 0xFF6B5E), Color(hex: 0xE53935), Color(hex: 0xB71C1C)],
+                                             startPoint: .top, endPoint: .bottom)))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.65), Color.white.opacity(0.10)],
+                                                     startPoint: .top, endPoint: .bottom), lineWidth: 1))
                     .shadow(color: Color(hex: 0xE53935).opacity(0.35), radius: 10, x: 0, y: 5)
                 }
                 .buttonStyle(PressScaleStyle())
                 .padding(.horizontal, 14).padding(.vertical, 4)
 
+                if flashPct >= 0 {
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack {
+                            Text(flashMsg).font(.system(size: 13, weight: .semibold)).foregroundColor(pal.txt)
+                            Spacer()
+                            Text("\(flashPct)%").font(.system(size: 13)).foregroundColor(pal.sub)
+                        }
+                        GeometryReader { geo in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(pal.card2).frame(height: 8)
+                                Capsule().fill(pal.green)
+                                    .frame(width: geo.size.width * CGFloat(flashPct) / 100, height: 8)
+                            }
+                        }.frame(height: 8)
+                    }
+                    .padding(.horizontal, 18).padding(.vertical, 6)
+                }
+
+                // 已刷入管理
+                if let list = slotList {
+                    AppCard(pal: pal) {
+                        HStack {
+                            Text("车机已装主题").font(.system(size: 16, weight: .bold)).foregroundColor(pal.txt)
+                            Spacer()
+                            Button("刷新") { refreshSlots(manual: true) }
+                                .font(.system(size: 14)).foregroundColor(pal.acc)
+                        }
+                        Spacer().frame(height: 6)
+                        ForEach(list.slots.filter { $0.used }) { s in
+                            HStack(spacing: 8) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(s.title.isEmpty ? s.slug : s.title)
+                                        .font(.system(size: 15, weight: .semibold)).foregroundColor(pal.txt).lineLimit(1)
+                                    Text("槽位\(s.slot) · \(s.size / 1024) KB\(list.active == s.slot ? " · 使用中" : "")")
+                                        .font(.system(size: 12)).foregroundColor(pal.sub)
+                                }
+                                Spacer()
+                                if list.active != s.slot {
+                                    Button("启用") { slotOp(op: 32, slot: s) }
+                                        .font(.system(size: 14, weight: .bold)).foregroundColor(pal.acc)
+                                }
+                                Button("删除") { deleteSlot = s }
+                                    .font(.system(size: 14)).foregroundColor(pal.red)
+                            }
+                            .padding(.vertical, 7)
+                        }
+                        if list.slots.allSatisfy({ !$0.used }) {
+                            Text("车机里还没有刷入的主题").font(.system(size: 13)).foregroundColor(pal.sub)
+                        }
+                        Spacer().frame(height: 6)
+                        BigButton(pal: pal, title: "切回内置默认主题", bg: pal.card2, fg: pal.txt, enabled: !working) {
+                            slotOp(op: 32, slot: SlotInfo(slot: 255, used: true, verified: false, size: 0, crc: 0, slug: "", title: "内置"))
+                        }
+                    }
+                }
+
                 // 日志
                 HStack {
                     Button(logShown ? "收起详情 ▴" : "查看详情 ▾") {
                         withAnimation(.easeInOut(duration: 0.2)) { logShown.toggle() }
-                    }
-                    .font(.system(size: 14))
-                    .foregroundColor(pal.acc)
+                    }.font(.system(size: 14)).foregroundColor(pal.acc)
                     Spacer()
                     if !store.connectLog.isEmpty {
-                        Button("清除日志") {
-                            store.clearConnectLog()
-                            store.toast("日志已清除")
-                        }
-                        .font(.system(size: 14))
-                        .foregroundColor(pal.red)
-                        .padding(.horizontal, 12).padding(.vertical, 6)
-                        .glass(pal, radius: 10)
+                        Button("清除日志") { store.clearConnectLog(); store.toast("日志已清除") }
+                            .font(.system(size: 14)).foregroundColor(pal.red)
+                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .glass(pal, radius: 10)
                     }
                 }
                 .padding(.horizontal, 18).padding(.vertical, 10)
@@ -221,105 +271,197 @@ struct ConnectView: View {
                 if logShown {
                     HStack {
                         Text(store.connectLog.isEmpty ? "（暂无日志）" : store.connectLog)
-                            .font(.system(size: 12))
-                            .foregroundColor(pal.sub)
-                            .lineSpacing(4)
-                            .textSelection(.enabled)
+                            .font(.system(size: 12)).foregroundColor(pal.sub)
+                            .lineSpacing(4).textSelection(.enabled)
                         Spacer()
-                    }
-                    .padding(.horizontal, 18)
-                    .padding(.bottom, 16)
+                    }.padding(.horizontal, 18).padding(.bottom, 16)
                 }
-
                 Spacer().frame(height: 96)
             }
         }
+        .onAppear { wireBle() }
         .alert("连接说明", isPresented: $showHelp) {
             Button("知道了", role: .cancel) {}
         } message: {
-            Text("第一次连接（安卓版）：仪表开机、车辆静止，手机靠近车把。点扫描后选你的车；首次配对仪表弹出确认时，按一下车把绿色键确认（60秒内），密钥保存在本机，下次自动登录。认证成功会自动读车机 Wi-Fi 并直连。车名多是序列号样式，认准信号最强的。\n连上后若第2步搜不到车机 Wi-Fi：划掉九号 App 后台、打开手机定位开关、仪表重启再试；也可以手填 IP 到第3步。以前连过的车可直接点「一键重连」。\n苹果版受 iOS 限制不能连接刷入，请用安卓版。只刷主题，不刷固件。")
+            Text("第一次连接：仪表开机、车辆静止，手机靠近车把。第1步扫描选你的车，首次配对仪表弹确认时按一下车把绿色键（60秒内），密钥保存在本机，下次自动登录。认证成功自动读出车机Wi-Fi，第2步点加入（系统弹确认点加入），第3步测试连通后点红色「刷当前主题」。\n搜不到车：划掉九号App后台、仪表重启再试。只刷主题，不刷固件。")
         }
         .alert("清除配对密钥", isPresented: $confirmClear) {
             Button("取消", role: .cancel) {}
-            Button("确定") {
-                store.appendConnectLog("清除配对密钥：苹果版无配对密钥，未执行")
-                limit("清除配对密钥", "苹果版没有保存车辆配对密钥，无需清除。安卓版清除后下次连接要重新临时配对（按绿键确认）。")
-            }
-        } message: {
-            Text("清除本机保存的配对密钥？下次连接要重新临时配对（按绿键确认）。")
-        }
+            Button("确定") { ble.clearPairing() }
+        } message: { Text("清除本机保存的配对密钥？下次连接要重新临时配对（按绿键确认）。") }
         .alert("刷入主题", isPresented: $confirmFlash) {
             Button("取消", role: .cancel) {}
-            Button("确定") {
-                let name = store.pendingFlashName.isEmpty ? store.currentName : store.pendingFlashName
-                store.connectStatus = "主题「\(name)」已就绪，苹果版不能刷入，请用安卓版连接车辆后点红色「刷当前主题」"
-                store.appendConnectLog("刷当前主题「\(name)」：iOS 限制，未刷入")
-                limit("苹果版不能刷入仪表", "主题「\(name)」已就绪。受 iOS 蓝牙配对与 Wi-Fi Direct 限制，刷入请用安卓版：连接车辆后在主题详情点「刷入仪表」，或在连接页点红色「刷当前主题」。车辆保持静止、仪表供电。也可以先在主页「保存主题」把文件存下来。")
-            }
+            Button("确定") { flash() }
         } message: {
             Text("刷入主题「\(store.pendingFlashName.isEmpty ? store.currentName : store.pendingFlashName)」？车辆保持静止、仪表供电。")
         }
-        .alert("iOS 限制", isPresented: $showLimit) {
-            Button("知道了", role: .cancel) {}
-        } message: {
-            Text(limitMessage)
-        }
+        .alert("🎉 恭喜刷入成功", isPresented: $showSuccess) {
+            Button("好的", role: .cancel) {}
+        } message: { Text("主题已刷入并启用，看仪表是否切换。已断开与车机的连接。") }
+        .alert("删除主题", isPresented: Binding(get: { deleteSlot != nil }, set: { if !$0 { deleteSlot = nil } })) {
+            Button("取消", role: .cancel) { deleteSlot = nil }
+            Button("删除", role: .destructive) {
+                if let s = deleteSlot { slotOp(op: 33, slot: s) }
+                deleteSlot = nil
+            }
+        } message: { Text("删除槽位\(deleteSlot?.slot ?? 0)的主题「\(deleteSlot?.title ?? "")」？") }
     }
 
     private var flashSubtitle: String {
-        if !store.pendingFlashName.isEmpty {
-            return "待刷：「\(store.pendingFlashName)」 · 苹果版不能刷入，请用安卓版"
-        }
-        if !store.currentName.isEmpty {
-            return "当前：「\(store.currentName)」 · 苹果版不能刷入，请用安卓版"
-        }
-        return "先在主题商店选一个主题点「刷入仪表」"
+        let name = store.pendingFlashName.isEmpty ? store.currentName : store.pendingFlashName
+        if name.isEmpty { return "先在主题商店选一个主题点「刷入仪表」" }
+        return linked ? "待刷：「\(name)」 · 已连通，点这里刷入" : "待刷：「\(name)」 · 先连通车机"
     }
 
-    private func limit(_ title: String, _ message: String) {
-        limitMessage = message
-        showLimit = true
-        _ = title
+    private func wireBle() {
+        ble.onEvent = { [weak store] msg in store?.appendConnectLog(msg) }
+        ble.onStatus = { [weak store] msg in store?.connectStatus = msg }
+        ble.onAuthed = { [weak self] ssid, _, ip in
+            guard let self = self else { return }
+            self.ipText = ip
+            if !ssid.isEmpty { self.joinWifi() }
+        }
+    }
+    private func joinWifi() {
+        store.connectStatus = "正在加入车机Wi-Fi「\(ble.ssid)」…"
+        VehicleWifi.join(ssid: ble.ssid, pass: ble.wifiPass) { ok, msg in
+            DispatchQueue.main.async {
+                self.wifiJoined = ok
+                self.store.connectStatus = msg
+                self.store.appendConnectLog(msg)
+                if ok { self.testLink() }
+            }
+        }
+    }
+    private func makeClient() -> Mth1 {
+        let c = Mth1(ip: ipText.trimmingCharacters(in: .whitespaces))
+        c.onEvent = { [weak store] msg in
+            DispatchQueue.main.async { store?.appendConnectLog(msg) }
+        }
+        c.onProgress = { pct, msg in
+            DispatchQueue.main.async { self.flashPct = pct; self.flashMsg = msg }
+        }
+        return c
+    }
+    private func testLink() {
+        let ip = ipText.trimmingCharacters(in: .whitespaces)
+        guard ip.range(of: "^\\d{1,3}(\\.\\d{1,3}){3}$", options: .regularExpression) != nil else {
+            store.connectStatus = "IP格式不对：填车机IP，如 192.168.1.1"; return
+        }
+        working = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let c = makeClient()
+            let ok = c.hello()
+            DispatchQueue.main.async {
+                working = false
+                linked = ok
+                wifiJoined = wifiJoined || ok
+                store.connectStatus = ok ? "连通成功：车机主题服务有响应，可以刷主题了"
+                    : "无响应：确认已连上车机Wi-Fi（系统设置里看）、固件是mios-tft、IP正确"
+                store.appendConnectLog(store.connectStatus)
+            }
+            if ok { refreshSlots(manual: false) }
+            c.closeAll()
+        }
+    }
+    private func flash() {
+        guard let data = store.currentData else { return }
+        if let bad = Mth1.validateTheme(data) {
+            store.connectStatus = "主题文件校验不过：\(bad)"; return
+        }
+        working = true; flashPct = 0; flashMsg = "准备刷入…"
+        let name = store.pendingFlashName.isEmpty ? store.currentName : store.pendingFlashName
+        DispatchQueue.global(qos: .userInitiated).async {
+            let c = makeClient()
+            do {
+                guard c.hello() else { throw LinkError.msg("车机16869无响应：确认已连车机Wi-Fi、IP正确") }
+                try c.upload(data)
+                ble.disconnect()
+                DispatchQueue.main.async {
+                    working = false; flashPct = -1; linked = false; wifiJoined = false
+                    store.connectStatus = "主题刷入完成：已上传并启用「\(name)」，已断开连接，请看仪表是否切换"
+                    store.appendConnectLog(store.connectStatus)
+                    showSuccess = true
+                }
+            } catch {
+                c.abort()
+                DispatchQueue.main.async {
+                    working = false; flashPct = -1
+                    store.connectStatus = "刷主题失败：\(error.localizedDescription)。可切回内置主题恢复"
+                    store.appendConnectLog(store.connectStatus)
+                }
+            }
+        }
+    }
+    private func refreshSlots(manual: Bool) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let c = makeClient()
+            do {
+                guard c.hello() else { throw LinkError.msg("没连上车机") }
+                let list = try c.slotList()
+                DispatchQueue.main.async { slotList = list }
+            } catch {
+                if manual {
+                    DispatchQueue.main.async {
+                        store.connectStatus = "刷新没成：\(error.localizedDescription)"
+                        store.appendConnectLog(store.connectStatus)
+                    }
+                }
+            }
+            c.closeAll()
+        }
+    }
+    private func slotOp(op: Int, slot: SlotInfo) {
+        working = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let c = makeClient()
+            do {
+                guard c.hello() else { throw LinkError.msg("没连上车机：确认已连车机Wi-Fi") }
+                try c.slotOp(op: op, slot: slot.slot, expectedCrc: slot.crc)
+                let list = try c.slotList()
+                DispatchQueue.main.async {
+                    working = false; slotList = list
+                    store.connectStatus = op == 33 ? "已删除槽位\(slot.slot)的主题" : "已切换主题，看仪表"
+                    store.appendConnectLog(store.connectStatus)
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    working = false
+                    store.connectStatus = "操作失败：\(error.localizedDescription)"
+                    store.appendConnectLog(store.connectStatus)
+                }
+            }
+            c.closeAll()
+        }
     }
 
     private func stepDot(pal: Palette, n: Int, label: String, current: Bool, done: Bool) -> some View {
         VStack(spacing: 4) {
             ZStack {
-                Circle()
-                    .fill(done ? pal.green : (current ? Palette.goldMain : pal.card2))
+                Circle().fill(done ? pal.green : (current ? Palette.goldMain : pal.card2))
                     .frame(width: 30, height: 30)
-                Text(done ? "✓" : "\(n)")
-                    .font(.system(size: 14, weight: .bold))
+                Text(done ? "✓" : "\(n)").font(.system(size: 14, weight: .bold))
                     .foregroundColor(done || current ? Color.black : pal.sub)
             }
-            Text(label)
-                .font(.system(size: 11, weight: current ? .bold : .regular))
+            Text(label).font(.system(size: 11, weight: current ? .bold : .regular))
                 .foregroundColor(current ? (pal.pure ? pal.acc : Palette.goldLight) : pal.sub)
         }
     }
-
     private func stepLine(pal: Palette, done: Bool) -> some View {
-        Rectangle()
-            .fill(done ? pal.green : pal.card2)
-            .frame(height: 3)
-            .padding(.horizontal, 6)
-            .padding(.bottom, 18)
+        Rectangle().fill(done ? pal.green : pal.card2).frame(height: 3)
+            .padding(.horizontal, 6).padding(.bottom, 18)
     }
-
-    private func stepHead(pal: Palette, title: String, open: Bool,
+    private func stepHead(pal: Palette, title: String, open: Bool, done: Bool = false,
                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Text(title)
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundColor(pal.txt)
+                Text(title).font(.system(size: 17, weight: .bold)).foregroundColor(pal.txt)
+                if done {
+                    Text("✓ 已完成").font(.system(size: 13, weight: .bold)).foregroundColor(pal.green)
+                }
                 Spacer()
-                Text(open ? "▴" : "▾")
-                    .font(.system(size: 16))
-                    .foregroundColor(pal.sub)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
+                Text(open ? "▴" : "▾").font(.system(size: 16)).foregroundColor(pal.sub)
+            }.contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 }

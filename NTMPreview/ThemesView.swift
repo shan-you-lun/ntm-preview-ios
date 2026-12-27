@@ -186,10 +186,11 @@ struct ThemesView: View {
         } message: {
             Text("苹果版不含后台令牌，不能直达广场上传（这是为了不把令牌放进苹果包里）。上传主题、在线反馈直达后台请用安卓版；苹果版可以逛广场、预览和保存主题。")
         }
-        .alert("已刷入管理请用安卓版", isPresented: $showSlotLimit) {
+        .alert("已刷入管理在连接页", isPresented: $showSlotLimit) {
+            Button("去连接页") { store.goPage(2) }
             Button("知道了", role: .cancel) {}
         } message: {
-            Text("受 iOS 蓝牙与 Wi-Fi 直连限制，苹果版不能连接车辆，查看/启用/删除已刷入主题请用安卓版。")
+            Text("连接车辆并测试连通后，连接页下方会列出车机已装主题，可启用/删除/切回内置。")
         }
         .alert("移除下载记录", isPresented: Binding(
             get: { removeTarget != nil },
@@ -427,7 +428,7 @@ struct ThemesView: View {
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(pal.txt)
                 Spacer().frame(height: 8)
-                Text("受 iOS 蓝牙与 Wi-Fi 直连限制，苹果版不能连接车辆查看已刷入主题；启用/删除槽位请用安卓版。")
+                Text("去连接页连通车机后，下方列出已装主题，可启用/删除。")
                     .font(.system(size: 13))
                     .foregroundColor(pal.sub)
                     .lineSpacing(4)
@@ -588,8 +589,8 @@ struct ThemeDetailView: View {
                             fetch { data in
                                 if store.load(data: data, file: theme.file, name: theme.name, boot: false) {
                                     store.setPendingFlash(name: theme.name, file: theme.file)
-                                    store.connectStatus = "主题「\(theme.name)」已就绪。苹果版受 iOS 限制不能刷入，请用安卓版连接车辆刷入，或先保存主题文件。"
-                                    store.appendConnectLog("待刷主题「\(theme.name)」已载入（iOS 不能刷入）")
+                                    store.connectStatus = "主题「\(theme.name)」已就绪。去连接页完成蓝牙配对、连车机Wi-Fi、测试连通后点红色「刷当前主题」。"
+                                    store.appendConnectLog("待刷主题「\(theme.name)」已载入")
                                     showFlashLimit = true
                                 }
                             }
@@ -611,7 +612,7 @@ struct ThemeDetailView: View {
                     }
                     .padding(.top, 16)
 
-                    Text("苹果版使用次数只读展示，不回写；保存/刷入计数以安卓版为准。刷入仪表受 iOS 蓝牙与 Wi-Fi 直连限制，请用安卓版。")
+                    Text("苹果版使用次数只读展示，不回写；保存/刷入计数以安卓版为准。")
                         .font(.system(size: 12))
                         .foregroundColor(pal.sub)
                         .lineSpacing(4)
@@ -650,14 +651,14 @@ struct ThemeDetailView: View {
                 }
             }
         }
-        .alert("苹果版不能刷入仪表", isPresented: $showFlashLimit) {
+        .alert("去连接页刷入", isPresented: $showFlashLimit) {
             Button("知道了") {
                 store.detailTheme = nil
                 dismiss()
                 store.goPage(2)
             }
         } message: {
-            Text("主题已载入并记为待刷。受 iOS 蓝牙配对与 Wi-Fi Direct 限制，连接车辆刷主题请用安卓版；也可以在主页「保存主题」把文件存下来再传过去。")
+            Text("主题已载入并记为待刷。去连接页：第1步蓝牙配对（首次按绿键），第2步加入车机Wi-Fi，第3步测试连通，然后点红色「刷当前主题」。")
         }
     }
 
