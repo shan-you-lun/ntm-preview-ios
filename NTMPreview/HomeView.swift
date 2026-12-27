@@ -17,8 +17,10 @@ struct StageCanvas: View {
                                      with: .color(Color(hex: 0x05070C)))
                         return
                     }
-                    ThemeRender.draw(vm: vm, in: context.cgContext, size: size,
-                                     time: store.renderTime)
+                    context.withCGContext { cg in
+                        ThemeRender.draw(vm: vm, in: cg, size: size,
+                                         time: store.renderTime)
+                    }
                     // 实时帧率估算：绘制阶段只算普通变量，不发布状态
                     store.noteRenderLoad()
                 }

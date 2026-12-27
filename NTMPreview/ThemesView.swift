@@ -16,18 +16,7 @@ struct LiveThumbView: View {
         ZStack {
             Color(hex: 0x0D1626)
             if let vm = vm {
-                TimelineView(.animation(minimumInterval: nil, paused: !active)) { timeline in
-                    Canvas { context, size in
-                        let t = timeline.date.timeIntervalSinceReferenceDate
-                        let st = vm.state
-                        st.speed = 42 + 26 * sin(t * 0.55)
-                        st.speedF = st.speed
-                        st.power = 2400 + 1500 * sin(t * 0.55 + 0.4)
-                        st.powerF = st.power
-                        ThemeRender.draw(vm: vm, in: context.cgContext, size: size,
-                                         time: CACurrentMediaTime() - startTime + 4.0)
-                    }
-                }
+                liveCanvas(vm: vm)
             } else if let img = plaza.thumb(for: theme) {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
@@ -51,6 +40,24 @@ struct LiveThumbView: View {
                 ThemeRender.configureCruiseState(newVm.state)
                 startTime = CACurrentMediaTime()
                 vm = newVm
+            }
+        }
+    }
+
+    // 独立函数显式标注 some View，避免 TimelineView 的 Content 泛型推断失败
+    private func liveCanvas(vm: NtmVm) -> some View {
+        TimelineView(.animation(minimumInterval: nil, paused: !active)) { timeline in
+            Canvas { context, size in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let st = vm.state
+                st.speed = 42 + 26 * sin(t * 0.55)
+                st.speedF = st.speed
+                st.power = 2400 + 1500 * sin(t * 0.55 + 0.4)
+                st.powerF = st.power
+                context.withCGContext { cg in
+                    ThemeRender.draw(vm: vm, in: cg, size: size,
+                                     time: CACurrentMediaTime() - startTime + 4.0)
+                }
             }
         }
     }
