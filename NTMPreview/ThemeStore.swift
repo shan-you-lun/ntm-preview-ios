@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import QuartzCore
 import AVFoundation
 import UniformTypeIdentifiers
 
@@ -557,6 +558,8 @@ final class ThemeStore: NSObject, ObservableObject {
         appendCrash(tag: "启动", msg: "智联表显 v\(appVersion) 苹果版（原生）")
         restoreInitialTheme()
         let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        // 全局 ProMotion 120Hz：不锁软件帧率（配合 Info.plist CADisableMinimumFrameDurationOnPhone）
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
         link.add(to: .main, forMode: .common)
         displayLink = link
     }

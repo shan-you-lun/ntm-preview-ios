@@ -47,7 +47,7 @@ struct LiveThumbView: View {
 
     // 独立函数显式标注 some View，避免 TimelineView 的 Content 泛型推断失败
     private func liveCanvas(vm: NtmVm) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !active)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 120.0, paused: !active)) { timeline in
             Canvas(opaque: true) { context, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 let st = vm.state

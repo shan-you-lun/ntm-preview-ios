@@ -513,7 +513,7 @@ struct ConnectView: View {
     /// 连接步骤线 = 动态进度条：当前步骤持续流动，完成变绿；
     /// 最后一步完成时两条线与三个圆点全部变绿（同安卓 StepLine）。
     private func stepLine(pal: Palette, done: Bool) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: done)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 120.0, paused: done)) { timeline in
             GeometryReader { geo in
                 let w = geo.size.width
                 let phase = timeline.date.timeIntervalSinceReferenceDate
@@ -548,7 +548,7 @@ struct ConnectView: View {
     private func stepProgress(pal: Palette, label: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(label).font(.system(size: 13, weight: .bold)).foregroundColor(pal.txt)
-            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 120.0)) { timeline in
                 GeometryReader { geo in
                     let w = geo.size.width
                     let phase = timeline.date.timeIntervalSinceReferenceDate

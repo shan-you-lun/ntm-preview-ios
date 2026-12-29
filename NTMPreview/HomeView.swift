@@ -10,7 +10,7 @@ struct StageCanvas: View {
 
     var body: some View {
         ZStack {
-            TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !active)) { _ in
+            TimelineView(.animation(minimumInterval: 1.0 / 120.0, paused: !active)) { _ in
                 Canvas(opaque: true) { context, size in
                     guard let vm = store.vm else {
                         context.fill(Path(CGRect(origin: .zero, size: size)),
@@ -318,7 +318,7 @@ struct HomeView: View {
     // 油门条：按住拧油门，松开回落；金光流线随速度填充
     private func throttleGrip(pal: Palette) -> some View {
         ZStack {
-            TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: store.page != 0)) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 120.0, paused: store.page != 0)) { timeline in
                 Canvas { context, size in
                     let frac = CGFloat(min(max(Double(store.speedUi) / 120, 0), 1))
                     if frac > 0.01 {
