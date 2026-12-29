@@ -13,7 +13,7 @@ import UIKit
 // 拿车机 Wi-Fi SSID/密码/IP，读 SSID 同时唤醒车机 Wi-Fi）。
 // Wi-Fi：iOS 无 Wi-Fi Direct API，改 NEHotspotConfiguration 申请加入车机
 // 热点（系统弹确认，用户点加入）；无权限/失败则引导去系统设置手动连。
-// 刷主题：连上车机 Wi-Fi 后 UDP MTH1（16869，只刷主题不刷固件）：
+// 刷主题：连上车机 Wi-Fi 后 UDP MTH1（16869，刷主题通道）：
 // HELLO/LIST/BEGIN/DATA/COMMIT/SELECT/DELETE，同安卓协议与重试逻辑。
 
 enum LinkError: Error, LocalizedError {
@@ -643,6 +643,63 @@ final class VehicleBle: NSObject, ObservableObject, CBCentralManagerDelegate, CB
         if b.allSatisfy({ $0 == 0 }) { return nil }
         return (b[0] == 192 && b[1] == 168) ? "\(b[0]).\(b[1]).\(b[2]).\(b[3])" : "\(b[3]).\(b[2]).\(b[1]).\(b[0])"
     }
+
+    // MARK: 固件向导第1步只读检测（同安卓 VehicleLink.probeFirmware）
+    //
+    // TFT版本：TFT板(0x23) reg 0x01 主读，读不到回退 reg 26；2.5.15=0x025F。
+    // DIS板(0x01) reg 26 是 DIS 固件版本（如 0x0D41=13.4.1），只作信息显示，
+    // 绝不参与门控。电量 DIS reg181 百分比。OTA端口 TFT reg243。
+    // 读不到一律 -1，上层普通模式拦截，绝不猜。
+
+    private func readReg(board: UInt8, reg: UInt8, len: UInt8) throws -> Data {
+        let plain = Data([0x5A, 0xA5, 1, 0x3E, board, 1, reg, len])
+        let resp = try bleExchange(
+            initial: false, ignoreMac: false,
+            pred: { $0.count >= 7 && $0[3] == board && $0[4] == 0x3E && $0[5] == 4 && $0[6] == reg },
+            wire: sendEncrypted(plain), timeout: 2.5, stage: "读寄存器")
+        let n = min(Int(resp[2]), resp.count - 7)
+        return n > 0 ? Data(resp[7..<(7 + n)]) : Data()
+    }
+    private func readRegU16(board: UInt8, reg: UInt8) -> Int {
+        guard let v = try? readReg(board: board, reg: reg, len: 2), v.count >= 2 else { return -1 }
+        return Int(v[0]) | (Int(v[1]) << 8)   // 寄存器值小端
+    }
+
+    func probeFirmware(done: @escaping (_ tftVersion: Int, _ battery: Int,
+                                        _ otaPort: Int, _ detail: String) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self = self else { return }
+            guard self.authed else {
+                done(-1, -1, -1, "蓝牙还没认证：先在「刷主题」页完成第1步蓝牙配对")
+                return
+            }
+            var version = -1, battery = -1, port = -1
+            var detail = ""
+            let vTft = self.readRegU16(board: 0x23, reg: 1)
+            if vTft > 0 {
+                version = vTft
+                detail += "TFT版本寄存器=0x\(String(vTft, radix: 16).uppercased()) "
+            } else {
+                let vFb = self.readRegU16(board: 0x23, reg: 26)
+                if vFb > 0 {
+                    version = vFb
+                    detail += "TFT版本寄存器(回退)=0x\(String(vFb, radix: 16).uppercased()) "
+                }
+            }
+            let vDis = self.readRegU16(board: 0x01, reg: 26)
+            if vDis > 0 { detail += "DIS版本=\(FirmwareKit.formatVersion(vDis)) " }
+            let bat = self.readRegU16(board: 0x01, reg: 181)
+            if bat >= 0 && bat <= 100 {
+                battery = bat; detail += "电量寄存器=\(bat)% "
+            } else if bat > 100 {
+                detail += "电量寄存器异常值=\(bat) "
+            }
+            let p = self.readRegU16(board: 0x23, reg: 243)
+            if p > 0 && p < 65536 { port = p; detail += "OTA端口=\(p)" }
+            done(version, battery, port,
+                 detail.trimmingCharacters(in: .whitespaces))
+        }
+    }
 }
 
 // MARK: - 加入车机 Wi-Fi（NEHotspotConfiguration，系统弹确认）
@@ -674,7 +731,7 @@ enum VehicleWifi {
     }
 }
 
-// MARK: - MTH1 主题协议（UDP 16869，只刷主题不刷固件）
+// MARK: - MTH1 主题协议（UDP 16869）
 
 struct SlotInfo: Identifiable {
     var id: Int { slot }

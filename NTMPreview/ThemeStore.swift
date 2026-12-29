@@ -141,7 +141,7 @@ func bundleImage(_ name: String, _ ext: String) -> UIImage? {
 }
 
 var appVersion: String {
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.1"
+    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.2"
 }
 
 struct MyThemeRecord: Codable, Identifiable, Equatable {
@@ -461,6 +461,10 @@ final class ThemeStore: NSObject, ObservableObject {
             if !soundOn { sound.hornStop() }
         }
     }
+    /// 发烧友高级模式：设置里开关，默认关；开启过风险确认后刷固件页才出现本地文件入口
+    @Published var advancedMode: Bool {
+        didSet { prefs.set(advancedMode, forKey: "advancedMode") }
+    }
     @Published var fullOn = false
     @Published var detailTheme: PlazaTheme?
     @Published var showDisclaimer: Bool
@@ -538,6 +542,7 @@ final class ThemeStore: NSObject, ObservableObject {
             }
         }
         soundOn = UserDefaults.standard.object(forKey: "soundOn") as? Bool ?? true
+        advancedMode = UserDefaults.standard.bool(forKey: "advancedMode")
         let agreed = UserDefaults.standard.bool(forKey: "disclaimerV1")
         showDisclaimer = !agreed
         disclaimerFirst = !agreed

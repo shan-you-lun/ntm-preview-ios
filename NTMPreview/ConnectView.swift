@@ -6,11 +6,14 @@ import SwiftUI
 // 第2步 NEHotspotConfiguration 申请加入车机 Wi-Fi（系统弹确认），
 // 失败引导去系统设置手动连；iOS 无 Wi-Fi Direct，这是苹果的路。
 // 第3步 UDP MTH1 测试连通；红色刷当前主题真刷入；已刷入管理
-// LIST/SELECT/DELETE。只刷主题，不刷固件。
+// LIST/SELECT/DELETE。顶部 [刷主题][刷固件] 分段（默认刷主题），
+// 刷固件四步向导见 FirmwareView.swift，与安卓 1.0.2 同步。
 
 struct ConnectView: View {
     @ObservedObject var store: ThemeStore
     @StateObject private var ble = VehicleBle()
+    @StateObject private var fw = FirmwareStore()
+    @State private var seg = 0   // 0 刷主题（默认） 1 刷固件
 
     @State private var showHelp = false
     @State private var confirmClear = false
@@ -34,13 +37,27 @@ struct ConnectView: View {
         let pal = store.pal
         ScrollView {
             VStack(spacing: 0) {
-                PageTitle(pal: pal, title: "连接车辆", sub: "手动分步 · 只刷主题，不刷固件") {
+                PageTitle(pal: pal, title: "连接车辆", sub: "手动分步 · 刷主题 / 刷固件一站式") {
                     Button { showHelp = true } label: {
                         Text("!").font(.system(size: 18, weight: .heavy))
                             .foregroundColor(pal.clean ? pal.acc : pal.gold).frame(width: 36, height: 36)
                             .glass(pal, radius: 18)
                     }.buttonStyle(.plain)
                 }
+
+                HStack(spacing: 8) {
+                    SegButton(pal: pal, title: "刷主题", on: seg == 0) { seg = 0 }
+                    SegButton(pal: pal, title: "刷固件", on: seg == 1) { seg = 1 }
+                }
+                .padding(.horizontal, 14).padding(.vertical, 6)
+
+                if seg == 1 {
+                    FirmwareWizard(store: store, fw: fw, ble: ble,
+                                   ip: ipText.trimmingCharacters(in: .whitespaces)) {
+                        seg = 0
+                    }
+                    .withFirmwareSheets()
+                } else {
 
                 HStack(spacing: 0) {
                     stepDot(pal: pal, n: 1, label: "蓝牙配对", current: !ble.authed, done: ble.authed)
@@ -296,6 +313,7 @@ struct ConnectView: View {
                     }.padding(.horizontal, 18).padding(.bottom, 16)
                 }
                 Spacer().frame(height: 96)
+                }
             }
             .pageWidthCap()
         }
@@ -303,7 +321,7 @@ struct ConnectView: View {
         .alert("连接说明", isPresented: $showHelp) {
             Button("知道了", role: .cancel) {}
         } message: {
-            Text("第一次连接：仪表开机、车辆静止，手机靠近车把。第1步扫描选你的车，首次配对仪表弹确认时按一下车把绿色键（60秒内），密钥保存在本机，下次自动登录。认证成功自动读出车机Wi-Fi，第2步点加入（系统弹确认点加入），第3步测试连通后点红色「刷当前主题」。\n搜不到车：划掉九号App后台、仪表重启再试。只刷主题，不刷固件。")
+            Text("第一次连接：仪表开机、车辆静止，手机靠近车把。第1步扫描选你的车，首次配对仪表弹确认时按一下车把绿色键（60秒内），密钥保存在本机，下次自动登录。认证成功自动读出车机Wi-Fi，第2步点加入（系统弹确认点加入），第3步测试连通后点红色「刷当前主题」。\n搜不到车：划掉九号App后台、仪表重启再试。刷固件在顶部「刷固件」页：先完成蓝牙配对和车机Wi-Fi连接，再检测仪表、下载官方固件，版本电量不对软件会拦下。")
         }
         .alert("清除配对密钥", isPresented: $confirmClear) {
             Button("取消", role: .cancel) {}
@@ -334,6 +352,9 @@ struct ConnectView: View {
     }
 
     private func wireBle() {
+        fw.onToast = { [weak store] msg in store?.toast(msg) }
+        fw.onLog = { [weak store] msg in store?.appendConnectLog(msg) }
+        if !fw.listLoaded && fw.listError.isEmpty { fw.loadList() }
         ble.onEvent = { [weak store] msg in store?.appendConnectLog(msg) }
         ble.onStatus = { [weak store] msg in store?.connectStatus = msg }
         // ConnectView 是 struct，不能 [weak self]；闭包捕获值拷贝，

@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var showCrash = false
     @State private var showFeedback = false
     @State private var showHomePicker = false
+    @State private var showAdvanced = false
     @State private var updateMessage: String? = nil
 
     var body: some View {
@@ -70,6 +71,16 @@ struct SettingsView: View {
                                value: "咫尺") {
                             openDouyin()
                         }
+                        setRow(pal: pal, icon: "slider.horizontal.3",
+                               iconBg: Color(hex: 0xB45309), label: "高级模式",
+                               value: store.advancedMode ? "已开启 · 发烧友" : "关 · 发烧友刷自制固件") {
+                            if store.advancedMode {
+                                store.advancedMode = false
+                                store.toast("高级模式已关，本地文件入口已隐藏")
+                            } else {
+                                showAdvanced = true
+                            }
+                        }
                         setRow(pal: pal, icon: "exclamationmark.triangle.fill",
                                iconBg: Color(hex: 0xB45309), label: "崩溃日志",
                                value: "查看/清除") {
@@ -96,6 +107,7 @@ struct SettingsView: View {
         .sheet(isPresented: $showCrash) { CrashLogSheet(store: store) }
         .sheet(isPresented: $showFeedback) { FeedbackSheet(store: store) }
         .sheet(isPresented: $showHomePicker) { HomePickerSheet(store: store, plaza: plaza) }
+        .sheet(isPresented: $showAdvanced) { AdvancedModeSheet(store: store) }
         .alert("检查更新", isPresented: Binding(
             get: { updateMessage != nil },
             set: { if !$0 { updateMessage = nil } }
@@ -267,7 +279,9 @@ struct AboutSheet: View {
                 .padding(.bottom, 14)
 
                 aboutSection(pal: pal, title: "简介",
-                             body: "预览主题的真实渲染效果，浏览主题广场（5寸专区，7寸专区即将上线），连接车辆后把主题刷入仪表主题槽位。只刷主题，不刷固件。")
+                             body: "预览主题的真实渲染效果，浏览主题广场（5寸专区，7寸专区即将上线），连接车辆后刷主题、刷固件一站式：刷前自动检测仪表版本与电量，官方固件一键下载自动校验，回滚包一键下载刷回原厂。")
+                aboutSection(pal: pal, title: "固件来源（注明来处）",
+                             body: "\(FW_ATTRIBUTION)\n原作者仓库：\(FW_REPO_URL)\n本软件与九号公司、小米公司无隶属或授权关系；刷固件有变砖风险，风险由操作者自己承担。")
                 aboutSection(pal: pal, title: "开发者", body: "抖音：咫尺")
                 aboutSection(pal: pal, title: "联系方式",
                              body: "抖音：咫尺（设置页「抖音找我」）\n问题反馈：设置页「在线反馈」")
