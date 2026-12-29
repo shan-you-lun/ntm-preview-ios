@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 
-// MARK: - 主题广场（只读）
+// MARK: - 主题广场
 //
-// 苹果版无任何后台令牌：只走 Gitee 公开 raw 直链读 index.json / counts.json
-// 和主题文件本体，不回写使用次数、不上传、不发反馈（那些请用安卓版）。
+// 读走 Gitee 公开 raw 直链（index.json / counts.json / 主题本体）；
+// 上传、反馈、使用次数回写、打开统计走 PlazaWrite.swift，与安卓同通道。
 // 数据格式与安卓 PlazaNet.java / 网页版商城一致，字段解析做同样的容错。
 
 struct PlazaTheme: Identifiable, Equatable {
@@ -90,7 +90,7 @@ final class PlazaStore: ObservableObject {
         return try? Data(contentsOf: url)
     }
 
-    // MARK: 计数（真实使用次数，只读不回写；界面只显示「使用n次」）
+    // MARK: 计数（真实使用次数，保存+刷入回写见 PlazaWrite；界面只显示「使用n次」）
 
     func useCount(_ t: PlazaTheme) -> Int {
         counts[t.file]?.use ?? t.downloads
@@ -99,6 +99,7 @@ final class PlazaStore: ObservableObject {
     // MARK: 拉取列表
 
     func load(force: Bool = false) {
+        PlazaWrite.flushQueue()   // 离线使用计数补报（同安卓 loadPlaza）
         if loading && !force { return }
         if force { thumbFailed.removeAll() }
         loadTask?.cancel()
@@ -311,7 +312,7 @@ final class PlazaStore: ObservableObject {
         try? data.write(to: Self.cacheFileURL(file), options: .atomic)
     }
 
-    /// 下载主题本体（raw 直链，无令牌）。已有缓存直接返回。
+    /// 下载主题本体（raw 直链）。已有缓存直接返回。
     func download(_ theme: PlazaTheme) async throws -> Data {
         if let d = cachedData(theme.file) { return d }
         let data = try await Self.fetchRaw(theme.file)

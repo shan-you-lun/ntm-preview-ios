@@ -103,7 +103,7 @@ struct ThemesView: View {
     @State private var cat = "all"
     @State private var tab = "hot"      // hot / new / fps60 / all
     @State private var carouselPage = 0
-    @State private var showUploadLimit = false
+    @State private var showUpload = false
     @State private var showSlotLimit = false
     @State private var removeTarget: MyThemeRecord? = nil
 
@@ -155,7 +155,7 @@ struct ThemesView: View {
             VStack(spacing: 0) {
                 PageTitle(pal: pal, title: "主题管理") {
                     Button {
-                        showUploadLimit = true
+                        showUpload = true
                     } label: {
                         Text("＋ 上传主题")
                             .font(.system(size: 14, weight: .bold))
@@ -195,10 +195,8 @@ struct ThemesView: View {
             .pageWidthCap()
         }
         .refreshable { plaza.load(force: true) }
-        .alert("上传主题请用安卓版", isPresented: $showUploadLimit) {
-            Button("知道了", role: .cancel) {}
-        } message: {
-            Text("苹果版不含后台令牌，不能直达广场上传（这是为了不把令牌放进苹果包里）。上传主题、在线反馈直达后台请用安卓版；苹果版可以逛广场、预览和保存主题。")
+        .sheet(isPresented: $showUpload) {
+            UploadSheet(store: store, plaza: plaza)
         }
         .alert("已刷入管理在连接页", isPresented: $showSlotLimit) {
             Button("去连接页") { store.goPage(2) }
@@ -436,10 +434,10 @@ struct ThemesView: View {
 
     @ViewBuilder
     private func mineSection(pal: Palette) -> some View {
-        // 「我的」里补上传入口（同安卓）；苹果版无令牌，点开是诚实说明，不假装能传
+        // 「我的」里补上传入口（同安卓），免审核直达广场
         HStack(spacing: 8) {
             BigButton(pal: pal, title: "＋ 上传主题", bg: pal.acc, fg: Color.white, height: 44) {
-                showUploadLimit = true
+                showUpload = true
             }
         }
         .padding(.horizontal, 14)
@@ -655,7 +653,7 @@ struct ThemeDetailView: View {
                     }
                     .padding(.top, 16)
 
-                    Text("苹果版使用次数只读展示，不回写；保存/刷入计数以安卓版为准。")
+                    Text("使用次数为真实计数：保存成功、刷入成功各计一次。")
                         .font(.system(size: 12))
                         .foregroundColor(pal.sub)
                         .lineSpacing(4)
@@ -686,6 +684,7 @@ struct ThemeDetailView: View {
             switch result {
             case .success:
                 store.addMyTheme(file: theme.file, name: theme.name)
+                PlazaWrite.recordUse(file: theme.file, kind: "save")
                 store.toast("主题已保存")
             case .failure(let err):
                 let ns = err as NSError
@@ -775,5 +774,97 @@ struct OneTakeVideoView: UIViewRepresentable {
                       context: Context) -> CGSize? {
         let w = proposal.width ?? 340
         return CGSize(width: w, height: w * 480.0 / 854.0)
+    }
+}
+
+// MARK: - 上传主题（免审核直达广场，同安卓）
+
+struct UploadSheet: View {
+    @ObservedObject var store: ThemeStore
+    @ObservedObject var plaza: PlazaStore
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var showPicker = false
+    @State private var data: Data? = nil
+    @State private var fileName = ""
+    @State private var name = ""
+    @State private var author = ""
+    @State private var desc = ""
+    @State private var busy = false
+    @State private var result = ""
+
+    var body: some View {
+        let pal = store.pal
+        SettingsSheetShell(store: store, title: "上传主题") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("选一个 .ntm 主题文件，填好名字直接上架广场，大家都能下载。重复主题（同名或内容一样）会被拦下。")
+                    .font(.system(size: 13)).foregroundColor(pal.sub).lineSpacing(4)
+                BigButton(pal: pal,
+                          title: data == nil ? "选择 .ntm 文件" : "已选：\(fileName)（点此重选）",
+                          bg: pal.card2, fg: pal.txt) { showPicker = true }
+                field(pal: pal, label: "主题名字", text: $name, hint: "比如：极简光域")
+                field(pal: pal, label: "作者", text: $author, hint: "选填，不填显示匿名")
+                field(pal: pal, label: "介绍", text: $desc, hint: "选填，一句话介绍这个主题")
+                if !result.isEmpty {
+                    Text(result).font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(pal.txt).lineSpacing(4)
+                }
+                BigButton(pal: pal, title: busy ? "上传中…" : "上传到广场",
+                          bg: pal.acc, fg: pal.light ? Color.white : Color.black,
+                          enabled: !busy) { submit() }
+            }
+        }
+        .fileImporter(isPresented: $showPicker, allowedContentTypes: [.data],
+                      allowsMultipleSelection: false) { res in
+            guard case .success(let urls) = res, let url = urls.first else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            guard let d = try? Data(contentsOf: url) else {
+                result = "文件读不出来，换个文件再试"; return
+            }
+            if d.count > 1048576 { result = "主题超过1MB，传不了"; return }
+            if NtmVm(data: d) == nil { result = "这不是有效的 .ntm 主题文件"; return }
+            data = d
+            fileName = url.lastPathComponent
+            if name.isEmpty {
+                name = fileName.replacingOccurrences(of: ".ntm", with: "")
+                    .replacingOccurrences(of: ".bin", with: "")
+            }
+            result = ""
+        }
+    }
+
+    private func field(pal: Palette, label: String, text: Binding<String>,
+                       hint: String) -> some View {
+        HStack(spacing: 8) {
+            Text(label).font(.system(size: 14)).foregroundColor(pal.sub)
+                .frame(width: 64, alignment: .leading)
+            TextField(hint, text: text)
+                .font(.system(size: 15)).foregroundColor(pal.txt)
+                .autocapitalization(.none).disableAutocorrection(true)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .glass(pal, radius: 12)
+    }
+
+    private func submit() {
+        guard let d = data else { result = "先选 .ntm 文件"; return }
+        if name.trimmingCharacters(in: .whitespaces).isEmpty {
+            result = "先填主题名字"; return
+        }
+        busy = true; result = "上传中…"
+        Task {
+            let msg = await PlazaWrite.upload(data: d, name: name,
+                                              author: author, desc: desc)
+            await MainActor.run {
+                busy = false
+                result = msg
+                store.toast(msg)
+                if msg.hasPrefix("上传成功") {
+                    plaza.load(force: true)
+                    dismiss()
+                }
+            }
+        }
     }
 }

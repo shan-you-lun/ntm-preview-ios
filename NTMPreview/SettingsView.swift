@@ -286,7 +286,7 @@ struct AboutSheet: View {
                 aboutSection(pal: pal, title: "联系方式",
                              body: "抖音：咫尺（设置页「抖音找我」）\n问题反馈：设置页「在线反馈」")
                 aboutSection(pal: pal, title: "隐私说明",
-                             body: "车辆配对密钥加密保存在本机钥匙串；苹果版不含任何后台令牌：主题广场走公开链接只读（使用次数只看不回写），上传主题、在线反馈直达后台、后台统计请用安卓版。外观、首页主题、下载记录和崩溃日志只存在本机。本软件为第三方工具，与九号公司无隶属或授权关系。")
+                             body: "车辆配对密钥加密保存在本机钥匙串；主题广场支持直接上传、在线反馈直达后台、使用次数真实计数（保存+刷入）与打开统计，匿名设备号只用于去重统计。外观、首页主题、下载记录和崩溃日志只存在本机。本软件为第三方工具，与九号公司无隶属或授权关系。")
             }
         }
     }
@@ -350,6 +350,7 @@ struct FeedbackSheet: View {
     @AppStorage("feedbackCat") private var cat = "连不上车辆"
     @AppStorage("feedbackText") private var text = ""
     @AppStorage("feedbackContact") private var contact = ""
+    @State private var sending = false
 
     private let cats = ["连不上车辆", "刷主题失败", "界面/卡顿", "主题问题", "其他"]
 
@@ -357,7 +358,7 @@ struct FeedbackSheet: View {
         let pal = store.pal
         SettingsSheetShell(store: store, title: "在线反馈") {
             VStack(alignment: .leading, spacing: 12) {
-                Text("苹果版没有后台令牌，不能像安卓版那样把反馈直达后台（这是为了不把令牌放进苹果包里）。先在这里选类别、写好问题，草稿存在本机；点下面按钮复制后去抖音找咫尺发过去，或用安卓版「在线反馈」直接发送。别填密码身份证。")
+                Text("选类别、写好问题，点发送直达后台，开发者收集起来一起修。别填密码身份证。")
                     .font(.system(size: 13))
                     .foregroundColor(pal.sub)
                     .lineSpacing(4)
@@ -411,8 +412,30 @@ struct FeedbackSheet: View {
                 .padding(.horizontal, 14).padding(.vertical, 12)
                 .glass(pal, radius: 12)
 
-                BigButton(pal: pal, title: "复制反馈内容", bg: pal.acc,
-                          fg: pal.light ? Color.white : Color.black) {
+                BigButton(pal: pal, title: sending ? "发送中…" : "发送反馈", bg: pal.acc,
+                          fg: pal.light ? Color.white : Color.black, enabled: !sending) {
+                    if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        store.toast("先写下问题")
+                    } else if Date().timeIntervalSince1970
+                                - UserDefaults.standard.double(forKey: "fbLast") < 60 {
+                        store.toast("刚发过，等一分钟再发")
+                    } else {
+                        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "fbLast")
+                        sending = true
+                        Task {
+                            let ok = await PlazaWrite.feedback(
+                                cat: cat, text: text, contact: contact,
+                                version: appVersion)
+                            await MainActor.run {
+                                sending = false
+                                store.toast(ok ? "反馈已发送，感谢！我们收集起来一起修"
+                                               : "发送失败，检查网络后重试")
+                                if ok { text = "" }
+                            }
+                        }
+                    }
+                }
+                BigButton(pal: pal, title: "复制反馈内容", bg: pal.card2, fg: pal.txt) {
                     if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         store.toast("先写下问题")
                     } else {

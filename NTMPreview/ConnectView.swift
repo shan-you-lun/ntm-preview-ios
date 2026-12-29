@@ -11,6 +11,7 @@ import SwiftUI
 
 struct ConnectView: View {
     @ObservedObject var store: ThemeStore
+    @ObservedObject var plaza: PlazaStore
     @StateObject private var ble = VehicleBle()
     @StateObject private var fw = FirmwareStore()
     @State private var seg = 0   // 0 刷主题（默认） 1 刷固件
@@ -29,6 +30,7 @@ struct ConnectView: View {
     @State private var flashPct = -1
     @State private var flashMsg = ""
     @State private var working = false
+    @State private var flashCountFile = ""   // 正在刷入的广场 file，成功计一次后清空防重复
     @State private var slotList: SlotList?
     @State private var deleteSlot: SlotInfo?
     @AppStorage("vehicleIP") private var ipText = "192.168.1.1"
@@ -414,6 +416,12 @@ struct ConnectView: View {
         if let bad = Mth1.validateTheme(data) {
             store.connectStatus = "主题文件校验不过：\(bad)"; return
         }
+        // 刷入成功计使用次数：待刷广场主题优先，否则当前广场主题；本地主题不计（同安卓）
+        flashCountFile = !store.pendingFlashFile.isEmpty
+            && plaza.themes.contains(where: { $0.file == store.pendingFlashFile })
+            ? store.pendingFlashFile
+            : (plaza.themes.contains(where: { $0.file == store.currentFile })
+               ? store.currentFile : "")
         working = true; flashPct = 0; flashMsg = "准备刷入…"
         let name = store.pendingFlashName.isEmpty ? store.currentName : store.pendingFlashName
         DispatchQueue.global(qos: .userInitiated).async {
@@ -427,6 +435,10 @@ struct ConnectView: View {
                     store.vehicleLinked = false
                     store.connectStatus = "主题刷入完成：已上传并启用「\(name)」，已断开连接，请看仪表是否切换"
                     store.appendConnectLog(store.connectStatus)
+                    if !flashCountFile.isEmpty {
+                        PlazaWrite.recordUse(file: flashCountFile, kind: "flash")
+                        flashCountFile = ""
+                    }
                     showSuccess = true
                 }
             } catch {

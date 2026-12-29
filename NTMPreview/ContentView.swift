@@ -416,7 +416,7 @@ struct ContentView: View {
                 ZStack {
                     pageView(0) { HomeView(store: store, plaza: plaza) }
                     pageView(1) { ThemesView(store: store, plaza: plaza) }
-                    pageView(2) { ConnectView(store: store) }
+                    pageView(2) { ConnectView(store: store, plaza: plaza) }
                     pageView(3) { SettingsView(store: store, plaza: plaza) }
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
@@ -452,7 +452,7 @@ struct ContentView: View {
         }
         .animation(.easeInOut(duration: 0.25), value: store.toastText)
         .preferredColorScheme(store.pal.light ? .light : .dark)
-        .onAppear { plaza.load() }
+        .onAppear { plaza.load(); PlazaWrite.ping() }
         .fullScreenCover(isPresented: $store.fullOn) {
             FullscreenPreview(store: store)
         }
@@ -592,7 +592,7 @@ struct DisclaimerView: View {
                     Text("免责声明")
                         .font(.system(size: 24, weight: .heavy))
                         .foregroundColor(pal.txt)
-                    Text("本软件为第三方仪表主题与固件刷入工具，与九号公司、小米公司无隶属或授权关系，相关商标归其权利人所有。\n\n刷主题前请确保车辆静止、电源充足、手机与仪表连接稳定；操作过程中不要锁车、断电或远离车辆。\n\n刷固件不是刷主题：刷错版本、刷一半断电，仪表可能开不了机（变砖），要去售后修，费用和后果自己承担。固件来自上游开源作者 ampm801031-ux（ninebot-tft-miui-firmware，注明来处见刷固件页与关于页），本软件只提供刷入工具，不保证固件本身没有问题；自己找的文件，风险自己担。\n\n主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题与回滚原厂的方法，风险自担。\n\n苹果版连接车辆走蓝牙配对认证后加入车机Wi-Fi刷主题、刷固件；上传主题请用安卓版。苹果版不含任何后台令牌，主题广场只读。")
+                    Text("本软件为第三方仪表主题与固件刷入工具，与九号公司、小米公司无隶属或授权关系，相关商标归其权利人所有。\n\n刷主题前请确保车辆静止、电源充足、手机与仪表连接稳定；操作过程中不要锁车、断电或远离车辆。\n\n刷固件不是刷主题：刷错版本、刷一半断电，仪表可能开不了机（变砖），要去售后修，费用和后果自己承担。固件来自上游开源作者 ampm801031-ux（ninebot-tft-miui-firmware，注明来处见刷固件页与关于页），本软件只提供刷入工具，不保证固件本身没有问题；自己找的文件，风险自己担。\n\n主题文件由上传者提供，兼容性与内容由上传者负责。因主题不兼容、连接中断、误操作或车辆固件差异造成的主题异常、数据丢失、车辆故障或其他损失，由使用者自行承担。请保留恢复内置主题与回滚原厂的方法，风险自担。\n\n苹果版连接车辆走蓝牙配对认证后加入车机Wi-Fi刷主题、刷固件；主题广场可直接上传、反馈，使用次数真实计数。")
                         .font(.system(size: 15))
                         .foregroundColor(pal.sub)
                         .lineSpacing(6)
