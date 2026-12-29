@@ -18,6 +18,8 @@ targets:
       path: NTMPreview/Info.plist
       properties:
         CFBundleDisplayName: 智联表显
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
