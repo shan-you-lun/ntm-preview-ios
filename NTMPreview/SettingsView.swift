@@ -179,10 +179,29 @@ struct SettingsView: View {
         }
     }
 
-    /// 苹果版不读安卓 version.json（那是安卓包的版本，拿来提示苹果用户会误导）。
-    /// 只说明本机版本与苹果版更新方式：下载新 ipa 重新签名覆盖安装。
+    /// 与安卓同规则：远端 versionCode 严格高于本机 build 才提示新版，
+    /// 等于/低于一律不提示（最新版不推送，只提示低于最新版的）。
+    /// 苹果版不能自动更新，提示后仍靠下载新 ipa 重新签名覆盖安装。
     private func checkUpdate() {
-        updateMessage = "当前版本 v\(appVersion)。苹果版不能自动更新：有新版时下载新 ipa 重新签名覆盖安装（免费账号 7 天过期，数据一般保留）。"
+        let fallback = "当前版本 v\(appVersion)。苹果版不能自动更新：有新版时下载新 ipa 重新签名覆盖安装（免费账号 7 天过期，数据一般保留）。"
+        guard let url = URL(string: PlazaStore.rawBase + "version.json?t=\(Int(Date().timeIntervalSince1970))") else {
+            updateMessage = fallback
+            return
+        }
+        URLSession.shared.dataTask(with: url) { data, _, _ in
+            var message = fallback
+            if let data,
+               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let remote = obj["versionCode"] as? Int {
+                if shouldPromptUpdate(remoteCode: remote, localCode: appBuild) {
+                    let name = obj["versionName"] as? String ?? ""
+                    message = "有新版本\(name.isEmpty ? "" : " v\(name)")。苹果版不能自动更新：请下载新 ipa 重新签名覆盖安装（免费账号 7 天过期，数据一般保留）。"
+                } else {
+                    message = "已经是最新版 v\(appVersion)。"
+                }
+            }
+            DispatchQueue.main.async { updateMessage = message }
+        }.resume()
     }
 }
 

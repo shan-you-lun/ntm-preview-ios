@@ -145,6 +145,17 @@ var appVersion: String {
     Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.2"
 }
 
+/// 本机实际安装的 build 号（CFBundleVersion，与安卓 versionCode 同步编号）。
+var appBuild: Int {
+    Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 116
+}
+
+/// 更新提示规则（与安卓一致）：只有远端版本严格高于本机才提示，
+/// 最新版及更高版本一律不提示，只提示低于最新版的。
+func shouldPromptUpdate(remoteCode: Int, localCode: Int) -> Bool {
+    remoteCode > localCode
+}
+
 struct MyThemeRecord: Codable, Identifiable, Equatable {
     var file: String
     var name: String
